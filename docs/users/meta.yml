@@ -4,6 +4,7 @@ order:
   - series-import
   - series-search
   - search-preset
+  - search-conditions
   - title: CIRCUS DB
     items:
       - new-case
