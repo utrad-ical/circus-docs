@@ -373,9 +373,11 @@ Unlike the 1.x commands, which ran inside the container and wrote to the databas
 
 For scripts that call the API directly:
 
-Paths under `/api` are now case-sensitive. Use the spelling shown in the API reference, for example `/api/mylists` in place of `/api/myLists`.
+- Paths under `/api` are now case-sensitive. Use the spelling shown in the API reference, for example `/api/mylists` in place of `/api/myLists`.
 
-CORS is disabled by default. If a browser-based tool on a different origin needs access, set `apiServer.options.corsOrigin` in `circus.config.js` to its origin, for example `https://tools.example.org`.
+- CORS is disabled by default. If a browser-based tool on a different origin needs access, set `apiServer.options.corsOrigin` in `circus.config.js` to its origin, for example `https://tools.example.org`.
+
+- A request without enough privileges now returns 403 (Forbidden). In 1.x, it sometimed returned 401 (Unauthorized).
 
 | Endpoint                                                                           | 1.x                                                                                 | 2.0                                                                                                                                  |
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -385,7 +387,7 @@ CORS is disabled by default. If a browser-based tool on a different origin needs
 | CS volume download                                                                 | `POST /api/series/export-cs-volume` creates a task                                  | `GET /api/series/export-cs-volume?series=<uid>[:<start>:<end>:<delta>],…` returns the archive. The domains of the series are checked |
 | Series upload                                                                      | `POST /api/series/domain/:domain` creates a task                                    | Imports while receiving, and returns `{ imported, skipped, errors }` (201 if all files were imported, 422 if some failed)            |
 | `POST /api/series/domain/:domain/single`                                           | Imports synchronously                                                               | Works as before. The body is empty on success (201)                                                                                  |
-| `POST /api/plugin-jobs`                                                            | Registers a job without checking the privilege                                      | Requires the `executePlugin` privilege of the plug-in (401 otherwise)                                                                |
+| `POST /api/plugin-jobs`                                                            | Registers a job without checking the privilege                                      | Requires the `executePlugin` privilege of the plug-in (403 otherwise)                                                                |
 | `GET /api/admin/plugins`                                                           | Available to any user                                                               | Requires the `manageServer` privilege                                                                                                |
 | `PATCH /api/admin/plugins/:pluginId`                                               | Can change any property                                                             | Returns 400 if `pluginId` or `type` is included                                                                                      |
 | `GET /api/admin/users`, `GET /api/admin/users/:userEmail`                          | Includes `myLists`                                                                  | Does not include `myLists` (use `GET /api/mylists` as the user)                                                                      |
