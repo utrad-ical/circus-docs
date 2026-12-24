@@ -2,47 +2,58 @@
 title: Managing Projects
 ---
 
+In CIRCUS DB, each case belongs to one **project**. A project determines who can work on its cases, which window presets are available and what information users can record about each case and label.
+
 ## Creating and Modifying Projects
 
-Select [Administration] - [Projects] from the menu at the top of the screen to display the user settings screen.
+As an administrator, select "Projects" from the "Administration" menu.
 
-To create a new project, click the "Create new" button. After entering each item, click "Save".
+![The Projects screen with Edit permissions next to Lung Nodule Study and Create new below the list.](./create-new-project.png)
 
-![Create new project](create-new-project.png)
+1. Click "Create new".
+1. Enter a project name and description. Choose an icon and its colors to help users identify the project.
+1. Set the [options](#configurable-options) you need and click "Save".
+1. Click "Edit permissions" next to the new project. For each group whose members will [create cases](/docs/users/new-case), select both "Read" and "Write". Click "Save".
 
-To make changes to an existing project, click on the line of the project whose settings you wish to change from the top list.
+The number next to "Edit permissions" shows how many groups have permissions for the project. For details, see [](/docs/admin/privileges).
+
+To change a project's settings, click its row in the list. Edit the settings below the list and click "Save".
 
 ## Configurable Options
 
-<ParamList>
+### Window Presets and Priority
 
-- 'Project Name': The name of the project. This can be changed later. For example, "XYZ Study 2020".
+Under "Window Presets", click "Add" and enter a name, window level (L) and window width (W). Users can switch between these presets while viewing a case.
 
-- 'Description': The longer description of this project.
+![Lung and Mediastinum window presets with preset,dicom,auto selected for Window Priority.](./project-window-presets.png)
 
-- 'Icon': The icon of this project. You can choose the image, the foreground color and the background color.
+"Window Priority" determines the initial window for each series. CIRCUS tries the sources in the order shown and uses the first one available.
 
-- 'Window Presets': The list of presets of DICOM windows (a pair of window level and window width).
-  ![Window Presets](project-window-presets.png)
+- `dicom` uses the Window Center and Window Width in the DICOM images.
+- `preset` uses the first preset in the project.
+- `auto` estimates a window from the pixel values.
 
-- 'Window Priority': Determines how to set the initial window level/width when displaying DICOM series on CIRCUS DB.
-  - `preset`: Uses the first entry of "Window Presets" (described above). If there is no preset, falls back to the next option.
-  - `dicom`: Uses the window value in the DICOM series (window center (0x0028, 0x0050) / window width (0x0028, 0x0051). If these DICOM tags are not present, falls back to the next option.
-  - `auto`: Automatically adjests the window based on the minimum/maximum pixel values of the DICOM series.
+The default for a new project is `dicom,preset,auto`. In the example above, `preset,dicom,auto` makes the Lung preset the initial window even when the images specify a different window.
 
-- 'Tags': The list of available tags a user can associate to each case.
-  ![Tag](project-tags.png)
+### Tags
 
-- 'Case/Label Attribute Schema': The list of attributes (additional information) a user can enter for each case or label. Those data will be stored key/value pairs.
-  - `Key`: The key to store this data with.
-  - `Required`: Determines if this data is required.
-  - `Type`: The data type of this attribute.
-    - `Text`: The data is stored as a string.
-    - `Number`: The data is stored as a number.
-    - `Integer`: The data is stored as an integer.
-    - `Checkbox`: The data is stored as a boolean (true/false value).
-    - `Select`: The data will be one of the items specified in the Spec section.
-  - `Spec`: Additional constrains for each type. When the type is 'Select', you can specify the list of items.
-    ![Attribute Schema](attribute-schema.png)
+Click "Add" to define a tag and choose its color. Users can apply several tags to a case and search for cases by tag. For example, a reviewer can find all cases tagged "Needs review".
 
-</ParamList>
+![The tags Needs review and Reviewed with their color previews.](./project-tags.png)
+
+### Case and Label Attributes
+
+Use "Case Attribute Schema" for information that applies to the whole case and "Label Attribute Schema" for information that users enter separately for each label.
+
+For example, in a lung nodule study, users can rate the quality of the scan once per case and record which lung each nodule is in.
+
+![Case attributes for scan quality and notes, and label attributes for side and calcification.](./attribute-schema.png)
+
+Click "Add attribute", enter a key and choose a type. Each key must be unique within its schema.
+
+- **Text** accepts free text.
+- **Number** accepts numbers including decimals. **Integer** accepts only whole numbers.
+- **Checkbox** records a yes or no answer.
+- **Select** lets users choose one value from a list. Click "Add options" to enter the choices. To edit them later, click the list of choices.
+
+Check "Required" to make an attribute mandatory when saving a revision. A required label attribute applies to every label, including those already in the case.
