@@ -1,6 +1,6 @@
 ---
 title: Migrating from 1.x to 2.0
-sidebar_label: Migrating to 2.0
+sidebar_label: Migrating from 1.x
 ---
 
 This guide covers the upgrade from the CIRCUS 1.x Docker image with MongoDB 5.0. The examples use the default database name `circus-api` and data directory `/var/circus/data`. Replace `circus` in Docker commands with the name of your 1.x container.

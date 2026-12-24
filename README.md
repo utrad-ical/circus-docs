@@ -85,7 +85,7 @@ In addition to GitHub Flavored Markdown, the following is available.
 
 Use the page path to link to another document. Leave the link text empty to use the destination's `sidebar_label` or, if omitted, its title.
 
-- `[](/docs/admin/migration-v2)` displays “Migrating to 2.0”.
+- `[](/docs/admin/migration-v2)` displays “Migrating from 1.x”.
 - `[](/docs/admin/installation#install-circus)` and `[](#install-circus)` use the heading text on another page and on the current page, respectively.
 - `[Sign in](/docs/users/login)` keeps the text you wrote.
 
