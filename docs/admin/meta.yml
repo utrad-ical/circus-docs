@@ -15,7 +15,6 @@ order:
       - auto-run
   - privileges
   - user-settings
-  - group-settings
   - access-token
   - admin-cli
   - custom-install

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 210">
+  <title>Domain access and Read permissions for a case and a CAD job</title>
+  <style>
+    svg {
+      --box: #f5fafc; --line: #94b9cb; --ink: #173445;
+      --tint: #e6f6fc; --blue: #006b90; --arrow: #007ba5;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --box: #1d272e; --line: #516d7a; --ink: #e2edf2;
+        --tint: #153949; --blue: #92ddfb; --arrow: #6abddd;
+      }
+    }
+    text { font: 16px system-ui, sans-serif; text-anchor: middle; fill: var(--ink) }
+    .name { font-size: 18px; font-weight: 650; fill: var(--blue) }
+    .badge { font-size: 14px; font-weight: 700; fill: white }
+    .box { fill: var(--box); stroke: var(--line); stroke-width: 1.5 }
+    .connector { fill: none; stroke: var(--arrow); stroke-width: 2 }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5 0 7Z" fill="var(--arrow)"/>
+    </marker>
+    <g id="row">
+      <path class="connector" d="M235 0H342"/>
+      <rect x="256" y="-17" width="63" height="34" rx="17" fill="var(--tint)" stroke="var(--arrow)" stroke-width="1.5"/>
+      <text x="287.5" y="6" style="fill:var(--blue);font-weight:700">AND</text>
+      <rect class="box" x="342" y="-44" width="282" height="88" rx="6"/>
+      <path class="connector" d="M628 0H666" marker-end="url(#arrow)"/>
+      <rect x="673" y="-44" width="184" height="88" rx="6" fill="var(--tint)" stroke="var(--arrow)" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <rect class="box" x="3" y="32" width="196" height="146" rx="6"/>
+  <g stroke="var(--blue)" stroke-width="1.7" fill="var(--box)">
+    <rect x="73" y="47" width="45" height="45" rx="3"/>
+    <rect x="78" y="52" width="45" height="45" rx="3"/>
+    <rect x="83" y="57" width="45" height="45" rx="3" fill="#274b5c"/>
+  </g>
+  <ellipse cx="105.5" cy="80" rx="19" ry="15" fill="#c9dfe8"/>
+  <path d="M102 70C96 68 89 75 90 83S100 90 102 85ZM109 70C115 68 122 75 121 83S111 90 109 85Z" fill="#36586b"/>
+  <circle cx="105.5" cy="89" r="3" fill="white"/>
+  <text class="name" x="101" y="131">Domain access</text>
+  <text x="101" y="158">study-a</text>
+  <path class="connector" d="M199 105H221M235 50H229Q221 50 221 58V152Q221 160 229 160H235"/>
+  <g transform="translate(0 50)">
+    <use href="#row"/>
+    <text class="name" x="483" y="-6">Read for the project</text>
+    <text x="483" y="22">Lung Nodule Study</text>
+    <rect x="745" y="-28" width="40" height="22" fill="#3165af"/>
+    <text class="badge" x="765" y="-12">DB</text>
+    <text x="765" y="21" font-weight="600">Open the case</text>
+  </g>
+  <g transform="translate(0 160)">
+    <use href="#row"/>
+    <text class="name" x="483" y="-6">Read for the plug-in</text>
+    <text x="483" y="22">Lung Nodule Detector v1.0.0</text>
+    <rect x="745" y="-28" width="40" height="22" fill="#b62e69"/>
+    <text class="badge" x="765" y="-12">CS</text>
+    <text x="765" y="21" font-weight="600">View job results</text>
+  </g>
+</svg>

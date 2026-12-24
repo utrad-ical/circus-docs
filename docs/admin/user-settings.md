@@ -1,45 +1,46 @@
 ---
-title: Managing Users
+title: Managing Groups, Users and Permissions
+sidebar_label: Groups, Users and Permissions
 ---
 
-## Creating and Modifying Users
+Use "Groups" to choose which images a group can access, "Permissions" to grant access to projects and plug-ins, and "Users" to assign people to groups. All three screens are in the "Administration" menu.
 
-Select [Administration] - [Users] from the menu at the top of the screen to display the user settings screen.
+## Giving a Reader Access to a Study
 
-To create a new user, click the "Create new" button. After entering each item, click "Save".
+In this example, Alex needs to view cases and CAD results for a lung nodule study. The images are in the `study-a` domain.
 
-![Create new user](create-new-user.png)
+<Steps>
 
-<Warning>
+### Create a Group
 
-You cannot modify the user's email address after creating a new user.
+In "Groups", click "Create new". Name the group `Study A readers`, select `study-a` under "Accessible Domains" and click "Save". This example needs no global privileges.
 
-</Warning>
+![Study A readers with the study-a domain selected.](./groups.png)
 
-To make changes to an existing user, click on the line of the user whose settings you wish to change from the top list.
+### Grant Read Access
 
-## Configurable Options
+Click "Edit permissions" next to the new group. In the "By Group" tab, select "Read" for both Lung Nodule Study and Lung Nodule Detector. Review the highlighted changes and click "Save".
 
-Login Name
-: This is an ID a user can use instead of their email address.
+![The two Read permissions selected for Study A readers. Write and Execute remain unchecked.](./permissions.png)
 
-Description
-: The name of this user, e.g., shown next to the logout button at the top of the screen.
+### Add a User
 
-Password
-: The user's password. The password of an existing user is not displayed here. If you do not want to change the password, leave this blank.
+In "Users", click "Create new". Enter Alex's email address, login name, description and password. Select "Study A readers" under "Groups" and click "Save". The email address is the user's permanent ID and cannot be changed later.
 
-Groups
-: Specify the groups this user belongs to. One user can belong to more than one group. The user's privilege is determined by the groups it belongs to.
+![Creating Alex's account with membership in Study A readers.](./create-new-user.png)
 
-Preferences
-: Some personal preferences of the user can be preconfigured here. Each user can change this settings later.
+For an existing user, click their row and update "Groups". Leave "Password" blank to keep the current password.
 
-Theme
-: The initial theme of the new user.
+</Steps>
 
-Show Personal Info
-: Determins whether this user prefers to show personal information (such as patient name and birthdate) when they have a priviledge to do so. A user also needs a sufficient priviledge to show personal information.
+## Changing Permissions
 
-Login Enabled
-: Used to temporarily or permanently disable this user.
+The three tabs in "Permissions" show the same settings from different perspectives.
+
+- **By Group** shows all projects and plug-ins for one group.
+- **By Project** shows all groups for one project.
+- **By Plug-in** shows all groups for one plug-in version. Use "Copy from" to replace its permissions with those of another plug-in version across all groups.
+
+Use the + and − buttons to grant or clear a whole row or column. Selecting a permission also selects Read. Clearing Read clears the entire row. Click "Reset" to discard pending changes or "Save" to apply them.
+
+See [](/docs/admin/privileges) for a list of permissions.

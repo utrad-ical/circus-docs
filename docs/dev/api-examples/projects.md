@@ -2,7 +2,7 @@
 
 <ApiPreamble verb="get" path="/projects/:projectId" />
 
-Required setting: [**Readable Projects**](/docs/admin/group-settings#settings-related-to-projects)
+Required setting: [**Read** (project)](/docs/admin/privileges#project-permissions)
 
 ### Request
 
