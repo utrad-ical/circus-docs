@@ -7,6 +7,7 @@ import CodeBlock from './CodeBlock.tsx';
 import { H2, H3, H4 } from './Heading.tsx';
 import { Icon, Now, Required } from './misc.tsx';
 import { ParamList } from './ParamList.tsx';
+import { Steps } from './Steps.tsx';
 import { TabItem, Tabs } from './Tabs.tsx';
 
 /**
@@ -28,6 +29,7 @@ const components: MDXComponents = {
   Now,
   ParamList,
   Required,
+  Steps,
   TabItem,
   Tabs,
   Tip,
