@@ -1,0 +1,102 @@
+---
+title: Importing DICOM Images
+---
+
+Use `circus-cli` to import DICOM files from your computer. If you want a scanner or PACS to send images directly to CIRCUS, you can add the **DICOM Storage Server** to your Compose setup.
+
+![Files go through circus-cli. A scanner or PACS sends images by C-STORE to the optional DICOM Storage Server. Both clients supply an API token and a domain to CIRCUS.](./dicom-import.svg)
+
+Both methods use a **permanent access token** to send images to the CIRCUS API. The user who owns the token must have access to the destination **domain**. For occasional uploads, you can also [use your browser](/docs/users/series-import#importing-dicom-files-via-browser) with your usual login.
+
+## Setting Up Domains
+
+Each series belongs to one domain. Use the predefined `default` domain if all users can share the same images. To restrict access to a particular group, create a separate domain before importing the images.
+
+1. Select "Server Configuration" from the "Administration" menu.
+1. Under "Domains", click "Add" and enter a name such as `study-a`. Choose the domain to suggest for new imports under "Default Domain" and click "Save".
+1. Open "Groups" in the same menu. Select a group, check the new domain under "Accessible Domains" and click "Save". Repeat for each group that needs access.
+
+![Server Configuration with the default and study-a domains.](./general-server-configuration.png)
+
+Changing the default domain leaves existing series in their original domains. CIRCUS identifies a series by its Series Instance UID. Importing the same series again with a different domain does not create a separate copy.
+
+## Importing Files with circus-cli
+
+On the computer with the DICOM files, run the following command to set up the connection.
+
+```bash
+circus-cli auth login
+```
+
+Enter the API endpoint, such as `https://circus.example.org/api/`, including the final slash. At the second prompt, paste a [permanent access token](/docs/admin/access-token#via-web-ui) created under "Tool" → "Access Tokens". The CLI saves the connection for future use.
+
+To check which domains you can use and import a folder into `default`, run these commands.
+
+```bash
+circus-cli auth status
+circus-cli series import --domain default ./dicom
+```
+
+Replace `./dicom` with the path to your files. The command searches subfolders and reports how many files it imported, skipped or failed to import. You can also specify individual files or ZIP and tar.gz archives.
+
+## DICOM Storage Server (Optional)
+
+The DICOM Storage Server receives images via DICOM C-STORE and forwards them to the API. Only the Storage Server needs a CIRCUS token. On the scanner or PACS, you specify the destination address, port and AE title (Application Entity title).
+
+<Steps>
+
+### Prepare a Token
+
+Create a separate [permanent access token](/docs/admin/access-token) for the Storage Server using an account with access to the destination domain. In the `.env` file next to `compose.yaml`, add the following lines. Replace the example address with the CIRCUS host's IP address on the DICOM network and paste the token after `DICOM_IMPORT_TOKEN=`. Keep this file private.
+
+```text title=".env (excerpt)"
+DICOM_BIND_IP=192.0.2.10
+DICOM_IMPORT_TOKEN=
+```
+
+### Add the Service
+
+Add `dicom-storage-server` under the existing `services` key in `compose.yaml`, at the same indentation level as `api`. Set `IMPORTER_DOMAIN` to the domain that should receive the images from this service.
+
+```yaml title="compose.yaml (excerpt)"
+services:
+  dicom-storage-server:
+    image: circuscad/dicom_storage_server:1.1.0
+    ports:
+      - '${DICOM_BIND_IP:?Set the DICOM network address}:4006:4006'
+    environment:
+      AE_TITLE: CIRCUS
+      IMPORTER_ADDRESS: api:8080
+      IMPORTER_TOKEN: ${DICOM_IMPORT_TOKEN:?Set the Storage Server token}
+      IMPORTER_DOMAIN: default
+      COMPRESS_MODE: '1'
+      VERBOSE_MODE: '0'
+    volumes:
+      - ${CIRCUS_DATA_DIR:-/var/circus/data}/storage-tmp:/var/circus/data/storage-tmp
+      - ${CIRCUS_DATA_DIR:-/var/circus/data}/logs:/var/circus/data/logs
+    depends_on:
+      - api
+    restart: unless-stopped
+```
+
+Leave `IMPORTER_ADDRESS` as `api:8080` for the standard installation. Compose connects the Storage Server to the API by service name. The example enables compression with `COMPRESS_MODE: '1'`. Use `'0'` to keep the incoming transfer syntax.
+
+Run this command in the installation folder.
+
+```bash
+docker compose up -d dicom-storage-server
+```
+
+### Configure the Sender
+
+On the scanner or PACS, add a DICOM destination with the following settings.
+
+| Setting         | Value in this example                                 |
+| --------------- | ----------------------------------------------------- |
+| Host            | `192.0.2.10` (the address you set in `DICOM_BIND_IP`) |
+| Port            | `4006`                                                |
+| Called AE title | `CIRCUS`                                              |
+
+Send a test series. In CIRCUS, open "Series" → "Series Search" and check that the series appears in the intended domain with the expected number of images.
+
+</Steps>

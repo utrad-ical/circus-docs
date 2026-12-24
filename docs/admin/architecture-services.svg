@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-104 0 904 328">
-  <title>Browser access to CIRCUS with local and remote job runners</title>
+  <title>CIRCUS services with an optional DICOM Storage Server and remote job runner</title>
   <style>
     svg {
       --host: #f5fafc; --box: white; --line: #94b9cb; --ink: #173445;
@@ -22,6 +22,17 @@
     .arrow { fill: none; stroke: var(--arrow); stroke-width: 2; marker-end: url(#arrow) }
   </style>
   <defs>
+    <g id="scanner" stroke="var(--blue)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M5 43V22Q5 2 28 2H42Q65 2 65 22V43Q65 46 62 46H8Q5 46 5 43Z" fill="var(--api)"/>
+      <circle cx="35" cy="24" r="17.5" fill="var(--box)"/>
+      <circle cx="35" cy="24" r="12.5" fill="#284e60"/>
+      <path d="M24 24A11 11 0 0 1 46 24" fill="none" stroke="#80adbf" stroke-width="2.5"/>
+      <path d="M30 5H40M9 22H13M9 26H13M57 22H61M57 26H61"/>
+      <rect x="27" y="43" width="16" height="12" rx="1" fill="var(--api)"/>
+      <path d="M23 55H47"/>
+      <path d="M27 28H43L51 44V48H19V44Z" fill="var(--line)"/>
+      <path d="M27 28H43L51 44H19Z" fill="var(--box)"/>
+    </g>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
       <path d="M0 0 L7 3.5 L0 7Z" fill="var(--arrow)"/>
     </marker>
@@ -62,16 +73,30 @@
   <use href="#container" x="125" y="45" color="var(--blue)"/>
   <text class="name" x="79" y="85">web</text>
   <text x="79" y="110">Caddy</text>
-  <rect class="box" x="24" y="226" width="110" height="76" rx="4"/>
-  <use href="#container" x="125" y="217" color="var(--blue)"/>
-  <text class="name" x="79" y="257">mongo</text>
-  <text x="79" y="282">MongoDB</text>
+  <g transform="translate(-90 206)">
+    <use href="#scanner" x="-7" y="-7"/>
+    <text x="28" y="68" style="font-size:16px;font-weight:650">Scanner</text>
+    <text x="28" y="87" style="font-size:14px;fill:var(--blue)">C-STORE</text>
+  </g>
+  <path class="arrow" d="M-23 228H20"/>
+  <rect x="24" y="198" width="110" height="60" rx="4" fill="var(--box)" stroke="var(--line)" stroke-dasharray="5 3" stroke-width="1.5"/>
+  <use href="#container" x="125" y="189" color="var(--blue)"/>
+  <text x="79" y="223" style="font-size:13px;font-weight:500">
+    <tspan x="79">DICOM</tspan>
+    <tspan x="79" dy="19">Storage Server</tspan>
+  </text>
+  <text x="79" y="279" style="font-size:14px;fill:var(--blue)">Optional</text>
+  <path class="arrow" d="M138 228H160V195H184"/>
+  <rect class="box" x="193" y="250" width="110" height="60" rx="4"/>
+  <use href="#container" x="294" y="241" color="var(--blue)"/>
+  <text class="name" x="248" y="275">mongo</text>
+  <text x="248" y="297">MongoDB</text>
   <rect x="188" y="140" width="120" height="76" rx="4" fill="var(--api)" stroke="var(--arrow)" stroke-width="1.5"/>
   <use href="#container" x="299" y="131" color="var(--blue)"/>
   <text class="name" x="248" y="171" style="fill:var(--blue)">api</text>
   <text x="248" y="196">DB / CS / RS</text>
   <path class="arrow" d="M138 92 H160 V161 H184"/>
-  <path class="arrow" d="M184 195 H160 V264 H138"/>
+  <path class="arrow" d="M248 220V246"/>
 
   <use href="#execution" x="446" y="54"/>
   <text x="518" y="110">Local</text>
@@ -82,5 +107,5 @@
   <use href="#execution" x="446" y="226"/>
   <text x="518" y="282">Remote</text>
   <path class="arrow" d="M312 195 H352 V264 H441"/>
-  <text x="343" y="286" style="font-size:14px;fill:var(--blue)">HTTP / HTTPS</text>
+  <text x="352" y="287" style="font-size:14px;fill:var(--blue)">HTTP(S)</text>
 </svg>

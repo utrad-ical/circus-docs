@@ -6,9 +6,11 @@ The Docker Compose setup described in [](/docs/admin/installation) runs all four
 
 ## How the Services Work Together
 
-![The browser connects to web, which forwards requests to the API. The API accesses MongoDB and sends CAD jobs to a local or remote runner.](./architecture-services.svg)
+![The browser connects through web. A scanner sends images through the optional DICOM Storage Server. Both services forward requests to the API, which accesses MongoDB and dispatches CAD jobs to local or remote runners.](./architecture-services.svg)
 
 Your browser connects only to `web`. Caddy serves the web UI and forwards requests for data and images to `api`. The API checks your permissions and reads and writes records in `mongo`. When you view images, the CIRCUS RS image server in `api` reads the DICOM files and sends the image data to your browser through `web`.
+
+The **DICOM Storage Server** is an optional container for receiving images from a scanner or PACS. It forwards the images to `api`. You can upload files with `circus-cli` or a browser without installing this service. See [](/docs/admin/importing-dicom).
 
 The `job-runner` service starts a separate Docker container for each CAD job. You can use a local runner, a remote runner or both. All users continue to work with the same CIRCUS site. See [](/docs/admin/job-runners) for details on job distribution and runner setup.
 

@@ -10,7 +10,7 @@ When you want to programmatically access CIRCUS REST API, or when you want to us
 
 1. Select [Tool] - [Access Tokens] in the top menu.
 
-1. Generate a new token by clicking the "Add new token" button. Input a short text that describes the purpose of this token.
+1. Under "Add new token", enter a short description of its purpose and click "Create".
 
    ![Add new token](add-new-token.png)
 

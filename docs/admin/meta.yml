@@ -4,6 +4,7 @@ order:
   - post-installation
   - architecture
   - migration-v2
+  - importing-dicom
   - title: CIRCUS DB
     items:
       - project-settings
@@ -15,8 +16,6 @@ order:
   - privileges
   - user-settings
   - group-settings
-  - server-configuration
   - access-token
-  - dicom-storage-server
   - admin-cli
   - custom-install

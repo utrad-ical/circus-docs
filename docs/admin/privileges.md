@@ -70,7 +70,7 @@ Each DICOM series imported (uploaded) to CIRCUS will have a string label called 
 
 Unlike users, **a series must belong to precisely one domain**. A series cannot be imported without a domain, and a series cannot belong to more than one domain.
 
-The list of available domains must first be declared via [](/docs/admin/server-configuration). The `default` domain is the only predefined domain.
+The only predefined domain is `default`. See [](/docs/admin/importing-dicom#setting-up-domains) to add a domain and grant access to it.
 
 <Warning>
 

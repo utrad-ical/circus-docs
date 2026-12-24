@@ -32,7 +32,6 @@ Available commands:
   dump-dicom
   export-case
   generate-password-hash
-  import-series
   migrate
   refresh-series-parameters
   register-case
@@ -50,21 +49,7 @@ At the moment, only important commands whose function cannot be accessed via the
 
 </Note>
 
-### series-import
-
-With this command, you can import DICOM series into CIRCUS. The biggest difference from using the web UI is that you don't have to make an archive file (zip/tgz) and you can import as many files as you wish.
-
-You must specify the domain the imported series will belong to.
-
-```shell-session
-$ circus series-import --domain=DOMAIN -r /path/of/file-or-dir
-```
-
-<Note>
-
-If you are within a Docker container and want to import DICOM series outside the container, you need to temporarily mount the directory containing the series data to the container. To do so, use another `-v` option when you attach to the container.
-
-</Note>
+To import DICOM files, use `circus-cli` on the computer that holds the files. See [](/docs/admin/importing-dicom).
 
 ### migrate
 

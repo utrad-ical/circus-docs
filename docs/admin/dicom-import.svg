@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 876 256">
+  <title>Two ways to import DICOM images into CIRCUS</title>
+  <desc>Files go through circus-cli. A scanner or PACS sends C-STORE requests to the optional DICOM Storage Server. Both clients send images, a token and the destination domain to the CIRCUS API.</desc>
+  <style>
+    svg {
+      --box: #f5fafc; --line: #94b9cb; --ink: #173445;
+      --api: #e6f6fc; --blue: #006b90; --arrow: #007ba5;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --box: #1d272e; --line: #516d7a; --ink: #e2edf2;
+        --api: #153949; --blue: #92ddfb; --arrow: #6abddd;
+      }
+    }
+    text { font: 16px system-ui, sans-serif; text-anchor: middle; fill: var(--ink) }
+    .name { font-size: 18px; font-weight: 650 }
+    .label { font-weight: 600; fill: var(--blue) }
+    .box { fill: var(--box); stroke: var(--line); stroke-width: 1.5 }
+    .arrow { fill: none; stroke: var(--arrow); stroke-width: 2.2; marker-end: url(#arrow) }
+  </style>
+  <defs>
+    <g id="container" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-12 3 5 0 12 3V15L-5 18-12 15Z" fill="var(--box)"/>
+      <path d="M-12 3-5 6 12 3M-5 6V18M-9 4.5V16.5"/>
+      <path d="M-1 8V15M3.5 7.2V14.2M8 6.4V13.4" stroke-linecap="round"/>
+    </g>
+    <g id="scanner" stroke="var(--blue)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M5 43V22Q5 2 28 2H42Q65 2 65 22V43Q65 46 62 46H8Q5 46 5 43Z" fill="var(--api)"/>
+      <circle cx="35" cy="24" r="17.5" fill="var(--box)"/>
+      <circle cx="35" cy="24" r="12.5" fill="#284e60"/>
+      <path d="M24 24A11 11 0 0 1 46 24" fill="none" stroke="#80adbf" stroke-width="2.5"/>
+      <path d="M30 5H40M9 22H13M9 26H13M57 22H61M57 26H61"/>
+      <rect x="27" y="43" width="16" height="12" rx="1" fill="var(--api)"/>
+      <path d="M23 55H47"/>
+      <path d="M27 28H43L51 44V48H19V44Z" fill="var(--line)"/>
+      <path d="M27 28H43L51 44H19Z" fill="var(--box)"/>
+    </g>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5 0 7Z" fill="var(--arrow)"/>
+    </marker>
+    <g id="auth">
+      <path class="arrow" d="M0 0H198"/>
+      <text x="99" y="-13" class="label">API token</text>
+      <text x="99" y="24" class="label">+ domain</text>
+    </g>
+  </defs>
+  <g transform="translate(0 62)">
+    <path d="M45 -33H67L75 -25H103V8H45Z" fill="var(--api)" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M45 -18H103" stroke="var(--blue)" stroke-width="2.5"/>
+    <text x="74" y="36" class="name">DICOM files</text>
+    <path class="arrow" d="M148 0H254"/>
+    <rect x="260" y="-46" width="226" height="92" rx="6" class="box"/>
+    <text x="373" y="-4" class="name">circus-cli</text>
+    <text x="373" y="23">On your computer</text>
+    <use href="#auth" x="492"/>
+  </g>
+  <g transform="translate(0 194)">
+    <use href="#scanner" x="39" y="-44"/>
+    <text x="74" y="37" style="font-weight:650">Scanner or PACS</text>
+    <text x="201" y="-13" class="label">C-STORE</text>
+    <path class="arrow" d="M148 0H254"/>
+    <rect x="260" y="-46" width="226" height="92" rx="6" class="box" stroke-dasharray="6 4" style="stroke:var(--blue)"/>
+    <use href="#container" x="477" y="-55"/>
+    <text x="373" y="-4" style="font-size:17px;font-weight:650">DICOM Storage Server</text>
+    <text x="373" y="23" class="label">Optional</text>
+    <use href="#auth" x="492"/>
+  </g>
+  <rect x="696" y="16" width="160" height="224" rx="6" fill="var(--api)" stroke="var(--arrow)" stroke-width="1.5"/>
+  <use href="#container" x="847" y="7"/>
+  <text x="776" y="101" class="name" style="fill:var(--blue)">CIRCUS API</text>
+  <text x="776" y="133">Checks access</text>
+  <text x="776" y="158">Imports images</text>
+</svg>
