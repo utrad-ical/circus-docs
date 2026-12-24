@@ -10,7 +10,7 @@ The Docker Compose setup described in [](/docs/admin/installation) runs all four
 
 Your browser connects only to `web`. Caddy serves the web UI and forwards requests for data and images to `api`. The API checks your permissions and reads and writes records in `mongo`. When you view images, the CIRCUS RS image server in `api` reads the DICOM files and sends the image data to your browser through `web`.
 
-The `job-runner` service starts a separate Docker container for each CAD job. You can use a local runner, a remote runner or both. All users continue to work with the same CIRCUS site.
+The `job-runner` service starts a separate Docker container for each CAD job. You can use a local runner, a remote runner or both. All users continue to work with the same CIRCUS site. See [](/docs/admin/job-runners) for details on job distribution and runner setup.
 
 ## Where CIRCUS Stores Data
 
@@ -34,23 +34,3 @@ In the standard installation, `CIRCUS_DATA_DIR` in `.env` specifies a directory 
 The `mongodb` directory holds MongoDB's own files, including the records for users, groups and projects. Use a database dump and back up the four directories shown above at the same time.
 
 The installation directory contains `compose.yaml`, `.env` and any configuration files you added. Keep a copy of these files so you can reconnect the services to the restored data. See [](/docs/admin/post-installation#what-to-back-up).
-
-## Running CAD on Another Machine
-
-For example, if the local runner is busy, a second runner can take the next job for the same plug-in. Install the same Docker image on both hosts and list it in each runner's `runner.yaml`. For a plug-in that requires a GPU, configure each runner to use a GPU on its own host.
-
-The API initiates all communication with the runner. The two hosts do not need a shared drive, and the runner does not need access to MongoDB.
-
-![The API sends input volumes to the job runner, reads the execution log and retrieves the result files.](./architecture-job.svg)
-
-1. The API puts the job in a common queue. It selects the first available runner in configuration order that has the exact Docker image registered for the plug-in.
-2. The API reads the selected DICOM images and sends the input volume and metadata to the runner. The runner starts the CAD container and makes the execution log available to the API.
-3. When the job finishes, the API retrieves the result files, checks them and saves them on the CIRCUS server. Once the API confirms that it has saved the results, the runner can remove its temporary copy.
-
-Each runner uses a working directory on its own host. For the local runner, this is `job-runner` under `CIRCUS_DATA_DIR`. Allow space for the inputs and outputs of all jobs running at once. If the API does not confirm receipt, the runner keeps the results for one hour after the job finishes by default.
-
-### Connecting a Runner
-
-The standard Compose file connects the API to `http://job-runner:8080` using the shared `CIRCUS_RUNNER_TOKEN`. For a remote runner, specify its ID, URL and token in `jobManager.options.runners` in the API's `circus.config.js`. Include the local runner in this list if you want to keep using it. For example, put the local runner first to use the remote machine only when the local runner cannot take the job.
-
-Use the same CIRCUS version on both hosts. Match the ID and token to the runner's settings, and use HTTPS to protect the token and image data in transit. In [Administration] - [Job Runners], check which runners are available and which plug-ins each one can run.

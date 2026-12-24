@@ -1,22 +1,55 @@
 ---
-title: Managing CAD Plug-ins
+title: CAD Plug-in Settings
 ---
 
-Select [Administration] - [CAD Plug-ins] from the menu at the top of the screen to display the plug-in settings screen.
+When you register a CAD plug-in, CIRCUS imports its name, version and description from `/plugin.json` in the Docker image on a job runner. The plug-in can also supply an icon, input conditions and instructions for displaying results.
 
-<Warning>
+## Registering a Plug-in
 
-You cannot register a new plug-in from this screen. To register a new plug-in, follow the steps described in [](/docs/admin/registration-cs-plugin).
+First, make the image available on at least one local or remote runner as described in [](/docs/admin/job-runners).
 
-</Warning>
+1. Select "CAD Plug-ins" from the "Administration" menu.
+1. Expand "Available to register" below the list of registered plug-ins. Check the name and version, then click "Register".
 
-To make changes to an existing plug-in, click on the line of the plug-in whose settings you wish to change from the top list.
+![The registered Brain MR Segmentation plug-in and the Register button for Lung Nodule Detector.](./register-cad-plugin.png)
 
-![CAD Plug-in Settings](cad-plugin-settings.png)
+The API retrieves the plug-in definition and any custom displays from a runner and saves them on the CIRCUS server. The plug-in now appears in the upper list.
 
-<Note>
+The **Plug-in ID** is the Docker image ID without the `sha256:` prefix. The list shows the first 12 characters. Click the copy button for the full ID. If several runners have the same image, it appears only once. CIRCUS uses the full ID to select a runner for each job.
 
-- You typically do not need to modify settings here. Depending on your machine environment, you may want to adjust "Timeout (sec)".
-- The "Display Strategy" setting allows you to modify how to display the result of the plug-in or collect feedback from users. The default display strategy specified in each plug-in is displayed here. For now, the details of this settings is described in the Developer Guide.
+## Granting Access
 
-</Note>
+Click "Edit permissions" next to the registered plug-in. Select "Read" for groups that need to view results. For groups that will also [submit jobs](/docs/users/managing-jobs#creating-a-new-job), select "Execute" as well. Click "Save".
+
+When registering a new version, you can use "Copy from" to copy permissions from the previous version. This replaces the permissions for **all groups** on the new version. Review the changes before saving.
+
+## Editing a Plug-in
+
+Click a plug-in's row to edit its settings, then click "Save". These settings apply wherever CIRCUS runs the plug-in. Each runner has its own timeout and GPU settings in `runner.yaml`.
+
+![Lung Nodule Detector accepts one CT series and uses the LesionCandidates display.](./cad-plugin-settings.png)
+
+### Name, Version and Icon
+
+You can change the name, version and icon shown in CIRCUS. Each name and version combination must be unique. Changing the name or version leaves the Plug-in ID unchanged. To install a new build, use a new version and register its image separately.
+
+### Inputs
+
+Set "Minimum series" and "Maximum series" to specify how many series a job accepts. In the example above, both are 1 and the filter is `modality:CT`, so the plug-in accepts exactly one CT series.
+
+- **All series** applies the same filter to every input.
+- **By input order** lets you set a separate filter for each position. For example, a plug-in may require a T1-weighted MR series first and a T2-weighted series second. Use "Add position" to define the second filter.
+
+Click "Add filter" to set a condition. "Images in series" counts all images in a series. "Images in selected range" counts only the images that the job will use. These conditions apply to new jobs, including jobs submitted by [](/docs/admin/auto-run).
+
+### Display Strategy
+
+The display strategy specifies how CIRCUS presents results and collects feedback. Most plug-ins supply their own JSON settings. See [](/docs/dev/cs/result-display) if you want to customize them.
+
+For plug-ins with custom displays, "Refresh displays" retrieves the display files again from a runner with the original image. Reload any open result pages afterwards.
+
+## Disabling a Plug-in on a Runner
+
+In "Administration" → "Job Runners", click "Disable" next to a plug-in to stop assigning new jobs to that runner. Running jobs continue. To use the runner again, expand "Disabled" and click "Enable".
+
+If you disable the last runner for a plug-in, CIRCUS asks for confirmation. Users can still submit jobs, but the jobs wait in the queue until you enable a runner.

@@ -35,7 +35,6 @@ Available commands:
   import-series
   migrate
   refresh-series-parameters
-  register-cad-plugin
   register-case
   register-plugin-job
   toEntry
@@ -74,7 +73,3 @@ Sometimes, database migration is necessary when you update CIRCUS. CIRCUS API au
 ```shell-session
 $ circus migrate
 ```
-
-### register-cad-plugin
-
-See [](/docs/admin/registration-cs-plugin).

@@ -164,7 +164,7 @@ Alternatively, your image can be hosted in Docker Hub or any other container reg
 
 ## 7. Install the plug-in
 
-Refer to the admin page: [](/docs/admin/registration-cs-plugin)
+Follow the instructions in [](/docs/admin/job-runners) to make the image available to a runner. Then register it as described in [](/docs/admin/cad-plugin-settings).
 
 <Warning>
 

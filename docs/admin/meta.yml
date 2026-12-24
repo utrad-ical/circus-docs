@@ -7,12 +7,14 @@ order:
   - title: CIRCUS DB
     items:
       - project-settings
+  - title: CIRCUS CS
+    items:
+      - job-runners
+      - cad-plugin-settings
+      - auto-run
   - privileges
-  - registration-cs-plugin
   - user-settings
   - group-settings
-  - job-manager
-  - cad-plugin-settings
   - server-configuration
   - access-token
   - dicom-storage-server

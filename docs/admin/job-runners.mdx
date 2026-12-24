@@ -1,0 +1,214 @@
+---
+title: Job Runners
+---
+
+A **job runner** runs CAD plug-ins in Docker containers. The [default installation](/docs/admin/installation) includes one runner on the CIRCUS server that runs one job at a time.
+
+Each runner is a small web server. You can set one up wherever the CIRCUS API can reach it, including in the cloud or at a computing center, and manage it from the same CIRCUS web UI.
+
+## Registering a Plug-in
+
+A CAD plug-in comes as a Docker image. It contains the program and a file called `/plugin.json` with the plug-in's name, version and default settings. To create your own image, see [](/docs/dev/cs/build) in the Developer Guide.
+
+Setting up a plug-in takes two steps.
+
+1. **On the runner host**, load the image and list it in `runner.yaml`. At startup, the runner reads `/plugin.json` from each listed image. The API asks the runner which plug-ins it can run.
+2. **In the CIRCUS web UI**, select a plug-in to register. The API retrieves its definition and any custom displays from a runner. If the image is on a remote runner, you can leave it there.
+
+## How CIRCUS Distributes Jobs
+
+The API manages a single queue for all CAD jobs. For each job, it checks the runners in configuration order and selects the first one with a free slot and the exact Docker image registered for the plug-in. The plug-in must also be enabled on that runner.
+
+![The first job waits for runner A while runners B and C take the lung and whole-body jobs.](./job-distribution.svg)
+
+In this example, only runner A can run the brain CAD plug-in, and its only slot is busy. The first job waits, but the next two can start immediately. The API sends the lung CAD job to runner B and the whole-body analysis to runner C.
+
+To share a plug-in between runners A and B, as with lung CAD above, load the same image on both hosts and list it in each runner's `runner.yaml`. Register it just once in CIRCUS. If the plug-in requires a GPU, configure each runner to use a GPU on its own host.
+
+## How the API and Runner Exchange Data
+
+![The API sends input volumes to the job runner, reads the execution log and retrieves the result files.](./architecture-job.svg)
+
+1. The API reads the selected DICOM images and sends the input volume and metadata to the runner.
+2. The runner starts a Docker container for the job. The API reads the execution log while the plug-in runs.
+3. The API retrieves the result files, checks them and saves them on the CIRCUS server. Once the API confirms receipt, the runner can delete its temporary copy.
+
+The API initiates all communication with the runner. The two hosts do not need a shared drive, and the runner does not need access to MongoDB.
+
+## Setting Up the Local Runner
+
+The following steps assume you used the Compose file in [](/docs/admin/installation). The runner starts with an empty list of plug-ins.
+
+<Steps>
+
+### Load the Docker Image
+
+If you received a plug-in as a Docker archive, open a terminal on the runner host and [load the image](https://docs.docker.com/reference/cli/docker/image/load/).
+
+```bash
+docker image load -i lung-detector-1.0.0.tar
+```
+
+Look for a line like `Loaded image: example/lung-detector:1.0.0`. Use the image name and tag shown there in the next step. If the plug-in is distributed through a registry, use `docker pull` with the image name supplied by the developer instead.
+
+### Create runner.yaml
+
+Create a text file named `runner.yaml` in the same folder as `compose.yaml`. You can also download [runner.example.yaml](https://github.com/utrad-ical/circus/blob/master/packages/circus-job-runner/runner.example.yaml) and replace `plugins: []` with your list.
+
+```yaml title="runner.yaml" {5-7}
+id: local
+workDir: /var/circus/runner
+retentionSeconds: 3600
+maxConcurrency: 1
+plugins:
+  - image: example/lung-detector:1.0.0
+    timeout: 3000
+```
+
+For the standard installation, keep the first four lines as shown. Compose supplies the shared `CIRCUS_RUNNER_TOKEN` and the host path of the working directory. The API connects to the runner at `http://job-runner:8080`.
+
+Under `plugins`, start each entry with `- image:`. Indent with spaces and line up `timeout` and `gpus` with `image`. For example, if you already have a brain MR plug-in, the list might look like this.
+
+```yaml title="runner.yaml (excerpt)"
+plugins:
+  - image: example/brain-segmentation:2.0.0
+    timeout: 600
+    gpus: [0]
+  - image: example/lung-detector:1.0.0
+    timeout: 3000
+```
+
+- `timeout` limits the running time of this plug-in in seconds. The default is 3000 seconds (50 minutes). Set it to `0` for no time limit.
+- `gpus` specifies which GPUs the CAD container can use. Omit it for a CPU plug-in. Use `[0]` for the first GPU, `[0, 1]` for two GPUs or `all` for all GPUs. For NVIDIA GPUs, first [configure Docker on the runner host](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
+
+### Mount the File
+
+Open `compose.yaml`. Under `job-runner`, remove the `#` and the following space from the `runner.yaml` line. Keep the two existing mounts.
+
+```yaml title="compose.yaml (excerpt)" {6}
+services:
+  job-runner:
+    volumes:
+      - ${CIRCUS_DATA_DIR:-/var/circus/data}/job-runner:/var/circus/runner
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./runner.yaml:/var/circus/runner.yaml:ro
+```
+
+The last line mounts your file as read-only. Wait for any running jobs to finish, as restarting the runner interrupts them. Then run this command in the folder containing `compose.yaml`.
+
+```bash
+docker compose up -d --force-recreate job-runner
+```
+
+Repeat this command whenever you change `runner.yaml` or replace an image. The runner checks its images only at startup.
+
+### Check the Runner
+
+In the "Administration" menu, select "Job Runners". Expand "Unregistered" to find the new plug-in. In this example, the runner can already run Brain MR Segmentation and has just found Lung Nodule Detector.
+
+![A healthy local runner with one active plug-in and Lung Nodule Detector under Unregistered.](./job-runners.png)
+
+If the runner shows "Degraded", check "Configuration Errors" for images it could not load. Other valid images are still available. Correct the image or configuration and restart the runner.
+
+Click "Register in CAD Plug-ins" and continue with [](/docs/admin/cad-plugin-settings).
+
+</Steps>
+
+## Runner Settings
+
+The settings above `plugins` apply to the entire runner.
+
+| Setting            | Meaning                                                                                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`               | A stable name that matches the ID in the API configuration. Give each runner a different ID.                                                    |
+| `workDir`          | The working directory **inside** the runner container. Compose mounts the host's `job-runner` directory here.                                   |
+| `retentionSeconds` | How long to keep temporary results and logs after a job ends if the API has not confirmed receipt. The default is one hour.                     |
+| `maxConcurrency`   | The maximum number of jobs the runner accepts at once, across all its plug-ins. The API also limits the number of jobs it sends to each runner. |
+
+Each runner needs space on its own host for the inputs and outputs of all jobs running at once. The local runner uses the `job-runner` directory under `CIRCUS_DATA_DIR`.
+
+To run two jobs at once, set `maxConcurrency` to `2` in both `runner.yaml` and the corresponding [API configuration](#on-the-circus-server).
+
+## Adding a Remote Runner
+
+This example keeps the local runner and adds a second one called `lab`. Use the same CIRCUS version on both hosts and use HTTPS to protect the token and image data in transit.
+
+### On the Remote Machine
+
+Install Docker and Compose and load the CAD images on this machine. Create a folder for the runner with these three files.
+
+- `.env` — Use the same `CIRCUS_TAG` as the API. Generate a separate `CIRCUS_RUNNER_TOKEN` with `openssl rand -hex 32` and keep it private.
+- `runner.yaml` — Follow the local example, change the ID to `lab` and list only the images on this host.
+- `compose.yaml` — Use just the runner service. The following example assumes an HTTPS reverse proxy on the remote host forwards requests from `https://runner.example.org` to `http://127.0.0.1:8080`.
+
+```yaml title="compose.yaml on the remote machine"
+services:
+  job-runner:
+    image: ghcr.io/utrad-ical/circus-job-runner:${CIRCUS_TAG}
+    init: true
+    ports:
+      - '127.0.0.1:8080:8080'
+    volumes:
+      - /var/circus/data/job-runner:/var/circus/runner
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./runner.yaml:/var/circus/runner.yaml:ro
+    environment:
+      CIRCUS_RUNNER_TOKEN: ${CIRCUS_RUNNER_TOKEN}
+      CIRCUS_RUNNER_HOST_WORK_DIR: /var/circus/data/job-runner
+    restart: unless-stopped
+```
+
+If you change the host directory in the first mount, set `CIRCUS_RUNNER_HOST_WORK_DIR` to the same absolute path. Docker uses this path to give the CAD containers access to their inputs and outputs.
+
+Sign in to GHCR as in [](/docs/admin/installation#download-the-images) and run `docker compose up -d` in this folder.
+
+### On the CIRCUS Server
+
+In `.env`, add `LAB_RUNNER_TOKEN=` followed by the token you generated on the remote machine. Keep the existing local token.
+
+Create `circus.config.js` next to `compose.yaml`. If you already have this file, add the `jobManager` settings to it. Replace the example URL with your runner's HTTPS URL.
+
+```js title="circus.config.js"
+export default {
+  jobManager: {
+    options: {
+      runners: [
+        {
+          id: 'local',
+          endpoint: 'http://job-runner:8080',
+          token: process.env.CIRCUS_RUNNER_TOKEN,
+          maxConcurrency: 1
+        },
+        {
+          id: 'lab',
+          endpoint: 'https://runner.example.org',
+          token: process.env.LAB_RUNNER_TOKEN,
+          maxConcurrency: 1
+        }
+      ]
+    }
+  }
+};
+```
+
+This list replaces the default connection. Include `local` to keep using it. Each entry's ID and token must match the settings on that runner.
+
+In `compose.yaml`, uncomment the `circus.config.js` mount under `api` and add the second token to its `environment`.
+
+```yaml title="compose.yaml (excerpt)" {6,9}
+services:
+  api:
+    volumes:
+      - ${CIRCUS_DATA_DIR:-/var/circus/data}:/var/circus/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./circus.config.js:/var/circus/circus.config.js:ro
+    environment:
+      CIRCUS_RUNNER_TOKEN: ${CIRCUS_RUNNER_TOKEN:?Set a shared runner token}
+      LAB_RUNNER_TOKEN: ${LAB_RUNNER_TOKEN:?Set the remote runner token}
+```
+
+Recreate the API container and check that both runners appear in "Job Runners".
+
+```bash
+docker compose up -d --no-deps --force-recreate api
+```
