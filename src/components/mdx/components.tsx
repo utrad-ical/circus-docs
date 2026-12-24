@@ -1,5 +1,6 @@
 import type { MDXComponents } from 'mdx/types';
 import type { ArticleEntry } from '../../utils/scanArticles.ts';
+import ProductLabel from '../ProductLabel.tsx';
 import { Danger, Important, Info, Note, Tip, Warning } from './Admonition.tsx';
 import Anchor from './Anchor.tsx';
 import ApiPreamble from './ApiPreamble.tsx';
@@ -25,6 +26,8 @@ const createComponents = (
   h4: H4,
   ApiPreamble,
   ApiReference,
+  CS: () => <ProductLabel name="CS" />,
+  DB: () => <ProductLabel name="DB" />,
   Danger,
   Icon,
   Important,

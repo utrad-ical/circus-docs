@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="76 294 1448 418">
+  <title>Data transferred for a CAD job</title>
+  <style>
+    svg {
+      --api: #f4f8fb; --line: #94b9cb; --ink: #183747; --blue: #006b90;
+      --runner: #e3f6eb; --green: #095637; --edge: #198250;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --api: #1d272e; --line: #516d7a; --ink: #e2edf2; --blue: #92ddfb;
+        --runner: #163a30; --green: #b2e8cc; --edge: #57b988;
+      }
+    }
+    text { font: 27px system-ui, sans-serif; text-anchor: middle; fill: var(--ink) }
+    .title { font-size: 34px; font-weight: 700 }
+    .runner text { fill: var(--green) }
+    .transfer text { fill: var(--blue); font-weight: 600 }
+    .transfer path { stroke: var(--blue); stroke-width: 3.6; marker-end: url(#arrow) }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8Z" fill="var(--blue)"/>
+    </marker>
+  </defs>
+  <rect x="82" y="302" width="404" height="402" rx="8" fill="var(--api)" stroke="var(--line)" stroke-width="2"/>
+  <text class="title" x="284" y="379">CIRCUS API</text>
+  <text x="284" y="469">Reads DICOM images</text>
+  <text x="284" y="534">Prepares input volumes</text>
+  <text x="284" y="599">Checks and saves results</text>
+  <g class="runner">
+    <rect x="1114" y="302" width="404" height="402" rx="8" fill="var(--runner)" stroke="var(--edge)" stroke-width="3"/>
+    <text class="title" x="1316" y="379">Job runner</text>
+    <text x="1316" y="469">Unpacks the input</text>
+    <text x="1316" y="534">Starts a CAD container</text>
+    <text x="1316" y="599">Holds results temporarily</text>
+  </g>
+  <g class="transfer">
+    <text x="800" y="359">Input volume and metadata</text>
+    <path d="M518 392 H1080"/>
+    <text x="800" y="491">Execution log</text>
+    <path d="M1082 524 H520"/>
+    <text x="800" y="623">Result files</text>
+    <path d="M1082 656 H520"/>
+  </g>
+</svg>

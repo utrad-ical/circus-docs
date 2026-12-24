@@ -1,0 +1,15 @@
+.label {
+  display: inline-block;
+  vertical-align: 0.1em;
+  padding: 2px 7px;
+  background: var(--circus-db);
+  color: var(--theme-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+
+  &[data-product='CS'] {
+    background: var(--circus-cs);
+  }
+}

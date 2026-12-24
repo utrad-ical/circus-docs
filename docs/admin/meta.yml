@@ -2,6 +2,7 @@ title: Administrator Guide
 order:
   - installation
   - post-installation
+  - architecture
   - migration-v2
   - privileges
   - registration-cs-plugin

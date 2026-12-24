@@ -28,7 +28,7 @@
   }
 
   & [data-section] {
-    --section-bg: #3165af;
+    --section-bg: var(--circus-db);
     --section-color: light-dark(
       var(--section-bg),
       color-mix(in oklch, var(--section-bg), white 50%)
@@ -36,7 +36,7 @@
     margin: 12px 0 12px 10px;
 
     &[data-section='CS'] {
-      --section-bg: #b62e69;
+      --section-bg: var(--circus-cs);
     }
 
     & > ul {
@@ -72,15 +72,8 @@
 }
 
 .sectionTitle {
-  width: fit-content;
+  display: flex;
   margin: 0;
-  padding: 2px 7px;
-  background: var(--section-bg);
-  color: var(--theme-text);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.08em;
 }
 
 .link,

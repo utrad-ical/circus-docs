@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Link, useRouter } from 'waku';
 import { ChevronIcon, MenuIcon } from './icons.tsx';
+import ProductLabel, { type Product } from './ProductLabel.tsx';
 import styles from './SideBar.module.css';
 
 /** The subset of the scanned tree the sidebar needs. */
@@ -12,7 +13,7 @@ export type SideBarEntry =
 
 const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
 
-const sectionLabels = new Map([
+const sectionLabels = new Map<string, Product>([
   ['CIRCUS DB', 'DB'],
   ['CIRCUS CS', 'CS']
 ]);
@@ -61,7 +62,9 @@ const Entry = (props: EntryProps) => {
   return (
     <li data-section={section}>
       {section ? (
-        <h3 className={styles.sectionTitle}>{section}</h3>
+        <h3 className={styles.sectionTitle}>
+          <ProductLabel name={section} />
+        </h3>
       ) : (
         <button
           type="button"

@@ -95,6 +95,7 @@ The following components can be used without importing them.
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `<Note>`, `<Tip>`, `<Info>`, `<Important>`, `<Warning>`, `<Danger>` | Boxes for supplementary information. `title` replaces the label (`<Tip title="Some title">`). Put blank lines around the content. |
 | `<Icon icon="rs-icon-brush" />`                                     | An icon of CIRCUS                                                                                                                 |
+| `<DB />` / `<CS />`                                                 | Inline labels for CIRCUS DB and CIRCUS CS                                                                                         |
 | `<Tabs>` / `<TabItem>`                                              | Switchable tabs                                                                                                                   |
 | `<Steps>`                                                           | A numbered procedure. Each `###` heading starts a step. Leave blank lines around the content.                                     |
 | `<ParamList>`                                                       | Turns a list of `- 'Name': description` into a definition list                                                                    |

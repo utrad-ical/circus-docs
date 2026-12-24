@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 344">
+  <title>Database records and the files they refer to</title>
+  <style>
+    svg {
+      --paper: #f5fafc; --ink: #173445; --muted: #365b6b; --blue: #00698e;
+      --rule: #cee0e9; --accent: #4598b5; --folder: #d9eef6;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --paper: #1d272e; --ink: #e2edf2; --muted: #b4cdd9; --blue: #92ddfb;
+        --rule: #364f5b; --accent: #6abddd; --folder: #214558;
+      }
+    }
+    text { font: 15px system-ui, sans-serif; fill: var(--muted) }
+    .title { font-size: 17px; font-weight: 650; fill: var(--blue) }
+    .record { font-size: 16px; font-weight: 650; fill: var(--ink) }
+    .dir { font: 600 16px ui-monospace, monospace; fill: var(--ink) }
+    .id { text-anchor: middle; font-size: 14px; fill: var(--blue) }
+  </style>
+  <defs>
+    <g id="link" stroke="var(--accent)" stroke-width="1.5" fill="none">
+      <path d="M270 0H500m-7-6 7 6-7 6"/>
+      <circle cx="270" cy="0" r="3" fill="var(--accent)"/>
+      <path d="M520-17h11l5 5h14v18h-30z" fill="var(--folder)" stroke-linejoin="round"/>
+      <path d="M520-8h30"/>
+    </g>
+  </defs>
+  <rect width="800" height="344" rx="6" fill="var(--paper)"/>
+  <text class="title" x="22" y="30">MongoDB records</text>
+  <text class="title" x="520" y="30">Files on the host</text>
+  <path d="M22 46H778M22 119H778M22 192H778M22 265H778" fill="none" stroke="var(--rule)"/>
+  <g transform="translate(0 90)">
+    <text class="record" x="22" y="-12">Series</text>
+    <text x="22" y="10">Study, modality, image range</text>
+    <use href="#link"/>
+    <text class="id" x="385" y="-9">Series UID</text>
+    <text class="dir" x="564" y="-12">dicom/</text>
+    <text x="564" y="10">DICOM images</text>
+  </g>
+  <g transform="translate(0 163)">
+    <text class="record" x="22" y="-12">Case revision</text>
+    <text x="22" y="10">Attributes and label names</text>
+    <use href="#link"/>
+    <text class="id" x="385" y="-9">SHA-1 hash</text>
+    <text class="dir" x="564" y="-12">labels/</text>
+    <text x="564" y="10">Voxel data</text>
+  </g>
+  <g transform="translate(0 236)">
+    <text class="record" x="22" y="-12">CAD job</text>
+    <text x="22" y="10">Status, results and feedback</text>
+    <use href="#link"/>
+    <text class="id" x="385" y="-9">Job ID</text>
+    <text class="dir" x="564" y="-12">plugin-results/</text>
+    <text x="564" y="10">Result files and logs</text>
+  </g>
+  <g transform="translate(0 309)">
+    <text class="record" x="22" y="-12">CAD plug-in</text>
+    <text x="22" y="10">Name, version and settings</text>
+    <use href="#link"/>
+    <text class="id" x="385" y="-9">Plug-in ID</text>
+    <text class="dir" x="564" y="-12">plugin-cache/</text>
+    <text x="564" y="10">Custom display files</text>
+  </g>
+</svg>
