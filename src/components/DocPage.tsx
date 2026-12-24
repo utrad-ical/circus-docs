@@ -7,7 +7,7 @@ import scanArticles, {
   findAncestors,
   flattenEntries
 } from '../utils/scanArticles.ts';
-import components from './mdx/components.tsx';
+import createComponents from './mdx/components.tsx';
 import TableOfContents from './TableOfContents.tsx';
 import articleStyles from './Article.module.css';
 import styles from './DocPage.module.css';
@@ -18,9 +18,8 @@ import styles from './DocPage.module.css';
 const DocPage = async (props: { routePath: string }) => {
   const { routePath } = props;
   const entries = await scanArticles();
-  const article = flattenEntries(entries, { includeHidden: true }).find(
-    a => a.path === routePath
-  );
+  const articles = flattenEntries(entries, { includeHidden: true });
+  const article = articles.find(a => a.path === routePath);
   if (!article) return notFound();
 
   const { default: Content, toc } = await loadDoc(article.file);
@@ -46,7 +45,7 @@ const DocPage = async (props: { routePath: string }) => {
         </nav>
         <article className={articleStyles.article} data-pagefind-body>
           {!toc.some(h => h.rank === 1) && <h1>{article.title}</h1>}
-          <Content components={components} />
+          <Content components={createComponents(articles, article)} />
         </article>
         {(prev || next) && (
           <nav className={styles.pager} aria-label="Docs pages">

@@ -23,7 +23,7 @@ Series Search
 : Go to [DICOM Series Search](/docs/users/series-search) screen.
 
 Case Search
-: Go to [Case Search](/docs/users/case-search) screen of CIRCUS DB.
+: Go to [](/docs/users/case-search) screen of CIRCUS DB.
 
 Plug-In Job Search
-: Go to [Plug-in Job Search](/docs/users/plugin-job-search) screen of CIRCUS CS.
+: Go to [](/docs/users/plugin-job-search) screen of CIRCUS CS.

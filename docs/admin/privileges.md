@@ -28,7 +28,7 @@ After the installation, you have one predefined user (`circus`), which belongs t
 
 <Danger>
 
-You must protect this default account after the initial login. For details, see [Post-installation Steps](/docs/admin/post-installation#first-login).
+You must protect this default account after the initial login. For details, see [](/docs/admin/post-installation#first-login).
 
 </Danger>
 
@@ -70,7 +70,7 @@ Each DICOM series imported (uploaded) to CIRCUS will have a string label called 
 
 Unlike users, **a series must belong to precisely one domain**. A series cannot be imported without a domain, and a series cannot belong to more than one domain.
 
-The list of available domains must first be declared via [Server Configuration](/docs/admin/server-configuration). The `default` domain is the only predefined domain.
+The list of available domains must first be declared via [](/docs/admin/server-configuration). The `default` domain is the only predefined domain.
 
 <Warning>
 
@@ -91,7 +91,7 @@ A domain does not necessarily have to follow the format of internet domains (e.g
 
 ### Cases (CIRCUS DB)
 
-CIRCUS DB's cases have an additional layer of access control based on the project it belongs to. For details, see [Group Settings](/docs/admin/group-settings).
+CIRCUS DB's cases have an additional layer of access control based on the project it belongs to. For details, see [](/docs/admin/group-settings).
 
 ### Plug-in Jobs (CIRCUS CS)
 

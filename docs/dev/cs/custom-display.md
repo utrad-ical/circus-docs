@@ -69,7 +69,7 @@ This will generate the following files along with dependencies:
 
 ### Place Your Main Executable at `docker/apps`
 
-Under `docker/apps/`, you will see `cad.js`, which is a sample program that only outputs dummy results. Replace it with your main executable (written in any language you like). Read [this page](/docs/dev/cs/build) for the details.
+Under `docker/apps/`, you will see `cad.js`, which is a sample program that only outputs dummy results. Replace it with your main executable (written in any language you like). Read [](/docs/dev/cs/build) for the details.
 
 ### Edit Dockerfile and Manifest File at `docker`
 
@@ -127,7 +127,7 @@ filename: "remoteEntry.js",
 
 Save result files to send to your custom display. The following files need to be changed.  
 `data`: Simulated directory to save output files of your CIRCUS CS plug-in.  
-`src/sampleJob.json`: Simulation of the most of the important data provided via `useCsResults()` custom hook. Read [here](/docs/dev/cs/custom-display#accessing-the-cad-data) for the details.
+`src/sampleJob.json`: Simulation of the most of the important data provided via `useCsResults()` custom hook. Read [](/docs/dev/cs/custom-display#accessing-the-cad-data) for the details.
 
 Run mock REST API server. This server can send files in `data`. The default port number is 3000.
 

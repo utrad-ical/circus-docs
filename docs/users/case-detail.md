@@ -2,7 +2,7 @@
 title: Case Editor
 ---
 
-To start editing a case, click one of the \[View\] buttons to the right of the [Case Search](/docs/users/case-search) result to enter a case editor.
+To start editing a case, click one of the \[View\] buttons to the right of the [](/docs/users/case-search) result to enter a case editor.
 
 ## Case Editor Overview
 
@@ -122,7 +122,7 @@ CIRCUS remembers the last selection you made. To create another label of the sam
 
 </Tip>
 
-Among these, Voxel labels are special and are explained in a [separate page](/docs/users/case-voxel-labels).
+Among these, Voxel labels are special and are explained in [](/docs/users/case-voxel-labels).
 
 Labels can be sorted manually by dragging, but you cannot move a label to under another series when multiple series are in a case.
 

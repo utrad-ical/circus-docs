@@ -77,4 +77,4 @@ $ circus migrate
 
 ### register-cad-plugin
 
-See [Registration of CS Plug-in](/docs/admin/registration-cs-plugin).
+See [](/docs/admin/registration-cs-plugin).

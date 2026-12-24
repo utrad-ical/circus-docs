@@ -51,4 +51,4 @@ To support multiple-reader scenarios, CIRCUS CS has an feedback integration mech
 
 ### Building Your Own Display
 
-Internally, displays are implemented as React components. A developer with the knowledge about React can provide a custom display (i.e., React component) to show plug-in results in an arbitrary way or collect complex feedback data from users. For details, see [Custom Result Display](/docs/dev/cs/custom-display).
+Internally, displays are implemented as React components. A developer with the knowledge about React can provide a custom display (i.e., React component) to show plug-in results in an arbitrary way or collect complex feedback data from users. For details, see [](/docs/dev/cs/custom-display).

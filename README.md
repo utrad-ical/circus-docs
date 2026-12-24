@@ -83,7 +83,11 @@ In addition to GitHub Flavored Markdown, the following is available.
 - `#123` becomes a link to the issue of utrad-ical/circus.
 - Images are placed next to the documents and referred to by relative paths (`![Home](home.png)`).
 
-Links to other documents are written as the paths of the pages (`[Log in](/docs/users/login)`).
+Use the page path to link to another document. Leave the link text empty to use the destination's `sidebar_label` or, if omitted, its title.
+
+- `[](/docs/admin/migration-v2)` displays “Migrating to 2.0”.
+- `[](/docs/admin/installation#install-circus)` and `[](#install-circus)` use the heading text on another page and on the current page, respectively.
+- `[Sign in](/docs/users/login)` keeps the text you wrote.
 
 The following components can be used without importing them.
 

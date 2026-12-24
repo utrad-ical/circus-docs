@@ -46,4 +46,4 @@ title: Choice
 
 ## Note
 
-This can be used at the "root" level of `displayStrategy`, but it is also suitable as the `feedbackListener` of the [LesionCandidates](/docs/dev/cs/displays/lesion-candidates) display.
+This can be used at the "root" level of `displayStrategy`, but it is also suitable as the `feedbackListener` of the [](/docs/dev/cs/displays/lesion-candidates) display.

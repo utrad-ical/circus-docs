@@ -7,10 +7,10 @@ Required setting: [**Readable Projects**](/docs/admin/group-settings#settings-re
 ### Request
 
 This API allows filtering and sorting by query parameters.
-See [**Making Search Queries**](/docs/dev/making-search-queries) for more information.
+See **[](/docs/dev/making-search-queries)** for more information.
 
 `filter` (query parameter, optional)
-: Specifies the search criterion in JSON string. See [Forming Filters](/docs/dev/making-search-queries#forming-filters) and [Available Filter Keys](#available-filter-keys).
+: Specifies the search criterion in JSON string. See [](/docs/dev/making-search-queries#forming-filters) and [](#available-filter-keys).
 
 `sort` (query parameter, optional)
 : Sort order of search results.

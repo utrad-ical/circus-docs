@@ -22,7 +22,7 @@ You need sufficient privileges to create a case in a project. If the following s
 
 1. [Import the DICOM images](/docs/users/series-import) you want to use.
 
-1. Go to [Series Search](/docs/users/series-search) screen and find the series you want to make a case from. From the [+ New] dropdown menu, select "New Case".
+1. Go to [](/docs/users/series-search) screen and find the series you want to make a case from. From the [+ New] dropdown menu, select "New Case".
 
 1. In the "New Case" screen, do the following:
    - Select the project this case will belong to. Only the administrator can create or edit projects.

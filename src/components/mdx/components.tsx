@@ -1,4 +1,5 @@
 import type { MDXComponents } from 'mdx/types';
+import type { ArticleEntry } from '../../utils/scanArticles.ts';
 import { Danger, Important, Info, Note, Tip, Warning } from './Admonition.tsx';
 import Anchor from './Anchor.tsx';
 import ApiPreamble from './ApiPreamble.tsx';
@@ -13,8 +14,11 @@ import { TabItem, Tabs } from './Tabs.tsx';
 /**
  * Components available in every document without importing them.
  */
-const components: MDXComponents = {
-  a: Anchor,
+const createComponents = (
+  articles: ArticleEntry[],
+  current: ArticleEntry
+): MDXComponents => ({
+  a: props => <Anchor {...props} articles={articles} current={current} />,
   pre: CodeBlock,
   h2: H2,
   h3: H3,
@@ -34,6 +38,6 @@ const components: MDXComponents = {
   Tabs,
   Tip,
   Warning
-};
+});
 
-export default components;
+export default createComponents;

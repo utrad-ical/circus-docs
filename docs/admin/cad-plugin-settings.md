@@ -6,7 +6,7 @@ Select [Administration] - [CAD Plug-ins] from the menu at the top of the screen 
 
 <Warning>
 
-You cannot register a new plug-in from this screen. To register a new plug-in, follow the steps described in [this page](/docs/admin/registration-cs-plugin).
+You cannot register a new plug-in from this screen. To register a new plug-in, follow the steps described in [](/docs/admin/registration-cs-plugin).
 
 </Warning>
 

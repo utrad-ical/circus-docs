@@ -26,7 +26,7 @@ The access token must be stored securely. Someone who knows this access token wi
 
 ### Via CLI
 
-Attach to Bash in the CIRCUS container (see [Installation](/docs/admin/installation)), and run the following commands.
+Attach to Bash in the CIRCUS container (see [](/docs/admin/installation)), and run the following commands.
 
 ```shell-session title="Inside the container"
 # /circus/services.sh &

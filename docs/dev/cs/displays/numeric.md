@@ -44,4 +44,4 @@ Use `multipleOf: 1` if you want to ensure the input value is an integer.
 
 ## Note
 
-This can be used at the "root" level of `displayStrategy`, but it is also suitable as the `feedbackListener` of the [LesionCandidates](/docs/dev/cs/displays/lesion-candidates) display.
+This can be used at the "root" level of `displayStrategy`, but it is also suitable as the `feedbackListener` of the [](/docs/dev/cs/displays/lesion-candidates) display.

@@ -146,7 +146,7 @@ If you are planning to use CIRCUS CS built-in displays (such as `LesionCandidate
 
 The [built-in display reference pages](/docs/dev/cs/displays) explain how to prepare your `results.json` for each display.
 
-If you are planning to build a custom Display using React, you can store any data in `results.json`. See: [Custom Result Display](/docs/dev/cs/custom-display)
+If you are planning to build a custom Display using React, you can store any data in `results.json`. See: [](/docs/dev/cs/custom-display)
 
 ## Other Restrictions
 

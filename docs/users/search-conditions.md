@@ -12,7 +12,7 @@ This finds CT series of patients aged 40 to 60 whose name starts with "JOHN".
 
 <Note>
 
-For now, search conditions written this way are available in the command-line tool `circus-cli` (see [Using circus-cli](#using-circus-cli)). The search screens of the web interface will support them in a future version.
+For now, search conditions written this way are available in the command-line tool `circus-cli` (see [](#using-circus-cli)). The search screens of the web interface will support them in a future version.
 
 </Note>
 
@@ -32,7 +32,7 @@ modality:CT sex:F
 
 This finds CT series of female patients.
 
-Values must match exactly, including uppercase and lowercase letters: `modality:ct` does not find series whose modality is "CT". To find values that only partly match, see [Partial Matches](#partial-matches).
+Values must match exactly, including uppercase and lowercase letters: `modality:ct` does not find series whose modality is "CT". To find values that only partly match, see [](#partial-matches).
 
 ## Numbers and Dates
 

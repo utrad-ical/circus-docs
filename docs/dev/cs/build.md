@@ -94,7 +94,7 @@ Note that you **cannot write comments** in the real JSON file.
 : Background color of the icon. Must be in the 6-digit hex format.
 
 `displayStrategy`
-: An array of objects that describes how to display the plug-in results by default. For details of how this works, read [Presenting CAD Results](/docs/dev/cs/result-display). If you want examples, refer to [Built-in Displays](/docs/dev/cs/displays) reference pages.
+: An array of objects that describes how to display the plug-in results by default. For details of how this works, read [](/docs/dev/cs/result-display). For examples, see [](/docs/dev/cs/displays).
 
 <Note>
 
@@ -164,7 +164,7 @@ Alternatively, your image can be hosted in Docker Hub or any other container reg
 
 ## 7. Install the plug-in
 
-Refer to the admin page: [Registration of CS Plug-ins](/docs/admin/registration-cs-plugin)
+Refer to the admin page: [](/docs/admin/registration-cs-plugin)
 
 <Warning>
 

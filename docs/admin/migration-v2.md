@@ -63,7 +63,7 @@ plugins:
     # gpus: [0]
 ```
 
-Review timeouts (in seconds) and GPU assignments. The old `runConfiguration` settings are not copied to the runner. If you used `CAD+remote`, see [Plug-in Compatibility](#plug-in-compatibility).
+Review timeouts (in seconds) and GPU assignments. The old `runConfiguration` settings are not copied to the runner. If you used `CAD+remote`, see [](#plug-in-compatibility).
 
 ## Moving the Database to MongoDB 9.0
 

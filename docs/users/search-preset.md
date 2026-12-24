@@ -6,9 +6,9 @@ As the number of items (series, cases, and plug-in jobs) managed in CIRCUS incre
 
 The description in this page applies to the following three types of search:
 
-- [Series Search](/docs/users/series-search)
-- [Case Search](/docs/users/case-search) (CIRCUS DB)
-- [Plug-in Job Search](/docs/users/plugin-job-search) (CIRCUS CS)
+- [](/docs/users/series-search)
+- [](/docs/users/case-search) (CIRCUS DB)
+- [](/docs/users/plugin-job-search) (CIRCUS CS)
 
 ## Search Presets
 
@@ -34,7 +34,7 @@ A search preset is a named set of search conditions that you use frequently.
 
 ### Deleting a Search Preset
 
-You can delete a saved search preset in the [User Preference](/docs/users/user-preference) page.
+You can delete a saved search preset in the [](/docs/users/user-preference) page.
 
 ## My List
 

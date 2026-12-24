@@ -32,7 +32,7 @@ You can delete preset search conditions created in each search screen (series, c
 
 ## CIRCUS DB
 
-\*: can be changed also in the [Case Editor](/docs/users/case-detail).
+\*: can be changed also in the [](/docs/users/case-detail).
 
 Reference lines\*
 : Sets the visibility of reference lines.
