@@ -28,7 +28,7 @@ After the installation, you have one predefined user (`circus`), which belongs t
 
 <Danger>
 
-You must protect this default account after the initial login. For details, see [Installation](/docs/admin/installation).
+You must protect this default account after the initial login. For details, see [Post-installation Steps](/docs/admin/post-installation#first-login).
 
 </Danger>
 

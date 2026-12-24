@@ -1,11 +1,27 @@
 .tabs {
   margin: 1.25em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  & > [role='tabpanel'] {
+    padding: 16px;
+
+    & > :first-child {
+      margin-top: 0;
+    }
+
+    & > :last-child {
+      margin-bottom: 0;
+    }
+  }
 }
 
 .tabList {
   display: flex;
   gap: 4px;
   border-bottom: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
 }
 
 .tab {

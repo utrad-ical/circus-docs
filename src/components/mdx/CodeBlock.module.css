@@ -18,8 +18,9 @@
   position: relative;
 
   & pre {
+    --padding-x: 14px;
     margin: 0;
-    padding: 12px 14px;
+    padding: 12px var(--padding-x);
     overflow-x: auto;
     font-family: var(--font-mono);
     font-size: 0.875rem;
@@ -29,6 +30,22 @@
 
   & code {
     font: inherit;
+  }
+
+  & code:has(> :global(.highlighted)) {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  & code > :global(.highlighted) {
+    display: inline-block;
+    width: calc(100% + 2 * var(--padding-x));
+    margin-inline: calc(-1 * var(--padding-x));
+    padding-inline: var(--padding-x);
+    vertical-align: top;
+    background: color-mix(in oklch, var(--link) 12%, var(--surface));
+    box-shadow: inset 3px 0 var(--link);
   }
 }
 

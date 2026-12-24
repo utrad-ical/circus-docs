@@ -2,6 +2,7 @@ import mdx from '@mdx-js/rollup';
 import rehypeShikiFromHighlighter, {
   type RehypeShikiCoreOptions
 } from '@shikijs/rehype/core';
+import { transformerMetaHighlight } from '@shikijs/transformers';
 import type { Root } from 'hast';
 import rehypeSlug from 'rehype-slug';
 import remarkDeflist from 'remark-deflist';
@@ -31,7 +32,8 @@ const highlighter = createHighlighterCore({
     import('shiki/langs/python.mjs'),
     import('shiki/langs/shellsession.mjs'),
     import('shiki/langs/tsx.mjs'),
-    import('shiki/langs/typescript.mjs')
+    import('shiki/langs/typescript.mjs'),
+    import('shiki/langs/yaml.mjs')
   ],
   langAlias: { 'shell-session': 'shellsession' }
 });
@@ -45,6 +47,7 @@ const shikiOptions: RehypeShikiCoreOptions = {
     title: /\btitle=(?:"([^"]*)"|(\S+))/.exec(meta)?.slice(1).find(Boolean)
   }),
   transformers: [
+    transformerMetaHighlight(),
     {
       pre(node) {
         const title = (this.options.meta as { title?: string })?.title;

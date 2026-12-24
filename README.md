@@ -79,6 +79,7 @@ In addition to GitHub Flavored Markdown, the following is available.
 
 - Definition lists (a term followed by lines starting with `: `).
 - Titles of code blocks: ` ```js title="index.js" `.
+- Highlight lines in a code block with ` ```js {1,3-5} ` or ` ```js title="index.js" {1,3-5} `.
 - `#123` becomes a link to the issue of utrad-ical/circus.
 - Images are placed next to the documents and referred to by relative paths (`![Home](home.png)`).
 

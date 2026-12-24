@@ -1,183 +1,103 @@
 ---
 title: Installation
-sidebar_label: Installation
 ---
 
-The easiest way to install CIRCUS is to use the official Docker image hosted on Docker Hub.
+This guide describes how to install CIRCUS on a single Linux host. If you already use CIRCUS 1.x, see [Migrating to 2.0](/docs/admin/migration-v2).
 
-<Important>
+## Install Docker and Docker Compose
 
-As of July 2022, CIRCUS has not been tested on Docker running on macOS.
+Install Docker Engine, including Docker Compose, following the [official instructions](https://docs.docker.com/engine/install/).
 
-</Important>
+Docker runs each service in a container. Docker Compose reads the service definitions from a file named `compose.yaml` and starts the containers together. Check that you can run both commands on the host.
 
-## Download and Configure CIRCUS Docker Image
-
-The following steps assume that the **CIRCUS data folder** (the directory that will contain all persistent data on the host machine) is `/var/circus/data`. You can change this to any directory. For example, if your host machine is Windows and you want to set the data folder as `C:\circus\data`, replace the following `/var/circus/data` with `/c/circus/data`. Please choose a directory that does not affect the operation of the host machine and the Docker container.
-
-### Install Docker
-
-Install Docker on the machine where CIRCUS will be installed. Refer to the [official Docker documentation](https://docs.docker.com/get-docker/) for details.
-
-- **Linux:** docker-ce 19.03 or later
-- **Windows:** Docker Desktop for Windows
-
-### Fetch CIRCUS Docker Image
-
-Download the following Docker images from Docker Hub:
-
-```shell-session
-$ sudo docker pull circuscad/circus:latest
-$ sudo docker pull circuscad/dicom_utility:latest
+```bash
+docker version
+docker compose version
 ```
 
-<Tip>
+## Install CIRCUS
 
-- The `latest` tag refers to the latest recommended version, which may change without notice. For long-term operation, consider fixating the version instead of using `latest`.
-- The latest version of CIRCUS can be viewed on the following URL: https://hub.docker.com/u/circuscad
+<Steps>
 
-</Tip>
+### Download the Compose File
+
+Create a folder named `circus` on the host for your configuration files.
+
+Open [compose.yaml for CIRCUS 2.0.0-alpha.6](https://raw.githubusercontent.com/utrad-ical/circus/2.0.0-alpha.6/compose.yaml) in your browser. Use "Save As" to save it in the `circus` folder with the file name `compose.yaml`.
 
 <Note>
 
-Remove `sudo` when you are using Windows.
+Use this Compose file as a base file for your production setup. We have kept it deliberately minimal so you can choose settings that suit your site. Before putting CIRCUS into service, follow the [Post-installation Steps](/docs/admin/post-installation) to configure HTTPS, logging and backups.
 
 </Note>
 
-### Initial Configuration
+### Configure CIRCUS
 
-To prepare the initial data needed to start CIRCUS, take the following steps:
+In a text editor, create a plain text file named `.env` in the same folder as `compose.yaml`. Paste the following settings into the file.
 
-1. Create the directory `/var/circus/data` on your host machine.
-
-1. Create a CIRCUS container and run `/bin/bash` inside the container.
-
-   ```shell-session
-   $ sudo docker run --rm -v /var/circus/data:/var/circus/data \
-     -v /var/run/docker.sock:/var/run/docker.sock \
-     -h circus -it circuscad/circus:latest
-   ```
-
-   - You don't need to manually specify `/bin/bash`; it will run automatically when you attach to the container.
-   - Set the hostname of the container with the `-h` option. Here it is `circus`, but you can use another name. Note thet the container may not work correctly if you change the hostname each time you start a container.
-   - During this initial setup, you don't have to expose a port (with the `-p` option) or map IP addresses (with `--add-host`).
-
-1. Inside the created container, run the following command to initialize the database.
-
-   ```shell-session title="Inside the container"
-   # /circus/data_initialization.sh
-   ```
-
-1. Type `exit` inside the attached shell to finish the container.
-
-<a id="shell"></a>
-
-## Running Commands Within a Container
-
-Sometimes, a CIRCUS administrator needs to access `/bin/bash` within the container to issue some administrative CLI commands.
-
-- To initialize or migrate the database
-- To register a CAD plug-in
-- To run other administrative tasks or utilities offered only as CLI
-- To bulk-import a large amount of DICOM data set
-
-To access Bash within a CIRCUS container, type the following command (from the host machine):
-
-```shell-session
-$ sudo docker run --rm -v /var/circus/data:/var/circus/data \
-  -v /var/run/docker.sock:/var/run/docker.sock -p 80:8000 -p 27017:27017 \
-  -h circus --add-host=hostmachine:[IP address for host] \
-  -it circuscad/circus:latest
+```text title=".env"
+CIRCUS_TAG=2.0.0-alpha.6
+CIRCUS_DATA_DIR=/var/circus/data
+CIRCUS_HTTP_PORT=127.0.0.1:8080
+CIRCUS_RUNNER_TOKEN=
 ```
 
-<Note>
+- `CIRCUS_TAG` selects the version of the CIRCUS images. Use the same version as the Compose file you downloaded.
+- `CIRCUS_DATA_DIR` is the absolute path on the host where CIRCUS stores the database, DICOM files, labels and job results. Choose a directory with enough space for your images.
+- `CIRCUS_HTTP_PORT` makes the login page available on the host at port 8080. Keep access local until you have changed the initial password.
 
-- The internal web server will be exposed to the host port 80.
-- You can remove `-p 27017:27017` if you don't plan to manage database via external Mongo Shell.
-- The `-v /var/run/docker.sock:/var/run/docker.sock` option is used to allow CIRCUS to access plug-ins using the Docker outside of Docker (DooD) technique.
-- Replace `[IP address for host]` with the host IP address, which can be discovered using commands of each OS. For example:
-  - `ip a` (Ubuntu)
-  - `ipconfig` (Windows)
+The last line is for a secret shared by the API server and the job runner. Open a terminal in the `circus` folder and run the following command to generate it.
 
-</Note>
-
-It is recommended to register the above script to a Bash alias, etc.
-
-For details of the CLI, see [this guide](/docs/admin/admin-cli).
-
-## Starting CIRCUS Up
-
-### Manual Startup From Within the Container
-
-Attach to Bash in the container as described above, and run the following:
-
-```shell-session title="Inside the container"
-# /circus/services.sh &
+```bash
+openssl rand -hex 32
 ```
 
-### Starting CIRCUS as a Daemon
+Copy the 64 characters displayed in the terminal and paste them immediately after `CIRCUS_RUNNER_TOKEN=` on the same line. Save `.env` and keep it private.
 
-The following command will start the Docker container in the background and automatically start the servers (this is using `-d -e DAEMON_MODE=1` instead of `-it`).
+### Download the Images
 
-```shell-session
-$ sudo docker run --rm -v /var/circus/data:/var/circus/data \
-  -v /var/run/docker.sock:/var/run/docker.sock -p 80:8000 -p 27017:27017 \
-  -h circus --add-host=hostmachine:[IP address for host] \
-  -d -e DAEMON_MODE=1 circuscad/circus:latest
+In the same terminal, sign in to GitHub Container Registry (GHCR) with [read access to the CIRCUS images](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-to-the-container-registry).
+
+```bash
+docker login ghcr.io
+docker compose pull
 ```
 
-To stop this container, inspect its ID using `docker ps`, and run `docker kill --force <container-id>`.
+### Initialize the Database
 
-## Check if the Server is Running
+Start MongoDB and wait for it to become ready. The second command runs the CIRCUS administration tool in a temporary container to create the initial database and administrator account.
 
-1. After starting CIRCUS as described above, access http://localhost/ (or http://127.0.0.1/) using a web browser on the host machine.
-
-1. When the login screen appears, enter "circus" for both the user name and password.
-
-1. If the CIRCUS home screen appears, you have successfully logged in.
-
-<Warning>
-
-- `circus` is the initial user with all administrative privileges. After the first logging-in, make sure to change its password to a safe one following the steps described in [User Settings](/docs/admin/user-settings). Otherwise, everyone will be able to log in as an administrator with the default password!
-- A safer approach is to make a new user with a unique login ID and a safe password, make it belong to the `admin` group, and disable the default `circus` user.
-
-</Warning>
-
-For the overview of the user management, refer to [Privilege System](/docs/admin/privileges).
-
-## Upgrading the Docker Image
-
-When you use a newer version of our Docker image, you may need to perform a database migration. Attach to Bash as described above, and run the following command to upgrade the structure of the database.
-
-```shell-session title="Inside the container"
-# cd /var/circus/packages/circus-api
-# node circus migrate
+```bash
+docker compose up -d --wait mongo
+docker compose run --rm api circus db migrate
 ```
 
-<Warning>
+### Start CIRCUS
 
-This operation is irreversible. Once the database revision has been increamented by this operation, you can no longer use the previous version of the Docker image. Please take extra precautions such as backing up the internal database (MongoDB) beforehand.
+Start the remaining services in the background and check their status.
 
-</Warning>
-
-## Backing Up Data
-
-All persistent data will be stored in the host `/var/circus/data` directory (or any other directory you specify when you create the container with the `-v` option). This directory will contain the following types of data:
-
-- MongoDB database (most non-binary data such as user information, case information)
-- Uploaded DICOM series data
-- Binary data such as CIRCUS DB voxel labels
-- Plug-in results from CIRCUS CS
-- Various logs
-
-Backups can be made by simply copying these files to elsewhere.
-
-### Dumping the MongoDB data
-
-After starting CIRCUS inside the CIRCUS Docker container, you can perform a dump (binary backup) of the internal database by running the following command.
-
-```shell-session
-# /circus/mongodb_dump.sh
+```bash
+docker compose up -d
+docker compose ps
 ```
 
-The dumped data will be created at `/var/circus/data/mongodb_dump/circus_mongo_archive_[timestamp].gz`.
+You should see four services running.
+
+| Service      | Role                                                                        |
+| ------------ | --------------------------------------------------------------------------- |
+| `mongo`      | Stores users, cases, series information and job records.                    |
+| `api`        | Handles requests from the web UI, serves medical images and schedules jobs. |
+| `job-runner` | Runs CAD plug-ins. You can add plug-ins later.                              |
+| `web`        | Serves the web UI and forwards requests to the API server.                  |
+
+### Open the Login Page
+
+Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/) in a browser on the host. The CIRCUS login page should appear.
+
+![CIRCUS login page](./login-page.png)
+
+The initial administrator account uses `circus` for both the user ID and password. [Change the password](/docs/admin/post-installation#first-login) before allowing remote access.
+
+</Steps>
+
+Continue with [Post-installation Steps](/docs/admin/post-installation) to configure HTTPS, logging and backups.

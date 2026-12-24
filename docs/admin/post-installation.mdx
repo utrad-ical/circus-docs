@@ -1,0 +1,512 @@
+---
+title: Post-installation Steps
+---
+
+Edit the `compose.yaml` file you downloaded during [Installation](/docs/admin/installation). Run the commands below from the same directory. The [complete example](#docker-compose-example) at the end combines HTTPS, Fluentd and Restic.
+
+## First Login
+
+**Change the initial password before allowing remote access.** Log in with `circus` for both the user ID and password. Select [Administration] - [Users], click the `circus` user, enter a new password and click "Save".
+
+## HTTPS
+
+The `web` container includes [Caddy](https://caddyserver.com/), which serves the web UI and forwards requests for `/api` and `/rs` to the API server.
+
+Choose the tab that matches your certificate setup. Save the example as `Caddyfile` next to `compose.yaml`. The highlighted lines show what changes from the [default Caddyfile](https://github.com/utrad-ical/circus/blob/master/docker/caddy/Caddyfile).
+
+<Tabs
+  defaultValue="automatic"
+  values={[
+    { label: "Automatic (Let's Encrypt)", value: 'automatic' },
+    { label: 'Existing certificate', value: 'provided' }
+  ]}
+>
+<TabItem value="automatic">
+
+With [automatic HTTPS](https://caddyserver.com/docs/automatic-https), Caddy requests a certificate for your host name from a public certificate authority such as Let's Encrypt or ZeroSSL and renews it automatically.
+
+Point your public DNS record at the server and make ports 80 and 443 reachable from the Internet for certificate validation. Leave the `./certs` line commented out in the `web` settings below.
+
+Replace `circus.example.org` with your server's public host name. Using the host name in place of `:80` enables automatic HTTPS.
+
+```text title="Caddyfile" {5}
+{
+    admin off
+}
+
+circus.example.org {
+    root * /srv
+
+    @backend path /api /api/* /rs /rs/*
+    handle @backend {
+        reverse_proxy {$CIRCUS_API_UPSTREAM:api:8080}
+    }
+
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+}
+```
+
+</TabItem>
+<TabItem value="provided">
+
+Use this option if your institution supplies the certificate. The server can be on a private network. Make sure the certificate covers the server's host name and that users' browsers trust the issuing authority.
+
+Create a folder named `certs` next to `compose.yaml`. Save the following two files in [PEM format](https://caddyserver.com/docs/caddyfile/directives/tls).
+
+- `fullchain.pem` contains the server certificate followed by any intermediate certificates.
+- `privkey.pem` contains the matching private key. Restrict access to this file.
+
+Uncomment the `./certs:/etc/caddy/certs:ro` line in the `web` settings below.
+
+Replace `circus.example.org` with the host name on your certificate. The `tls` line gives the paths to the certificate and private key **inside the container**. If you used the file names above, leave these paths unchanged.
+
+```text title="Caddyfile" {5-6}
+{
+    admin off
+}
+
+circus.example.org {
+    tls /etc/caddy/certs/fullchain.pem /etc/caddy/certs/privkey.pem
+    root * /srv
+
+    @backend path /api /api/* /rs /rs/*
+    handle @backend {
+        reverse_proxy {$CIRCUS_API_UPSTREAM:api:8080}
+    }
+
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+}
+```
+
+When you renew the certificate, replace the files and run `docker compose restart web`.
+
+</TabItem>
+</Tabs>
+
+In `compose.yaml`, replace the `ports` section of `web` and add `volumes` as shown below. Keep the other settings for `web`. Declare `caddy-data` under the top-level `volumes` so Caddy can keep its certificates when the container is replaced.
+
+```yaml title="compose.yaml (excerpt)"
+services:
+  web:
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # - ./certs:/etc/caddy/certs:ro
+      - caddy-data:/data
+
+volumes:
+  caddy-data:
+```
+
+Run `docker compose up -d web` and open `https://circus.example.org/` using your server's host name.
+
+## Logs
+
+CIRCUS leaves log storage and retention to the administrator. Decide where to keep the logs, who may read them and how long to keep them. Service logs may contain sensitive information.
+
+The API and job runner write their logs to standard output. To see the last 100 lines, run the following command in the installation directory.
+
+```bash
+docker compose logs --tail 100 api job-runner
+```
+
+Docker's [logging driver](https://docs.docker.com/engine/logging/configure/) determines where each container's output goes. The execution log on a job's detail page is stored separately with the job results in `plugin-results`.
+
+<Tabs
+  defaultValue="local"
+  values={[
+    { label: 'Docker (local)', value: 'local' },
+    { label: 'Fluentd', value: 'fluentd' }
+  ]}
+>
+<TabItem value="local">
+
+For a small installation, use Docker's [`local` driver](https://docs.docker.com/engine/logging/drivers/local/) to rotate log files automatically. Add the `logging` block under each service in `compose.yaml`. This example keeps up to three 10 MB files for the API.
+
+```yaml
+services:
+  api:
+    logging:
+      driver: local
+      options:
+        max-size: '10m'
+        max-file: '3'
+```
+
+Alternatively, use a YAML anchor to share the same settings across all four services. Define `&logging` once above `services` in `compose.yaml`, then add `logging: *logging` to each existing service.
+
+```yaml
+x-logging: &logging
+  driver: local
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  mongo:
+    logging: *logging
+  api:
+    logging: *logging
+  job-runner:
+    logging: *logging
+  web:
+    logging: *logging
+```
+
+Run `docker compose up -d` during a maintenance window to recreate the affected containers with the new settings.
+
+</TabItem>
+<TabItem value="fluentd">
+
+Consider using [Fluentd](https://www.fluentd.org/) if you want to collect logs from all services in one place. Docker's [`fluentd` driver](https://docs.docker.com/engine/logging/drivers/fluentd/) sends each entry to Fluentd. Save the following configuration as `fluent.conf` next to `compose.yaml`. It groups entries by day in UTC.
+
+```text title="fluent.conf"
+<source>
+  @type forward
+  bind 0.0.0.0
+  port 24224
+</source>
+
+<match circus.**>
+  @type file
+  path /fluentd/log/circus.%Y%m%d
+  append true
+  <buffer time>
+    timekey 1d
+    timekey_use_utc true
+    timekey_wait 10m
+  </buffer>
+</match>
+```
+
+In `compose.yaml`, define `x-logging` above `services` and add `logging: *logging` to each existing service. Add the highlighted `fluentd` service and declare `fluent-logs` under the top-level `volumes`.
+
+```yaml title="compose.yaml (excerpt)" {18-27}
+x-logging: &logging
+  driver: fluentd
+  options:
+    fluentd-address: '127.0.0.1:24224'
+    fluentd-async: 'true'
+    tag: 'circus.{{.Name}}'
+
+services:
+  mongo:
+    logging: *logging
+  api:
+    logging: *logging
+  job-runner:
+    logging: *logging
+  web:
+    logging: *logging
+
+  fluentd:
+    image: fluent/fluentd:v1.19-debian-1
+    ports:
+      - '127.0.0.1:24224:24224'
+    volumes:
+      - ./fluent.conf:/fluentd/etc/fluent.conf:ro
+      - fluent-logs:/fluentd/log
+    logging:
+      driver: local
+    restart: unless-stopped
+
+volumes:
+  fluent-logs:
+```
+
+Docker sends the four services' logs from the host to Fluentd on `127.0.0.1:24224`. The `fluentd-async` option lets the services start while Fluentd is unavailable, but log entries can be lost during an outage.
+
+Apply the changes during a maintenance window.
+
+```bash
+docker compose config --quiet
+docker compose up -d
+```
+
+Fluentd [buffers the entries](https://docs.fluentd.org/output/file) and writes the previous day's file to the `fluent-logs` volume shortly after midnight. Arrange for older files to be archived or deleted according to your retention policy.
+
+</TabItem>
+</Tabs>
+
+## Backups
+
+CIRCUS does not schedule backups. Choose a backup interval according to how much work you can afford to lose. Keep a copy on a separate system and test that you can restore it.
+
+### What to Back Up
+
+MongoDB holds the records that refer to the files on disk. For example, a case record describes the labels, but the voxel data for those labels is stored separately. Back up the database and files together.
+
+| Data                            | Contents                                                                          |
+| ------------------------------- | --------------------------------------------------------------------------------- |
+| MongoDB database (`circus-api`) | Users, settings, series information, cases and their revisions, jobs and feedback |
+| `dicom`                         | Imported DICOM images                                                             |
+| `labels`                        | Binary data for voxel labels                                                      |
+| `plugin-results`                | CAD results, attachments and execution logs                                       |
+| `plugin-cache`                  | Files for custom CAD result displays                                              |
+| Installation directory          | `compose.yaml`, `.env` and any configuration files you added                      |
+
+The four data directories are under `CIRCUS_DATA_DIR`. Keep the original CAD images if you cannot retrieve them from a registry. Protect credentials and certificate keys as carefully as the image data.
+
+### Making a Backup
+
+Use [`mongodump`](https://www.mongodb.com/docs/database-tools/mongodump/) for the database. Copying the files in `mongodb` while the server is running can give you an inconsistent backup.
+
+Both examples assume the installation directory contains only configuration files and is separate from the data and backup directories. Plan a maintenance window. Pause incoming transfers and automatic job registration, then wait for imports and jobs to finish.
+
+<Tabs
+  defaultValue="copy"
+  values={[
+    { label: 'File copy', value: 'copy' },
+    { label: 'Restic', value: 'restic' }
+  ]}
+>
+<TabItem value="copy">
+
+For an occasional backup, a database dump and a copy of the files are sufficient. Create a new, private folder on your backup storage for each backup. The example uses `/mnt/backup/circus-01` and the default data directory from [Installation](/docs/admin/installation).
+
+Stop the API to prevent changes during the backup. Save the database dump in the backup folder.
+
+```bash
+docker compose stop api
+docker compose exec -T mongo mongodump --db circus-api --archive --gzip \
+  > /mnt/backup/circus-01/circus-api.gz
+```
+
+After the dump succeeds, copy the configuration files and data directories. Run these commands from the installation directory with an account that can read all the files.
+
+```bash
+cp -a . /mnt/backup/circus-01/installation
+cp -a /var/circus/data/dicom /var/circus/data/labels \
+  /var/circus/data/plugin-results /var/circus/data/plugin-cache \
+  /mnt/backup/circus-01/
+```
+
+If you use Caddy's automatic HTTPS, also copy its certificate data from the `web` container.
+
+```bash
+docker compose cp web:/data /mnt/backup/circus-01/caddy
+```
+
+Restart the API and resume any transfers and automatic registration you paused.
+
+```bash
+docker compose start api
+```
+
+</TabItem>
+<TabItem value="restic">
+
+Consider using [Restic](https://restic.readthedocs.io/en/stable/) to save space on regular backups. Restic splits large files into chunks. If only part of a file changes, it transfers and stores only the chunks missing from the backup repository. Restic encrypts your backups and lets you restore any snapshot independently.
+
+Mount separate backup storage at `/mnt/backup` and create a directory named `circus` on it. Restic sees this directory as `/repo`.
+
+In `compose.yaml`, add `restic` under `services`. If you have already declared `caddy-data` in the HTTPS step, keep that declaration. Otherwise add it under the top-level `volumes` as shown below.
+
+```yaml title="compose.yaml (excerpt)"
+services:
+  restic:
+    image: restic/restic:0.18.0
+    profiles: [backup]
+    hostname: circus
+    environment:
+      RESTIC_REPOSITORY: /repo
+    volumes:
+      - .:/installation:ro
+      - ${CIRCUS_DATA_DIR:-/var/circus/data}:/data:ro
+      - caddy-data:/caddy:ro
+      - type: bind
+        source: /mnt/backup/circus
+        target: /repo
+        bind:
+          create_host_path: false
+
+volumes:
+  caddy-data:
+```
+
+Restic runs only when you invoke it. It has read-only access to the installation and data directories. The `/caddy` mount includes certificates if your `web` service uses the `caddy-data` volume.
+
+[Initialize the repository](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html) once. Keep the password in a safe place. Without it, you cannot restore your data.
+
+```bash
+docker compose run --rm restic init
+```
+
+For each backup, stop the API and save a temporary database dump in the installation directory.
+
+```bash
+docker compose stop api
+(umask 077 && docker compose exec -T mongo mongodump \
+  --db circus-api --archive --gzip > circus-api.gz)
+```
+
+After the dump succeeds, back up the installation directory (including `circus-api.gz`), the Caddy volume and the data directories in one snapshot.
+
+```bash
+docker compose run --rm restic backup /installation /caddy \
+  /data/dicom /data/labels /data/plugin-results /data/plugin-cache
+```
+
+Check that Restic saved the snapshot, then remove the temporary dump from the installation directory.
+
+Restart the API and resume any transfers and automatic registration you paused.
+
+```bash
+docker compose start api
+```
+
+#### Testing a Restore
+
+To [test a restore](https://restic.readthedocs.io/en/stable/050_restore.html), extract the latest snapshot into an empty directory. This example creates a folder named `restore` next to the installation directory.
+
+```bash
+mkdir -m 700 ../restore
+docker compose run --rm -v "$PWD/../restore:/restore" restic \
+  restore latest --target /restore
+```
+
+On an isolated test host, copy the four directories under `restore/data` to `CIRCUS_DATA_DIR`. From `restore/installation`, start an empty MongoDB instance of the same version and load the dump.
+
+```bash
+docker compose up -d --wait mongo
+docker compose exec -T mongo mongorestore --gzip --archive < circus-api.gz
+```
+
+Start CIRCUS on the test host and check that you can open a series, a case with voxel labels and a CAD result.
+
+</TabItem>
+</Tabs>
+
+## Docker Compose Example
+
+Here is a complete `compose.yaml` with automatic HTTPS, Fluentd and Restic. Keep `.env`, `Caddyfile` and `fluent.conf` in the same directory. If you use an existing certificate, uncomment the `./certs` line under `web`.
+
+```yaml title="compose.yaml"
+name: circus
+
+x-logging: &logging
+  driver: fluentd
+  options:
+    fluentd-address: '127.0.0.1:24224'
+    fluentd-async: 'true'
+    tag: 'circus.{{.Name}}'
+
+services:
+  mongo:
+    image: mongo:9.0
+    command: --replSet rs0 --bind_ip_all
+    environment:
+      GLIBC_TUNABLES: glibc.pthread.rseq=1
+    volumes:
+      - ${CIRCUS_DATA_DIR:-/var/circus/data}/mongodb:/data/db
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - |
+          try {
+            rs.status();
+          } catch (e) {
+            if (e.code !== 94) throw e;
+            rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] });
+          }
+          quit(db.hello().isWritablePrimary ? 0 : 1);
+      start_period: 30s
+      start_interval: 5s
+      interval: 5m
+    logging: *logging
+    restart: unless-stopped
+
+  api:
+    image: ghcr.io/utrad-ical/circus-api:${CIRCUS_TAG:?Set CIRCUS_TAG to the version of the images}
+    init: true
+    volumes:
+      - ${CIRCUS_DATA_DIR:-/var/circus/data}:/var/circus/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      # - ./circus.config.js:/var/circus/circus.config.js:ro
+    environment:
+      CIRCUS_RUNNER_TOKEN: ${CIRCUS_RUNNER_TOKEN:?Set a shared runner token}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    logging: *logging
+    restart: unless-stopped
+
+  job-runner:
+    image: ghcr.io/utrad-ical/circus-job-runner:${CIRCUS_TAG:?Set CIRCUS_TAG to the version of the images}
+    init: true
+    volumes:
+      - ${CIRCUS_DATA_DIR:-/var/circus/data}/job-runner:/var/circus/runner
+      - /var/run/docker.sock:/var/run/docker.sock
+      # - ./runner.yaml:/var/circus/runner.yaml:ro
+    environment:
+      CIRCUS_RUNNER_TOKEN: ${CIRCUS_RUNNER_TOKEN:?Set a shared runner token}
+      CIRCUS_RUNNER_HOST_WORK_DIR: ${CIRCUS_DATA_DIR:-/var/circus/data}/job-runner
+    logging: *logging
+    restart: unless-stopped
+
+  web:
+    image: ghcr.io/utrad-ical/circus-web:${CIRCUS_TAG:?Set CIRCUS_TAG to the version of the images}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # - ./certs:/etc/caddy/certs:ro
+      - caddy-data:/data
+    depends_on:
+      api:
+        condition: service_started
+    logging: *logging
+    restart: unless-stopped
+
+  fluentd:
+    image: fluent/fluentd:v1.19-debian-1
+    ports:
+      - '127.0.0.1:24224:24224'
+    volumes:
+      - ./fluent.conf:/fluentd/etc/fluent.conf:ro
+      - fluent-logs:/fluentd/log
+    logging:
+      driver: local
+    restart: unless-stopped
+
+  restic:
+    image: restic/restic:0.18.0
+    profiles: [backup]
+    hostname: circus
+    environment:
+      RESTIC_REPOSITORY: /repo
+    volumes:
+      - .:/installation:ro
+      - ${CIRCUS_DATA_DIR:-/var/circus/data}:/data:ro
+      - caddy-data:/caddy:ro
+      - type: bind
+        source: /mnt/backup/circus
+        target: /repo
+        bind:
+          create_host_path: false
+
+volumes:
+  caddy-data:
+  fluent-logs:
+```
+
+Check the configuration, then apply it during a maintenance window. Compose recreates the affected containers. Restic only runs when you call it explicitly.
+
+```bash
+docker compose config --quiet
+docker compose up -d
+```
+
+Open `https://circus.example.org/` using your server's host name. Check the certificate in the browser, then sign in and run your first backup.
