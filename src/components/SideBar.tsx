@@ -12,6 +12,11 @@ export type SideBarEntry =
 
 const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
 
+const sectionLabels = new Map([
+  ['CIRCUS DB', 'DB'],
+  ['CIRCUS CS', 'CS']
+]);
+
 /** Returns the keys of the groups that contain the page. */
 const findOpenKeys = (
   entries: SideBarEntry[],
@@ -51,19 +56,24 @@ const Entry = (props: EntryProps) => {
       </li>
     );
   }
-  const open = openKeys.has(entry.key);
+  const section = sectionLabels.get(entry.title);
+  const open = !!section || openKeys.has(entry.key);
   return (
-    <li>
-      <button
-        type="button"
-        className={styles.groupButton}
-        aria-expanded={open}
-        onClick={() => onToggle(entry.key)}
-      >
-        {entry.title}
-        <ChevronIcon size={16} />
-      </button>
-      <ul hidden={!open}>
+    <li data-section={section}>
+      {section ? (
+        <h3 className={styles.sectionTitle}>{section}</h3>
+      ) : (
+        <button
+          type="button"
+          className={styles.groupButton}
+          aria-expanded={open}
+          onClick={() => onToggle(entry.key)}
+        >
+          {entry.title}
+          <ChevronIcon size={16} />
+        </button>
+      )}
+      <ul hidden={!open} aria-label={section && entry.title}>
         {entry.childEntries.map(e => (
           <Entry
             key={e.type === 'article' ? e.href : e.key}
