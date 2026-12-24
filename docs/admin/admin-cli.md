@@ -2,59 +2,159 @@
 title: Admin CLI
 ---
 
-You can use Admin CLI to perform some administrative tasks.
-
-## Accessing Admin CLI
-
-Attach the container and run the following:
-
-```shell-session title="Inside the container"
-$ cd /var/circus/packages/circus-api
-$ node circus
-```
-
-In the rest of this page, the CLI command is simply referred to as `circus`.
-
-## See the List of Commands
-
-You can check the list of available subcommands by invoking the `circus` command without arguments:
-
-```shell-session
-$ circus
-CIRCUS-API CLI version 0.4.0
-
-Usage: circus [command]
-
-Available commands:
-  add-permanent-token
-  clear-token
-  db-check
-  dump-dicom
-  export-case
-  generate-password-hash
-  migrate
-  refresh-series-parameters
-  register-case
-  register-plugin-job
-  toEntry
-  ulid
-  help [command]
-```
-
-## Commands
+The **Admin CLI** (`circus`) runs inside the API container. Use it to check or migrate the database, update series parameters and manage access tokens.
 
 <Note>
 
-At the moment, only important commands whose function cannot be accessed via the web UI are explained here. You can use the help command to get more information about each command.
+Some commands from CIRCUS 1.x, including `circus import-series`, have moved to `circus-cli`. See the [migration guide](/docs/admin/migration-v2#command-line-tools) for the corresponding commands in 2.0.
 
 </Note>
 
-To import DICOM files, use `circus-cli` on the computer that holds the files. See [](/docs/admin/importing-dicom).
+## Running a Command
 
-### migrate
+Open a terminal in the folder containing `compose.yaml`. With the API running, prefix each command with `docker compose exec api`. Add `--help` to list commands or see the options for a specific command.
 
-Sometimes, database migration is necessary when you update CIRCUS. CIRCUS API automatically detects it when the database in an old format, and prompts you to update the database.
-
-```shell-session
-$ circus migrate
+```bash
+docker compose exec api circus --help
+docker compose exec api circus db check --help
 ```
+
+<Tip>
+
+To save typing, you can define `alias dcc='docker compose exec api circus'` in Bash. With this, the second command can be shortened to `dcc db check --help`. To make the alias permanent, add the definition to your `~/.bashrc` file.
+
+</Tip>
+
+In the headings below, angle brackets mark required values, square brackets mark optional arguments and `...` means you can supply several values.
+
+## Database
+
+<CliCommand args="[options] [model...]">
+
+### circus db check
+
+Checks stored records against their schemas. For cases, it also checks the case and label attributes in the latest revision against the project's current settings.
+
+`[model...]`
+: Limit the check to the named models. By default, all models are checked.
+
+`--documents-only`
+: Skip the project attribute checks.
+
+`--attributes-only`
+: Check only case and label attributes. Omit the model names or specify `clinicalCase`.
+
+Use at most one of the two options. Invalid records cause the command to exit with status 1. Attribute mismatches are warnings.
+
+```bash title="Check users and groups"
+docker compose exec api circus db check user group
+```
+
+</CliCommand>
+
+<CliCommand>
+
+### circus db migrate
+
+Initializes a new database or applies pending migrations to an existing one. If the database is already up to date, the command makes no changes.
+
+During [installation](/docs/admin/installation#initialize-the-database) or an [upgrade](/docs/admin/migration-v2), the API may be stopped. With MongoDB running, use a temporary API container.
+
+```bash
+docker compose run --rm api circus db migrate
+```
+
+</CliCommand>
+
+## Series
+
+<CliCommand args="[--max-date <date>]">
+
+### circus series refresh-parameters
+
+Updates the parameters stored for each series by reading the DICOM image with the lowest instance number. The original DICOM files stay unchanged.
+
+`--max-date <date>`
+: Include only series registered in CIRCUS at or before this time. The scan date does not affect selection.
+
+```bash title="Refresh series registered through the end of 2025 (UTC)"
+docker compose exec api circus series refresh-parameters \
+  --max-date 2025-12-31T23:59:59.999Z
+```
+
+</CliCommand>
+
+## Access Tokens
+
+<CliCommand args="[options] <user>">
+
+### circus token issue
+
+Creates a [permanent access token](/docs/admin/access-token) and prints it in the terminal. The token grants the same permissions as its owner.
+
+`<user>`
+: Login name or email address of an existing user.
+
+`-d, --description <description>`
+: A description shown under "Tool" → "Access Tokens".
+
+```bash
+docker compose exec api circus token issue dicom-import -d "DICOM Storage Server"
+```
+
+</CliCommand>
+
+<CliCommand args="[-a | --all]">
+
+### circus token clear
+
+Signs **all users** out of the web UI. By default, permanent access tokens remain valid.
+
+`-a, --all`
+: Also revoke every permanent token. Applications using those tokens will lose access.
+
+To revoke a single token, use [Access Tokens](/docs/admin/access-token#removing-a-token) in the web UI.
+
+</CliCommand>
+
+## Utilities
+
+<CliCommand args="<file>">
+
+### circus util dump-dicom
+
+Prints the fields that CIRCUS reads from one DICOM file. The output can include patient information.
+
+`<file>`
+: Path to a DICOM file inside the API container.
+
+```bash title="Read sample.dcm from the current folder"
+docker compose run --rm -v "$PWD/sample.dcm:/sample.dcm:ro" api \
+  circus util dump-dicom /sample.dcm
+```
+
+</CliCommand>
+
+<CliCommand>
+
+### circus util hash-password
+
+Prompts for a password twice and prints its hash. This command does not change any user's password.
+
+```bash
+docker compose exec api circus util hash-password
+```
+
+</CliCommand>
+
+<CliCommand>
+
+### circus util ulid
+
+Prints a new lowercase ULID, the identifier format used for cases and jobs.
+
+```bash
+docker compose exec api circus util ulid
+```
+
+</CliCommand>

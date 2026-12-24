@@ -1,0 +1,53 @@
+article .command {
+  margin: 1.5em 0 2em;
+  container-type: inline-size;
+
+  & > h3 {
+    margin: 0 0 0.8em;
+    padding: 0.55em 0.8em;
+    border-left: 4px solid var(--theme);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--theme-tint);
+    color: var(--link);
+    font: 700 1.125rem/1.5 var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+
+  & .args {
+    color: var(--text);
+    font-size: 0.9em;
+    font-weight: 400;
+  }
+
+  & > dl {
+    grid-template-columns: fit-content(42%) minmax(0, 1fr);
+    gap: 0.65em 1.25em;
+    margin: 1em 0;
+    padding: 0;
+    border: 0;
+    font-size: 0.9375rem;
+
+    & > dt {
+      padding: 0;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+
+    & > dt > code {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    & > dd {
+      margin: 0;
+    }
+
+    @container (width < 36rem) {
+      display: block;
+
+      & > dt {
+        margin: 0.8em 0 0.25em;
+      }
+    }
+  }
+}

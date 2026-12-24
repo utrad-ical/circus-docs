@@ -104,6 +104,30 @@ The following components can be used without importing them.
 | `<ApiReference />`                                                  | The list of all API endpoints                                                                                                     |
 | `<Now />`                                                           | The date of the build                                                                                                             |
 
+### CLI commands
+
+Wrap each command in `<CliCommand>`. Use a Markdown heading for the command name so it appears in the table of contents. The optional `args` string appears only in the article. Use a definition list for arguments and flags, then a fenced block for a copyable example.
+
+````mdx
+<CliCommand args="[options] <path...>">
+
+### circus-cli series import
+
+Uploads DICOM files to CIRCUS.
+
+`<path...>`
+: One or more files or directories.
+
+`-d, --domain <domain>`
+: Destination domain.
+
+```bash
+circus-cli series import --domain default ./dicom
+```
+
+</CliCommand>
+````
+
 ## API Reference
 
 The API reference is generated from the route definitions (`packages/circus-api/src/api/**/*.yaml`) of utrad-ical/circus. The tag to read is fixed by `ref` in `scripts/make-api-reference.ts`; update it when the docs move to a newer version of CIRCUS.

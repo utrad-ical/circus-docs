@@ -5,6 +5,7 @@ import { Danger, Important, Info, Note, Tip, Warning } from './Admonition.tsx';
 import Anchor from './Anchor.tsx';
 import ApiPreamble from './ApiPreamble.tsx';
 import ApiReference from './ApiReference.tsx';
+import CliCommand from './CliCommand.tsx';
 import CodeBlock from './CodeBlock.tsx';
 import { H2, H3, H4 } from './Heading.tsx';
 import { Icon, Now, Required } from './misc.tsx';
@@ -26,6 +27,7 @@ const createComponents = (
   h4: H4,
   ApiPreamble,
   ApiReference,
+  CliCommand,
   CS: () => <ProductLabel name="CS" />,
   DB: () => <ProductLabel name="DB" />,
   Danger,
