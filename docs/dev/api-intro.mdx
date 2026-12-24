@@ -11,18 +11,11 @@ All of the API endpoints are prefixed with `/api`.
 
 ## Authentication
 
-First, you need a permanent access token to access the API. It can be obtained in two ways.
-
-- The first option: Log in to CIRCUS Web UI and go to the "Access Tokens" section under the Tool menu.
-- The second option: Use CIRCUS CLI. Attach to the CIRCUS Docker container and issue the following command.
-
-  ```bash
-  $ node circus add-permanent-token <user-email>
-  ```
+To access the API from your program, first [create a permanent access token](/docs/admin/access-token#creating-a-token) in the web UI or ask a server administrator to issue one for your account.
 
 <Warning title="Keep the Token Secret!">
 
-Your permanent access tokens will remain valid even after you have logged out of the CIRCUS web UI, and it can do anything on behalf of your account.
+Anyone with the token can use the API with your permissions, even after you log out of the CIRCUS web UI.
 
 </Warning>
 
