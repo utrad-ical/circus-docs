@@ -3,121 +3,72 @@ title: CIRCUS API Introduction
 sidebar_label: API Introduction
 ---
 
-All of the functions of CIRCUS CS/DB can be accessed via RESTful API.
-
-## API Endpoint
-
-All of the API endpoints are prefixed with `/api`.
+Use the CIRCUS HTTP API to search DICOM series, read and update cases, submit CAD jobs and retrieve their results. The [](/docs/dev/api-reference) lists the public endpoints, including the `/api` prefix.
 
 ## Authentication
 
-To access the API from your program, first [create a permanent access token](/docs/admin/access-token#creating-a-token) in the web UI or ask a server administrator to issue one for your account.
+[Create a permanent access token](/docs/admin/access-token#via-web-ui) in the web UI. Send the token in the `Authorization` header over HTTPS.
 
-<Warning title="Keep the Token Secret!">
+```text
+Authorization: Bearer <token>
+```
 
-Anyone with the token can use the API with your permissions, even after you log out of the CIRCUS web UI.
+<Warning title="Keep the token secret">
+
+Anyone with the token can use the API with your permissions, even after you log out of the web UI.
 
 </Warning>
 
-Save the generated token somewhere securely. You cannot see it from the system again.
-
-You can use the token in the `Authorization` header in an API request, like so:
-
-```
-Authorization: Bearer 5ccec1795806a75fd3ea6800e99ade60ddda76bb
-```
-
-Any programming language or command that is capable of making HTTP requests can be used to access the API.
-
 ## Basic Examples
 
-The following examples access `/api/series` endpoint to search DICOM series uploaded to the system.
+These examples search for DICOM series with [GET /api/series](/docs/dev/api-reference#get-series). Set `CIRCUS_API_ENDPOINT` to your API URL including the trailing slash (for example, `https://circus.example.org/api/`) and `CIRCUS_API_TOKEN` to your token.
 
-Before trying the following samples, you need a permanent access token.
-
-<Tabs
-  defaultValue="js"
-  values={[
-    { label: 'JavaScript', value: 'js', },
-    { label: 'Python', value: 'py', },
-    { label: 'cURL (bash)', value: 'curl', },
-  ]}
->
+<Tabs values={[
+    { label: 'JavaScript', value: 'js' },
+    { label: 'Python', value: 'py' },
+    { label: 'cURL', value: 'curl' }
+  ]}>
 <TabItem value="js">
 
-```js title="index.js"
-// This example uses 'node-fetch', but you can use any HTTP library.
-// Other popular options include axios and superagent.
-const fetch = require('node-fetch');
-
-// Replace these according to your environment.
-const token = '5ccec1795806a75fd3ea6800e99ade60ddda76bb';
-const server = 'localhost:8080';
-
-const main = async () => {
-  const res = await fetch(`http://${server}/api/series`, {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
-  });
-  const data = await res.json();
-  console.log(data);
-};
-
-main();
+```js title="Node.js · index.mjs"
+const { CIRCUS_API_ENDPOINT, CIRCUS_API_TOKEN } = process.env;
+const response = await fetch(new URL('series', CIRCUS_API_ENDPOINT), {
+  headers: { Authorization: `Bearer ${CIRCUS_API_TOKEN}` }
+});
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+console.log(await response.json());
 ```
 
 </TabItem>
 <TabItem value="py">
 
-```py title="index.py"
-# This example uses 'Requests', but you can use any HTTP library.
+```py title="Python with Requests · index.py"
+import os
 import requests
 
-def main(token, server):
-    url = 'http://{}/api/series'.format(server)
-    headers = { 'Authorization': 'Bearer {}'.format(token)}
-    return requests.get(url, headers=headers).json()
-
-if __name__ == '__main__':
-
-    token = '5ccec1795806a75fd3ea6800e99ade60ddda76bb'
-    server = 'localhost:8080'
-
-    data = main(token, server)
-    print(data)
+response = requests.get(
+    os.environ['CIRCUS_API_ENDPOINT'] + 'series',
+    headers={'Authorization': 'Bearer ' + os.environ['CIRCUS_API_TOKEN']}
+)
+response.raise_for_status()
+print(response.json())
 ```
 
 </TabItem>
 <TabItem value="curl">
 
-```bash title="curl.bash"
-#!/usr/bin/bash
-
-# Replace these according to your environment.
-TOKEN=5ccec1795806a75fd3ea6800e99ade60ddda76bb
-SERVER=localhost:8080
-
-curl -H "Authorization: Bearer ${TOKEN}" \
-  http://${SERVER}/api/series
+```bash
+curl -H "Authorization: Bearer ${CIRCUS_API_TOKEN}" \
+  "${CIRCUS_API_ENDPOINT}series"
 ```
 
 </TabItem>
 </Tabs>
 
-You can also use convenient apps such as VSCode's [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) extension.
+The response contains the current page of series in `items`, the total number of matches in `totalItems` and the page number in `page`. See [](/docs/dev/making-search-queries) to narrow the results.
 
-## Form Your Request
+## Requests and Responses
 
-Requests are JSON-based (MIME: `application/json`) with a few exceptions. When you POST or PUT something to API, you must add the `Content-Type: application/json` header, but may HTTP clients handle this automatically. All JSON requests and responses are UTF-8 encoded.
+For a JSON request body, set `Content-Type: application/json` and use UTF-8. Some endpoints accept binary data or multipart uploads. Check the endpoint's response type before parsing the body. For example, a successful deletion can return `204 No Content`.
 
-The server may return a `2xx` status code for successful requests.
-
-- **200 OK**: For most GET requests
-- **201 Created**: For most PUT/POST requests
-- **204 No Content**: For most DELETE/PATCH requests and some other requests that return no response body
-
-The server may return a `4xx` status code for unprocessable requests.
-
-- **400 Bad Request**: For most client-side errors such as malformed JSON or wrong request body.
-- **401 Unauthorized**: For requests that has no access token in the header, and requests from users with insufficient privileges.
+A `400` response indicates an invalid request. A `401` response means authentication is missing or invalid, and `403` means access is denied.

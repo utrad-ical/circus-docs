@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import type { TocItem } from '../mdx/rehypeTocExport.ts';
+import { apiGroups } from './apiData.ts';
 
 type DocModule = {
   default: ComponentType<{ components?: MDXComponents }>;
@@ -16,7 +17,12 @@ const modules = import.meta.glob<DocModule>('../../docs/**/*.{md,mdx}');
 const loadDoc = async (file: string) => {
   const load = modules[`../../docs/${file}`];
   if (!load) throw new Error(`Document not found: ${file}`);
-  return await load();
+  const doc = await load();
+  if (file !== 'dev/api-reference.md') return doc;
+  return {
+    ...doc,
+    toc: apiGroups.map(({ id, name }) => ({ rank: 2, id, title: name }))
+  };
 };
 
 export default loadDoc;

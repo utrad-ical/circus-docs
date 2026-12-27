@@ -172,14 +172,7 @@
     }
   }
 
-  /* A parameter in the path of an endpoint */
-  & var {
-    border-radius: 5px;
-    background-color: #ffff0066;
-    font-style: normal;
-  }
-
-  & details {
+  & details:where(:not([class])) {
     margin: 0 0 1em;
     padding: 8px 14px;
     border: 1px solid var(--border);

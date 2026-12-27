@@ -11,6 +11,8 @@ The site is built as a static site with [Waku](https://waku.gg/) (React Server C
 
 ## Development
 
+Prepare the [API reference](#api-reference) before starting the site.
+
 ```console
 pnpm install
 pnpm dev
@@ -28,15 +30,9 @@ pnpm build
 
 This does the following and writes the site to `dist/public`, which can be served by any static hosting service.
 
-1. Fetches the route definitions of CIRCUS API from GitHub (`scripts/make-api-reference.ts`).
+1. Loads the public CIRCUS API reference from `api-reference.json` (`scripts/make-api-reference.ts`).
 2. Builds the pages (`waku build`).
 3. Checks the links between the pages, and generates `sitemap.xml` and the search index (`scripts/postbuild.ts`). The build fails if there is a broken link or anchor.
-
-To avoid the rate limit of the GitHub API, you can optionally put a personal access token in `.env`:
-
-```
-CIRCUS_DOCS_GH_TOKEN=...
-```
 
 Other commands: `pnpm typecheck`, `pnpm lint`, `pnpm format`.
 
@@ -100,8 +96,8 @@ The following components can be used without importing them.
 | `<Steps>`                                                           | A numbered procedure. Each `###` heading starts a step. Leave blank lines around the content.                                     |
 | `<ParamList>`                                                       | Turns a list of `- 'Name': description` into a definition list                                                                    |
 | `<Required />`                                                      | "Required" badge for options                                                                                                      |
-| `<ApiPreamble verb="get" path="/cases" />`                          | Heading and description of an API endpoint                                                                                        |
-| `<ApiReference />`                                                  | The list of all API endpoints                                                                                                     |
+| `<ApiReference />`                                                  | Public endpoints with parameters, permissions and responses                                                                       |
+| `<ApiExample route="POST /cases">`                                  | A Markdown example inside `<ApiReference>`                                                                                        |
 | `<Now />`                                                           | The date of the build                                                                                                             |
 
 ### CLI commands
@@ -130,7 +126,11 @@ circus-cli series import --domain default ./dicom
 
 ## API Reference
 
-The API reference is generated from the route definitions (`packages/circus-api/src/api/**/*.yaml`) of utrad-ical/circus. The tag to read is fixed by `ref` in `scripts/make-api-reference.ts`; update it when the docs move to a newer version of CIRCUS.
+To preview a local API change, run `pnpm --filter @utrad-ical/circus-api run api-reference` in the CIRCUS repository. The docs pick up `../circus-project/packages/circus-api/api-reference.json` automatically. For a different checkout, set `CIRCUS_API_REFERENCE` to the path of the generated file. Run `pnpm api-reference` to refresh the local copy while the dev server is running.
+
+Without a local file, the build downloads `api-reference.json` from the GitHub release pinned in `scripts/make-api-reference.ts`. Until the first release with this asset (2.0.0-alpha.7), use a local file.
+
+Keep field descriptions in the API schemas. Add examples to `docs/dev/api-reference.md` inside `<ApiReference>`, using the HTTP method and route path without the `/api` prefix. The build checks that each example matches a public endpoint.
 
 ## Source Layout
 

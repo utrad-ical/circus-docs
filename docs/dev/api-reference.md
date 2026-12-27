@@ -2,20 +2,112 @@
 title: API Reference
 ---
 
-<Info>
+These are the public endpoints of the CIRCUS API. See [](/docs/dev/api-intro) for authentication and [](/docs/dev/making-search-queries) for filters and sorting.
 
-This page was **auto-generated** from the contents of the [official CIRCUS repository](https://github.com/utrad-ical/circus) on **<Now />**. This page will be regenerated when there is an update for the docs.
+Replace path parameters such as `:caseId` with actual values. Open an endpoint to see its permissions, request parameters and successful response.
 
-</Info>
+<ApiReference>
 
-The below is the list of all endpoints available in CIRCUS API.
+<ApiExample route="POST /cases">
 
-<Warning>
+```json title="Example request body"
+{
+  "projectId": "f0vv160g9b87k741qymsrq76qf",
+  "series": [
+    {
+      "seriesUid": "1.2.840.10008.12345.6789.1",
+      "partialVolumeDescriptor": { "start": 1, "end": 100, "delta": 1 }
+    }
+  ],
+  "tags": ["tag1"]
+}
+```
 
-This section is still a work in progress.
+```json title="Example response"
+{ "caseId": "01gktktrqh63mdyfjpzzqey36n" }
+```
 
-Meanwhile, you can check how to use the API using the "Network" tab of your browser's developer tool. The web UI of CIRCUS uses the same API and the authorization scheme; in other words, our web UI is fundamentally a client of the API. Our API tests also work as examples for each endpoint.
+</ApiExample>
 
-</Warning>
+<ApiExample route="POST /cases/:caseId/revision">
 
-<ApiReference />
+This example adds a voxel label to a case. First upload the mask with [PUT /api/blob/:hash](#put-blob-hash). Use its hash in `voxels`.
+
+```json title="Example request body"
+{
+  "description": "Add a voxel label",
+  "attributes": {},
+  "status": "for-review",
+  "series": [
+    {
+      "seriesUid": "1.2.840.10008.12345.6789.1",
+      "partialVolumeDescriptor": { "start": 1, "end": 100, "delta": 1 },
+      "labels": [
+        {
+          "name": "Voxels",
+          "type": "voxel",
+          "data": {
+            "voxels": "7c9718fd6a128ade0906dc1da03754bf287bdbb8",
+            "origin": [134, 189, 31],
+            "size": [177, 133, 1],
+            "alpha": 1,
+            "color": "#ff0000"
+          },
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}
+```
+
+</ApiExample>
+
+<ApiExample route="PATCH /cases/tags">
+
+```json title="Example request body"
+{
+  "operation": "add",
+  "caseIds": ["01gktktrqh63mdyfjpzzqey36n"],
+  "tags": ["reviewed"]
+}
+```
+
+</ApiExample>
+
+<ApiExample route="POST /mylists">
+
+```json title="Example request body"
+{
+  "name": "Cases for review",
+  "resourceType": "clinicalCases",
+  "public": false
+}
+```
+
+</ApiExample>
+
+<ApiExample route="PATCH /mylists/:myListId/items">
+
+```json title="Example request body"
+{
+  "operation": "add",
+  "resourceIds": ["01gktktrqh63mdyfjpzzqey36n"]
+}
+```
+
+```json title="Example response"
+{ "changedCount": 1 }
+```
+
+</ApiExample>
+
+<ApiExample route="POST /admin/onetime-urls">
+
+```json title="Example request body"
+{ "user": "user1@example.com" }
+```
+
+</ApiExample>
+
+</ApiReference>

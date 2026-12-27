@@ -3,8 +3,7 @@ import type { ArticleEntry } from '../../utils/scanArticles.ts';
 import ProductLabel from '../ProductLabel.tsx';
 import { Danger, Important, Info, Note, Tip, Warning } from './Admonition.tsx';
 import Anchor from './Anchor.tsx';
-import ApiPreamble from './ApiPreamble.tsx';
-import ApiReference from './ApiReference.tsx';
+import ApiReference, { ApiExample } from './ApiReference.tsx';
 import CliCommand from './CliCommand.tsx';
 import CodeBlock from './CodeBlock.tsx';
 import { H2, H3, H4 } from './Heading.tsx';
@@ -25,7 +24,7 @@ const createComponents = (
   h2: H2,
   h3: H3,
   h4: H4,
-  ApiPreamble,
+  ApiExample,
   ApiReference,
   CliCommand,
   CS: () => <ProductLabel name="CS" />,

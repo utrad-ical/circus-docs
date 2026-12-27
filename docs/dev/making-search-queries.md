@@ -2,90 +2,21 @@
 title: Making Search Queries
 ---
 
-GET requests for searching resources (series, cases, jobs, etc.) accept shared query parameters. This page explains how to form search requests for CIRCUS API.
+[Series](/docs/dev/api-reference#get-series), [cases](/docs/dev/api-reference#get-cases) and [CAD jobs](/docs/dev/api-reference#get-plugin-jobs) share the same search parameters. They also work when searching within a list.
 
 ## Query Parameters
 
-These are specified as URL query parameters (e.g., `?limit=10&page=2`). Special characters must be URL-encoded.
+Pass `filter` and `sort` as URL-encoded JSON. The [web UI and CLI search syntax](/docs/users/search-conditions) is converted to these parameters before the request is sent.
 
-`filter` (string)
-: Specifies the search criterion in JSON string. See [](#forming-filters) and [](#available-filter-keys).
-
-`sort` (string)
-: Sort order of search results, in JSON string. A value of 1 means ascending and -1 means descending. The default is `{ createdAt: -1 }`.
-
-`limit` (number)
-: Number of search results per page.
-
-`page` (number)
-: Page number starting from 1.
-
-### Example
-
-```bash title="Example Request"
-GET /api/cases?filter=<filter>&sort=<sort>&page=1&limit=20 HTTP/1.1
-```
-
-Assign URL-encoded JSON to `<filter>` and `<sort>` respectively.
-
-```json title="Example 'filter' before URL-encoding"
-{
-  "$and": [
-    { "patientInfo.age": { "$gt": 50 } },
-    { "patientInfo.age": { "$lte": 70 } },
-    { "patientInfo.sex": "M" },
-    { "createdAt": { "$gt": { "$date": "2023-01-10" } } },
-    { "createdAt": { "$lte": { "$date": "2023-02-20" } } }
-  ]
-}
-```
-
-```json title="Example 'sort' before URL-encoding"
-{
-  "projectId": -1
-}
-```
+- `filter` selects matching records. Use MongoDB Extended JSON for dates.
+- `sort` maps up to five fields to `1` (ascending) or `-1` (descending). For example, `{"projectId": -1}` sorts cases by project ID in descending order.
+- `page` starts at 1. The default page size is 20. Set `limit` to request up to 200 items per page.
 
 ## Forming Filters
 
-The format of filters accepted by CIRCUS API is basically a small subset of [MongoDB filters](https://www.mongodb.com/docs/manual/reference/operator/query/).
+The following filter selects cases of male patients aged 50 or older, created from January 10 through February 20, 2023 (UTC). The dates refer to case creation.
 
-### Comparison Operators
-
-`$gt`
-: Matches values greater than the specified value.
-
-`$gte`
-: Matches values that are greater than or equal to the specified value.
-
-`$lt`
-: Matches values that are less than the specified value.
-
-`$lte`
-: Matches values that are less than or equal to the specified value.
-
-`$ne`
-: Matches all values that are not equal to the specified value.
-
-`$in`
-: Matches any of the values specified in the array.
-
-`$all`
-: Matches arrays that contain all elements specified in the query.
-
-### Logical Operators
-
-`$and`
-: Joins query clauses with a logical AND.
-
-`$or`
-: Joins query clauses with a logical OR.
-
-### Example
-
-This filter is used to search for cases of men aged &ge; 50, created between 10 January 2023 and 20 february 2023 (UTC).
-
-```json
+```json title="filter before URL encoding"
 {
   "$and": [
     { "patientInfo.age": { "$gte": 50 } },
@@ -96,22 +27,23 @@ This filter is used to search for cases of men aged &ge; 50, created between 10 
 }
 ```
 
-URL-encode the above filter and assign it to `<filter>`.
+A field can match a value directly or use one of the following operators.
 
-```bash
-GET /api/cases?filter=<filter> HTTP/1.1
-```
+| Operators                    | Meaning                                                        |
+| ---------------------------- | -------------------------------------------------------------- |
+| `$gt`, `$gte`, `$lt`, `$lte` | Greater than, at least, less than or at most                   |
+| `$ne`                        | Different from the specified value                             |
+| `$in`, `$all`                | Match any or all of the supplied values                        |
+| `$and`, `$or`, `$nor`        | Combine filters and require all, at least one or none to match |
 
 ## Available Filter Keys
 
-Different filters are available for different search targets.
+All three searches accept `createdAt` and `updatedAt`. The following fields depend on the search target.
 
-<Info>
+| Target   | Additional fields                                                                              |
+| -------- | ---------------------------------------------------------------------------------------------- |
+| Series   | `seriesUid`, `studyUid`, `modality`, `seriesDescription`, `seriesDate`, `domain`               |
+| Cases    | `caseId`, `projectId`, `tags`, `revisions.series.seriesUid`                                    |
+| CAD jobs | `jobId`, `pluginId`, `status`, `finishedAt`, `seriesUid`, `studyUid`, `seriesDate`, `modality` |
 
-Filters prefixed with "patientInfo" require the [`personalInfoView` global privilege](/docs/admin/privileges#global-privileges).
-
-</Info>
-
-### searching Targets
-
-[Cases](/docs/dev/api-examples/cases#available-filter-keys), Series, Plugin-jobs
+With the [`personalInfoView` privilege](/docs/admin/privileges#patient-information), you can also filter on `patientInfo.patientId`, `patientInfo.patientName`, `patientInfo.age` and `patientInfo.sex`.
