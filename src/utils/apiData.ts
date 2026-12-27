@@ -1,4 +1,6 @@
-import data from '../generated/api-reference.json';
+import data from '../generated/api-data.json';
+
+export const apiVersion: string | null = data.version;
 
 // The JSON Schema keywords emitted by the CIRCUS API generator.
 export interface Schema {
@@ -71,7 +73,7 @@ const position = (category: string) => {
   return index < 0 ? categoryOrder.length : index;
 };
 
-const categories = data as CategoryDef[];
+const categories = data.groups as CategoryDef[];
 export const apiGroups = categories
   .map(group => ({
     ...group,

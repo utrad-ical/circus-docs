@@ -128,7 +128,7 @@ circus-cli series import --domain default ./dicom
 
 To preview a local API change, run `pnpm --filter @utrad-ical/circus-api run api-reference` in the CIRCUS repository. The docs pick up `../circus-project/packages/circus-api/api-reference.json` automatically. For a different checkout, set `CIRCUS_API_REFERENCE` to the path of the generated file. Run `pnpm api-reference` to refresh the local copy while the dev server is running.
 
-Without a local file, the build downloads `api-reference.json` from the GitHub release pinned in `scripts/make-api-reference.ts`. Until the first release with this asset (2.0.0-alpha.7), use a local file.
+Without a local file, the build downloads `api-reference.json` from the GitHub release pinned in `scripts/make-api-reference.ts`. The API Reference page shows the version of that release or indicates that the definitions came from a local file.
 
 Keep field descriptions in the API schemas. Add examples to `docs/dev/api-reference.md` inside `<ApiReference>`, using the HTTP method and route path without the `/api` prefix. The build checks that each example matches a public endpoint.
 

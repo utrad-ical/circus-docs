@@ -2,7 +2,11 @@
 title: API Reference
 ---
 
-These are the public endpoints of the CIRCUS API. See [](/docs/dev/api-intro) for authentication and [](/docs/dev/making-search-queries) for filters and sorting.
+import { apiVersion } from '../../src/utils/apiData.ts';
+
+This reference was generated automatically from {apiVersion ? <>the public API definitions in <strong>CIRCUS {apiVersion}</strong></> : 'a local copy of the CIRCUS API definitions'}.
+
+See [](/docs/dev/api-intro) for authentication and [](/docs/dev/making-search-queries) for filters and sorting.
 
 Replace path parameters such as `:caseId` with actual values. Open an endpoint to see its permissions, request parameters and successful response.
 
