@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 211">
+  <title>What changes when a new chest CT arrives?</title>
+  <style>
+    svg { --ink:#173445; --blue:#006b90; --box:#f5fafc; --line:#adc8d5; --new:#d7f2fc; --gold:#c28500 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e2edf2; --blue:#92ddfb; --box:#1d272e; --line:#516d7a; --new:#153949; --gold:#ffd35d }
+    }
+    text { font:16px system-ui,sans-serif; fill:var(--ink) }
+    .head { font-weight:650; font-size:18px }
+    .cell { text-anchor:middle; font-weight:650; fill:var(--blue) }
+    .line { fill:none; stroke:var(--line); stroke-width:2 }
+  </style>
+  <defs>
+    <g id="pair">
+      <rect x="-23" y="-20" width="46" height="40" fill="var(--box)" stroke="var(--line)" rx="4"/>
+      <rect x="31" y="-20" width="46" height="40" fill="var(--box)" stroke="var(--line)" rx="4"/>
+      <text y="6" class="cell">A</text><text x="54" y="6" class="cell">B</text>
+    </g>
+  </defs>
+  <text x="378" y="28" text-anchor="middle">Today</text>
+  <text x="705" y="28" text-anchor="middle">After CT series C arrives</text>
+  <path class="line" d="M10 45H850M10 125H850"/>
+  <path fill="var(--gold)" d="M22 70H46V102L34 94L22 102Z"/>
+  <text class="head" x="66" y="81">Chest CT</text><text x="66" y="104">Saved search</text>
+  <path fill="var(--gold)" d="M34 149L40 161 53 163 43 172 46 186 34 179 22 186 25 172 15 163 28 161Z"/>
+  <text class="head" x="66" y="163">Reading session</text><text x="66" y="186">My List</text>
+  <use href="#pair" x="351" y="85"/><use href="#pair" x="351" y="166"/>
+  <path class="line" d="M475 85H565M556 76L565 85L556 94M475 166H565M556 157L565 166L556 175"/>
+  <use href="#pair" x="651" y="85"/><use href="#pair" x="651" y="166"/>
+  <rect x="736" y="65" width="46" height="40" rx="4" fill="var(--new)" stroke="var(--blue)"/>
+  <text x="759" y="91" class="cell">C</text>
+</svg>

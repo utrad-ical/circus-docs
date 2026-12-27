@@ -22,22 +22,13 @@ Changing the default domain leaves existing series in their original domains. CI
 
 ## Importing Files with circus-cli
 
-On the computer with the DICOM files, run the following command to set up the connection.
+On the computer with the DICOM files, [connect circus-cli to CIRCUS](/docs/users/circus-cli#connecting-to-circus). To import a folder into the `default` domain, run the following command.
 
 ```bash
-circus-cli auth login
-```
-
-Enter the API endpoint, such as `https://circus.example.org/api/`, including the final slash. At the second prompt, paste a [permanent access token](/docs/admin/access-token#via-web-ui) created under "Tool" → "Access Tokens". The CLI saves the connection for future use.
-
-To check which domains you can use and import a folder into `default`, run these commands.
-
-```bash
-circus-cli auth status
 circus-cli series import --domain default ./dicom
 ```
 
-Replace `./dicom` with the path to your files. The command searches subfolders and reports how many files it imported, skipped or failed to import. You can also specify individual files or ZIP and tar.gz archives.
+See [Importing series with circus-cli](/docs/users/circus-cli#circus-cli-series-import) for other input formats.
 
 ## DICOM Storage Server (Optional)
 
@@ -100,3 +91,7 @@ On the scanner or PACS, add a DICOM destination with the following settings.
 Send a test series. In CIRCUS, open "Series" → "Series Search" and check that the series appears in the intended domain with the expected number of images.
 
 </Steps>
+
+## Deleting a Series
+
+You need "Manage Server" and access to the series' domain. In "Series" → "Series Search", open the "…" menu on the right of the series and select "Delete". You cannot delete a series used by a case or a CAD job. Deletion is permanent.

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 259">
+  <title>One case, two saved revisions and a shared tag</title>
+  <style>
+    svg { --bg:#f1f9fc; --paper:#fff; --ink:#173445; --line:#94b9cb; --blue:#006b90; --label:#007b69; --tag:#d5f4ec }
+    @media (prefers-color-scheme:dark) {
+      svg { --bg:#16303c; --paper:#18232b; --ink:#e2edf2; --line:#516d7a; --blue:#92ddfb; --label:#82edd5; --tag:#164439 }
+    }
+    text { font:16px system-ui,sans-serif; fill:var(--ink) }
+    .head { font-size:18px; font-weight:650; fill:var(--blue) }
+    .line { fill:none; stroke:var(--line); stroke-width:2 }
+  </style>
+  <defs>
+    <g id="revision">
+      <rect width="365" height="109" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+      <g transform="translate(57 54)">
+        <rect x="-40" y="-40" width="80" height="80" rx="4" fill="#243744"/>
+        <path fill="#c7d4dc" d="M-34-7 -4-5 6-27 12-25 5-4 34 15 29 23 -2 4 -34 0"/>
+      </g>
+    </g>
+  </defs>
+  <rect x="6" y="6" width="848" height="247" rx="8" fill="var(--bg)" stroke="var(--line)"/>
+  <text x="33" y="44" class="head">Case in Lung CT Study</text>
+  <text x="633" y="44">Case tag</text>
+  <rect x="716" y="20" width="110" height="34" rx="5" fill="var(--tag)"/>
+  <text x="771" y="43" text-anchor="middle" style="font-weight:600;fill:var(--label)">Reviewed</text>
+  <path class="line" d="M215 123V90H330M530 90H645V123"/>
+  <text x="430" y="96" text-anchor="middle">Same CT series</text>
+  <g transform="translate(32 121)">
+    <use href="#revision"/>
+    <circle cx="57" cy="54" r="15" fill="none" stroke="#ffcf40" stroke-width="2.5"/>
+    <text x="114" y="34" class="head">Revision 1</text>
+    <text x="114" y="61">Marked with an ellipsoid</text>
+    <text x="114" y="86">Side: right</text>
+  </g>
+  <path class="line" d="M410 176H450M440 166L450 176 440 186"/>
+  <g transform="translate(463 121)">
+    <use href="#revision"/>
+    <path transform="translate(57 54)" fill="#ff615a99" stroke="#ff615a" stroke-width="2.5" d="M-34-7 -4-5 6-27 12-25 5-4 34 15 29 23 -2 4 -34 0Z"/>
+    <text x="114" y="34" class="head">Revision 2</text>
+    <text x="114" y="61">Traced with a voxel label</text>
+    <text x="114" y="86">Side: right</text>
+  </g>
+</svg>

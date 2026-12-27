@@ -51,7 +51,7 @@ Evaluating a newly developed CAD algorithm in a routine clinical environment is 
 
 The docs consists of the following 3 main sections.
 
-[User Guide](/docs/users/login)
+[User Guide](/docs/users/data-structure)
 : Explains how to use the CIRCUS web app as an end user.
 
 [Administrator Guide](/docs/admin/installation)

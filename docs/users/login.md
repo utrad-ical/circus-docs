@@ -1,29 +1,19 @@
 ---
-title: Log in
+title: Logging In
 ---
 
-## Loggin in to CIRCUS
+Open the CIRCUS address provided by your administrator. Enter your user ID or email address and password, then click "Login".
 
-Go to the CIRCUS Login Screen using your browser. Enter your user ID and password, and click [Login].
-
-![Login Screen](./login-disp.png)
+![CIRCUS login form with user ID or email and password fields.](./login.png)
 
 ## Home Screen
 
-After successfully logging in, the following Home Screen will be displayed.
+![The home screen has shortcuts to Series Import, Series Search, Case Search and Plug-in Job Search.](./home.png)
 
-![Home Screen](./home-page.png)
+If you have images on your computer, start with [Series Import](/docs/users/series-import). Otherwise, choose what you want to find.
 
-The four icons in the home screen are links to important pages:
+- [Series Search](/docs/users/series-search) opens the original images.
+- <DB /> [Case Search](/docs/users/case-search) opens cases and their annotations.
+- <CS /> [Plug-in Job Search](/docs/users/plugin-job-search) opens CAD jobs and their results.
 
-Series Import
-: Go to [Series Import](/docs/users/series-import) screen to upload DICOM images.
-
-Series Search
-: Go to [DICOM Series Search](/docs/users/series-search) screen.
-
-Case Search
-: Go to [](/docs/users/case-search) screen of CIRCUS DB.
-
-Plug-In Job Search
-: Go to [](/docs/users/plugin-job-search) screen of CIRCUS CS.
+The same pages are available from the menus at the top. Click the CIRCUS logo to return home. When you finish, click "Logout".

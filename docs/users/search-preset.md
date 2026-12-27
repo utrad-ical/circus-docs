@@ -2,62 +2,43 @@
 title: Search Presets and My Lists
 ---
 
-As the number of items (series, cases, and plug-in jobs) managed in CIRCUS increases, it becomes more difficult to find the items you want. Search presets and My Lists allow you to quickly find the items you are interested in.
+Save a **search preset** to repeat a search. Use **My List** to keep a collection of series, cases or jobs you picked yourself.
 
-The description in this page applies to the following three types of search:
-
-- [](/docs/users/series-search)
-- [](/docs/users/case-search) (CIRCUS DB)
-- [](/docs/users/plugin-job-search) (CIRCUS CS)
+![A newly imported CT series appears in the saved Chest CT search. The Reading session list still contains only the two series the reader selected.](./preset-and-list.svg)
 
 ## Search Presets
 
-A search preset is a named set of search conditions that you use frequently.
+1. Set up the filters, sort order and number of results per page in Series Search, Case Search or Plug-in Job Search.
+1. Click the bookmark on the right of the filters. Enter a name such as "Chest CT" and click "Save".
+1. Open the corresponding "Series", "Case" or "CAD" menu and select the preset to run the search again.
 
-### Making a Search Preset
-
-1. Go to one of the search pages, and perform a search as usual with the condition you want to save.
-
-   <Tip title="Relative Date and Absolute Date">
-
-   For date-based search conditions, you can specify a "relative" condition to perform searches relative to the current date. For example, you can make a preset to always display series that were imported 0 to 1 days before the search (i.e., today and yesterday). It's also possible to specify an absolute date condition, which always refers to the date you specify (e.g. '2020-05-01').
-
-   </Tip>
-
-2. Click the "Save" button, and enter a name for the preset.
-
-   ![Set preset name](search-preset-dialog.png)
-
-3. The saved preset will appear in the top menu (under "Series" for series search presets, "Case" for case search presets, "CAD" for plug-in job search presets).
-
-   ![Menu - Series preset](menu-series-search-preset.png)
-
-### Deleting a Search Preset
-
-You can delete a saved search preset in the [](/docs/users/user-preference) page.
+A yellow bookmark marks a saved search. Change the filters and click the bookmark again to update the preset or save a new one under a different name. Click the yellow bookmark to remove a preset. You can also rename or delete presets in [](/docs/users/user-preference).
 
 ## My List
 
-My List allows you to create a collection of items (series, cases or plug-in jobs).
+Click the star in a search result or on the detail page. Choose "Create new list" or check an existing list. Uncheck the list to remove the item. For several items at once, select the rows and open the folder menu above the results.
 
-Each My List can contain only one type of item. For example, you cannot create a My List that contains both cases and plug-in jobs. The number of items a list can contain is limited to 1,000.
+![The first CT series is in Reading session. Two other lists are available in the star menu.](./star.png)
 
-<Tip title="Tags vs My Lists">
+Each list has an indicator. Choose it when creating a list, or click "Edit" on the My List page to change it. If an item is in several of your lists, the highest-priority indicator appears. From lowest to highest, these are **★**, **?**, **!**, **!!** and **×**. Open the indicator to see all memberships.
 
-You can also assign tags to CIRCUS DB cases. Although conceptually similar, tags are shared by all users and are displayed prominently on the screen. Use tags to mark shared state of a case (e.g., "Reviewed", "High Priority") and use My Lists for personal collections.
+Select "My List" from the "Series", "Case" or "CAD" menu to manage lists of that type. Deleting a list leaves the series, cases or jobs intact.
 
-</Tip>
+## Sharing a List
 
-### Creating a My List
+Lists are private by default. On the My List page, click "Share" next to a list you own.
 
-1. Select one of the [My List] links under "Series", "Case" or "CAD".
+![Share settings with an email field, a group selector and a Public link checkbox.](./share.png)
 
-2. Press [New] and enter a name for the new list.
+- **Editors** — Add a user by email or select a group you belong to. Editors can add or remove items they can view. You can add items you can view and remove any item from a list you own.
+- **Public link** — Anyone logged in to this CIRCUS installation with the link can open the list. Only you and the editors can change its contents.
 
-You can delete or rename a list from the same screen.
+Click "Save". Use "Copy link" to send a link to the list.
 
-### Adding or Removing Items
+<Note>
 
-1. Go to any of the search pages, and click the checkbox to the left of each item.
+Sharing a list exposes its item IDs. Each reader still needs the usual permissions to open the images, cases or jobs.
 
-2. Use the menu that appears at the top of the search results to select the list to which you want to add the items.
+</Note>
+
+Lists you can edit for someone else appear under "Shared". You can also expand "Shared" in an item's star menu. Only your own lists determine the indicator shown in search results and on detail pages.

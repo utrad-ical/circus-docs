@@ -1,80 +1,47 @@
 ---
-title: Managing Jobs
+title: Running CAD
 ---
 
-## Introduction
+A **CAD plug-in** is a program that analyzes images. Each time you run a plug-in on one or more series, CIRCUS creates a **job**. In this guide, we use a sample plug-in called Branch Finder to illustrate how to review potential vessel branch points.
 
-In CIRCUS CS, the execution instructions of plug-ins are registered as **jobs**, and a job ID is assigned at the time of registration. Jobs are executed one at a time in sequence (multiple jobs cannot be executed simultaneously on one machine).
-
-### Job Status
-
-In CIRCUS, the status of a job transitions as follows.
-
-![Job Status](./job-status.png)
-
-`in_queue`
-: The job has been submitted and is waiting for execution.
-
-`processing`
-: The job is in the process of execution (including pre-processing, main processing, and post-processing).
-
-`finished`
-: The job has completed successfully.
-
-`cancelled`
-: The job has been cancelled before the start of execution.
-
-`invalidated`
-: The job has been marked as invalid after the successful execution. Common reasons for this include registering a job with a wrong plugin, or registering a job before completely uploading the series.
-
-`failed`
-: The job has not completed successfully.
+To submit a job, you need **Read** and **Execute** for the plug-in version and access to every input series' domain.
 
 ## Creating a New Job
 
-1. [Import the DICOM images](/docs/users/series-import) you want to use.
+1. Find a series in [](/docs/users/series-search) and choose "New Job" from its "…" menu, or click "New Job" on Series Detail.
+1. Choose a plug-in and check **Input requirements**. If the plug-in needs additional series, click "Add Series". Check each series in order and adjust its [image range](/docs/users/series-search#choosing-an-image-range) if needed.
+1. Choose a priority. "Normal" is the default.
+1. Click "Register Job". Click "View job" in the confirmation message to check progress.
 
-1. Go to [](/docs/users/series-search) screen and find the series you want to make a case from. From the [+ New] dropdown menu, select "New Case".
+<figure>
 
-1. In the "New Job" screen, do the following:
-   - Select the plug-in to execute.
-   - (Optional) If only the subset of the series is used in the case, specify the image range by clicking "Range" button. By default ("auto"), all the images in the first consecutive segment of the series will be used.
-   - (Optional) If you want a case with more than one series, click the "Add Series" button and add the series you need.
+![New Job with Branch Finder selected and the CT input marked as a match.](./new-job.png)
 
-   ![New Job](new-job.png)
+<figcaption>
 
-<Note>
+This plug-in accepts one CT series. All 96 images are selected. A plug-in that takes several series can have a different requirement for each input.
 
-If you try to register a job with the same combination of series and plugin as one that has already been registered, a confirmation screen will be displayed (jobs in the `failed`, `cancelled`, or `invalidated` status will be excluded from this check). Clicking the [OK] button will force the job to be registered.
+</figcaption>
 
-![Duplicate Job Confirmation Dialog](confirm-duplicate-job.png)
+</figure>
 
-</Note>
+To download the input volumes, use "Download volume". This requires the global "Download Volume as Raw File" privilege.
 
-<Warning>
+If CIRCUS finds a similar job, it asks whether to register another one. You can check existing results under "Related Jobs" on Series Detail.
 
-At the moment, it is possible to specify any series as the input for a plug-in. A feature to declare the minimum conditions (such as modality) for series that the plugin can process will be implemented in the future.
+## Following the Job Queue
 
-</Warning>
+Select "CAD" → "Show Job Queue". A **runner** is a service that runs CAD plug-ins. The queue shows which runner is processing each job and why other jobs are waiting.
 
-### Using Only Part of the Series
+![The local runner is running Branch Finder. Another job is waiting for a runner slot.](./queue.png)
 
-Sometimes not all images of interest in a DICOM series are contiguous. For example, the first image in a series may contain a "localizer" image with embedded reference lines. Or the images of interest may be interleaved (e.g. 1, 4, 7, 10, ..., 61) or stored in reverse order (e.g. 150, 149, 148, ..., 1). In such cases, you can manually specify image ranges of the series. To do so, click the "Range" button for each series. In the dialog that opens, specify the "Start", "End" and "Delta" values. If the images are stored in an interleaved manner, enter a delta value greater than 1. If the images are stored in reverse order, enter a negative delta value.
+When a runner has room, CIRCUS selects a job it can run. Higher priority goes first. Jobs with the same priority run in registration order when both are ready. A high-priority job does not interrupt a running job.
 
-![Partial volume setting](partial-volume-dialog.png)
+You can close the browser while a job runs. If your site uses Auto Run, jobs may also appear automatically when images arrive. Find both kinds of jobs in [](/docs/users/plugin-job-search).
 
-### Using More than One Series
+## Changing or Cancelling a Job
 
-A case/job can contain more than one series. To add another series to a case, click the "Add Series" button and select the series you want to include.
+- With **Execute**, you can cancel your own job while it is waiting, preparing or sending input, or running CAD. Click "Cancel" and confirm.
+- With **Manage Jobs**, you can also cancel someone else's job and change a waiting job's priority in the queue.
 
-![Add DICOM series](add-dicom-series.png)
-
-## Cancel or Invalidate a Job
-
-You can cancel a job that has not yet started executing or invalidate a job that has already finished executing. To do this, use the menu on the [Job Search](/docs/users/plugin-job-search) screen.
-
-<Info>
-
-Currently, there is not way to abort a job that is in the process of execution.
-
-</Info>
+After CAD finishes and CIRCUS starts collecting the results, cancellation is no longer available.

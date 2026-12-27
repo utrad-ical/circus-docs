@@ -6,7 +6,7 @@ The **Admin CLI** (`circus`) runs inside the API container. Use it to check or m
 
 <Note>
 
-Some commands from CIRCUS 1.x, including `circus import-series`, have moved to `circus-cli`. See the [migration guide](/docs/admin/migration-v2#command-line-tools) for the corresponding commands in 2.0.
+Some commands from CIRCUS 1.x, including `circus import-series`, have moved to [circus-cli](/docs/users/circus-cli). See the [migration guide](/docs/admin/migration-v2#command-line-tools) for the corresponding commands in 2.0.
 
 </Note>
 

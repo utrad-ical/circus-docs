@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 203">
+  <title>Hole filling, erosion and dilation applied separately to the same mask</title>
+  <style>
+    svg { --ink:#173445; --line:#7496a8 }
+    @media (prefers-color-scheme:dark) { svg { --ink:#e2edf2; --line:#93b9cc } }
+    text { font:600 17px system-ui,sans-serif; text-anchor:middle; fill:var(--ink) }
+  </style>
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 12V0H12" fill="none" stroke="#162e3b" opacity=".45" stroke-width="1.25"/>
+    </pattern>
+    <rect id="slice" width="168" height="144" fill="#385160" rx="5"/>
+    <rect id="lines" width="168" height="144" fill="url(#grid)"/>
+  </defs>
+  <g transform="translate(17 8)">
+    <use href="#slice"/>
+    <path fill="#ffcd53" fill-rule="evenodd" d="M24 24H144V120H24Z M72 60H96V84H72Z"/>
+    <use href="#lines"/>
+    <text x="84" y="177">Original</text>
+  </g>
+  <path d="M224 8V191" stroke="var(--line)" stroke-dasharray="4 4"/>
+  <g transform="translate(263 8)">
+    <use href="#slice"/>
+    <path fill="#76d7f5" d="M24 24H144V120H24Z"/>
+    <use href="#lines"/>
+    <text x="84" y="177">Hole filling</text>
+  </g>
+  <g transform="translate(469 8)">
+    <use href="#slice"/>
+    <path fill="#76d7f5" fill-rule="evenodd" d="M36 36H132V108H36Z M60 48H108V96H60Z"/>
+    <use href="#lines"/>
+    <text x="84" y="177">Erosion</text>
+  </g>
+  <g transform="translate(675 8)">
+    <use href="#slice"/>
+    <path fill="#76d7f5" d="M12 12H156V132H12Z"/>
+    <use href="#lines"/>
+    <text x="84" y="177">Dilation</text>
+  </g>
+</svg>

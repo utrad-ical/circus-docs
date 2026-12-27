@@ -2,107 +2,73 @@
 title: Editing Voxel Labels
 ---
 
-Voxel Label is a powerful tool that allows you to define 3D ROI by "painting" voxels. To create a new voxel label, use the \[Add\] menu at the top of the series list.
+A **voxel label** marks a region in a 3D volume. You paint the voxels that belong to the region. Each view shows a slice through the same label.
 
-## Voxel Label Tools
+## Painting a Region
 
-By creating and activating a voxel label, the following tools become available.
+In the [](/docs/users/case-detail), select the series, open the arrow next to "Add" and choose the voxel label. Keep that label selected while you paint. Saving the result requires **Write** for the project.
 
-![Voxel label-related tools](case-detail-painting-tools.png)
+![A reader traces the branches of a vessel in red with a brush width of 3. The yellow circle is a separate ellipsoid label.](./paint.png)
 
-<dl>
-<dt><Icon icon="rs-icon-brush" /> Brush (<kbd>B</kbd>)</dt>
-<dd>Paints the clicked position with a square pen.</dd>
-<dt><Icon icon="rs-icon-eraser" /> Eraser (<kbd>E</kbd>)</dt>
-<dd>Unpaints the clicked position.</dd>
-<dt>(Width dropdown)</dt>
-<dd>Use this pulldown menu to change the width of the brush/eraser.</dd>
-<dt><Icon icon="rs-icon-bucket" /> Bucket (<kbd>Shift</kbd>+<kbd>B</kbd>)</dt>
-<dd>Fills the connected unpainted area from the clicked position.</dd>
-<dt><Icon icon="rs-icon-bucket-erase" /> Bucket Erase (<kbd>Shift</kbd>+<kbd>E</kbd>)</dt>
-<dd>Erases the connected painted area from the clicked position.</dd>
-<dt><Icon icon="rs-icon-wand" /> Wand (<kbd>M</kbd>)</dt>
-<dd>Paint voxels with a certain range of pixel values based on the pixel value of the clicked position. The threshold and maximum distance can optionally be set.</dd>
-<dt><Icon icon="rs-icon-wand-eraser" /> Wand Erase (<kbd>Shift</kbd>+<kbd>M</kbd>)</dt>
-<dd>Like Wand, but erases the painted voxels.</dd>
-</dl>
+| Tool         | Key                             | Action                                   |
+| ------------ | ------------------------------- | ---------------------------------------- |
+| Brush        | <kbd>B</kbd>                    | Paint along a stroke.                    |
+| Eraser       | <kbd>E</kbd>                    | Erase along a stroke.                    |
+| Bucket       | <kbd>Shift</kbd> + <kbd>B</kbd> | Fill a connected unpainted region.       |
+| Bucket Erase | <kbd>Shift</kbd> + <kbd>E</kbd> | Clear a connected painted region.        |
+| Wand         | <kbd>M</kbd>                    | Grow a region based on image intensity.  |
+| Wand Erase   | <kbd>Shift</kbd> + <kbd>M</kbd> | Erase a region based on image intensity. |
 
-<Note>
-
-The Wand tool and Wand Erase tools will not be enabled until all volume data has been loaded (while the loading indicator is displayed).
-
-</Note>
+Use the width menu beside the eraser to change the brush size. Wand and Wand Erase become available once the whole volume has loaded. Their settings let you adjust the reference value, threshold and maximum distance.
 
 ## Processing Voxel Labels
 
-Click the \[…\] button to perform several operations against the active voxel label.
+Select a voxel label and open the "…" menu above the label list.
 
-![Label processor menu](case-detail-label-processor-menu.png)
+<figure>
 
-### Connected Component Analysis (CCL)
+![The original region has a small hole. Hole filling closes it, erosion makes the hole larger and dilation expands the region.](./voxel-processing.svg)
 
-Splits the active voxel label into separate voxel labels for each connected group of voxels in 3D.
+<figcaption>
 
-Maximum number of connected components
-: Creates N voxel labels in the descending order of volume. Remaining voxels are grouped into a single voxel label.
+Each operation starts with the same yellow region. Hole filling leaves its outer boundary intact. Erosion and dilation change both boundaries, here using a 3 × 3 square on one slice.
 
-Neighbors to decide same CC
-: Method to judge if two voxels are connected (6- or 26-neighbors)
+</figcaption>
 
-Maximum number of tentative labels
-: Increase this number when your voxel label is complicated.
-
-![CCL result](case-detail-CCL-result.png)
-
-### Hole Filling
-
-Performs a hole-filling on the active voxel labe.
-
-Dimension
-: Select 2D-based hole-filling or 3D-based hole-filling.
-
-Orientation
-: Processes each slice in the direction specified here (only applicable in 2D mode)
-
-Neighbors to decide same CC
-: Method to judge if two voxels are connected (4- or 8-neighbors in the 2D mode, 6- or 26-neighbors in 3D mode)
-
-Maximum number of tentative labels
-: Increase this number when your voxel label is complicated.
-
-![Hole filling result](case-detail-hole-filling-result.png)
-
-<Note>
-
-When performing CCL and hole-filling on voxel labels with complex shapes, increasing the maximum number of tentative labels may make the calculation possible. The maximum number of tentative labels depends on the memory of the PC used.
-
-</Note>
-
-### Erosion and Dilatation
-
-Performs erosion or dilation on the active voxel label.
-
-Width
-: Width of the structuring element.
-
-Height
-: Height of the structuring element.
-
-nSlices
-: Depth of the structuring element.
-
-Structuring element
-: The shape of the structuring element.
-
-![Erosion result](case-detail-erosion-result.png)
-
-![Dilation result](case-detail-dilation-result.png)
+</figure>
 
 ### Interslice Interpolation
 
-Performs an interslice interpolation for the active voxel label.
+For a structure that extends across many slices, paint it on a few slices first. Choose "Interslice interpolation" and select the orientation you painted in. CIRCUS estimates the region on the empty slices between painted ones.
 
-Orientation
-: The orientation of the guiding slices.
+<figure>
 
-![Dilation result](case-detail-interslice-interpolation-result.png)
+![In Single mode, a region painted on slices 10 and 14 shifts gradually across the three intermediate slices.](./interpolation.svg)
+
+<figcaption>
+
+**Single** aligns the centers of the painted regions before estimating the intermediate shapes. Here the same structure moves to the right from slice 10 to slice 14.
+
+</figcaption>
+
+</figure>
+
+Use **Multiple** when the label contains separate regions. It interpolates in place. If the regions on two slices are far apart, an intermediate slice can be empty. Check the result and correct it with the brush or eraser.
+
+### Connected Component Labeling
+
+"CCL" splits disconnected regions into separate labels. Choose 6 neighbors to connect voxels that share a face, or 26 to include edges and corners. You can limit how many of the largest regions to separate and group the remainder together.
+
+### Hole Filling
+
+Choose 2D to fill holes on each slice in the selected orientation. Choose 3D to fill cavities enclosed in the volume. An opening on another slice can leave a cavity connected to the outside in 3D.
+
+### Erosion and Dilatation
+
+"Erosion" shrinks a region. "Dilation" expands it. Choose the shape and size of the neighborhood used for the operation.
+
+### Boolean Operations
+
+Select a second voxel label on the same series. Use "Add" to combine the two regions, "Intersect" to keep their overlap, or "Subtract" to cut the second region out of the first.
+
+Review the processed labels and [save a revision](/docs/users/case-detail#saving-a-revision) to keep your work.

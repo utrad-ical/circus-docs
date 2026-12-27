@@ -2,45 +2,50 @@
 title: Series Search
 ---
 
-You can enter the Series Search screen in two ways:
+Open "Series" → "Series Search" to find images in the domains you can access. Each row represents one DICOM series.
 
-- Select [Series] - [Series Search] in the top menu.
-- Select [Series Search] in the home screen.
+## Filtering the Results
 
-![Menu - Series Search](menu-series-search.png)
+Click "Add filter", choose a field and set its value. For example, set **Modality** to CT and **Series description** to start with `Chest`. The results update as you edit the filters.
 
-## Setting Search Conditions
+![Series Search with two filters and the action menu open on a chest CT series.](./actions.png)
 
-You can specify the search condition in the "Search Condition" on the top of the page. You can toggle search modes using the tab.
+Click a filter to change it or its × to remove it. Use "Add group" to combine alternatives, such as CT or MR, with the rest of your filters. To enter a query directly, see [](/docs/users/search-conditions).
 
-<Note>
+Above the results, you can change the number of items per page, refresh interval and sort order. Use the bookmark to [save a search preset](/docs/users/search-preset). Case Search and Plug-in Job Search work the same way.
 
-If the condition box is collapsed, click the "Search Condition" bar to expand it.
+Patient names and IDs appear as "(masked)" unless you have "View Personal Info" and turn on [Show personal info](/docs/users/user-preference#patient-information).
 
-</Note>
+## Checking the Images
 
-### Basic Search
+Click a row to open **Series Detail**. Scroll through the images with the mouse wheel or the scroll bar. Use the toolbar to zoom, pan, change the window or fit the image to the viewer.
 
-You can perform search using basic conditions.
+![Series Detail showing an axial CT image, acquisition parameters and links to related cases and jobs.](./series.png)
 
-![Search condition (Basic)](series-search-basic-condition.png)
+For a 3D series, switch between axial, sagittal and coronal views to check the same volume from different directions. Use the expand button for a larger viewer.
 
-### Advanced Search
+If the image numbers are discontinuous, use "Preview range" to inspect each block. This changes only the preview. Choose the [input range](#choosing-an-image-range) separately when creating a case or job.
 
-Advanced search lets you use other search keys and complex conditions.
+"Related Cases" and "Related Jobs" find existing work that uses this series. You will see only the cases and jobs you can access.
 
-![Search condition (Advanced)](series-search-advanced-condition.png)
+## Starting New Work
 
-## Viewing Series Search Results
+From Series Detail or the "…" menu in the search results, choose <DB /> [New Case](/docs/users/new-case) to annotate the series or <CS /> [New Job](/docs/users/managing-jobs) to run CAD.
 
-Search results will be displayed below the condition box.
+The same menu lets you copy the series and study UIDs. "Download" requires the global "Download Volume as Raw File" privilege.
 
-![Series Search Results](series-search-list.png)
+## Choosing an Image Range
 
-- Click on the magnifying glass icon in the "UID" column of each row of the list to display the Study Instance UID and Series Instance UID for that series. You can copy each UID to the clipboard.
+In New Case and New Job, check the **Range** column. With "auto", CIRCUS takes the first continuous block of image numbers. If a series contains images 1–40 and 51–96, "auto" selects 1–40.
 
-- Clicking the "View" button on each row of the list displays the Series Detail screen, which shows the images and detailed information about the series.
+Click "auto" to choose a different range. Set **Start** and **End** to the first and last images you want. **Delta** is the step between image numbers. Check the preview and click "OK".
 
-  ![Series Detail Screen](series-detail.png)
+![Selecting the second block of images, from 51 to 96, with a step of 1.](./range.png)
 
-- Click [+ New] to [create a new Case](/docs/users/new-case) (CIRCUS DB) or [create a new plug-in job](/docs/users/managing-jobs) (CIRCUS CS).
+| Start | End | Delta | Selected images   |
+| ----- | --- | ----- | ----------------- |
+| 51    | 96  | 1     | 51, 52, 53, …, 96 |
+| 1     | 40  | 3     | 1, 4, 7, …, 40    |
+| 40    | 1   | -1    | 40, 39, 38, …, 1  |
+
+"Flip start/end" reverses the order.

@@ -2,62 +2,26 @@
 title: Case Search
 ---
 
-## Case Search 画面の表示方法
+Select "Case" → "Case Search". Each row represents one case, regardless of how many revisions it has. You need **Read** for its project and access to the domains of all series used in any revision.
 
-画面上部のメニューより [Case] - [Case Search] を選択すると Case Search 画面が表示されます。
+## Finding Cases to Review
 
-![Menu - Case Search](menu-case-search.png)
+Use "Add filter" to select a project and a tag, such as "Needs review". If you already have a series open, click "Related Cases" on Series Detail to find cases that use it.
 
-<Tip>
+Click a row to open the [](/docs/users/case-detail). To keep a personal set of cases for your next reading session, use [My List](/docs/users/search-preset#my-list).
 
-ホーム画面中央の [Case Search] ボタンをクリックしても表示されます。
+## Updating Tags
 
-</Tip>
+Tags are shared with everyone who can view the case. To update several cases, select their checkboxes and open the tag menu above the results. Click **+** to add a tag or **−** to remove it. You need **Write** for the project.
 
-## 検索条件の設定
+![Three selected cases with the tag menu open. The buttons add or remove Needs review and Reviewed.](./cases.png)
 
-Case Search 画面の上部の "Search Condition" にて検索条件を設定します。検索条件の設定方法として、Basic および Advanced の 2 種類があります。それぞれはタブによって切り替えることが出来ます。
+Changing tags takes effect immediately and leaves the revision history unchanged.
 
-<Note>
+## Exporting Cases
 
-検索条件設定画面が表示されていない場合は "Search Condition" 上部の &#9660; をクリックします。
+Select the cases, open the "…" menu above the results and choose [Export as MHD](/docs/users/case-detail#exporting-data). This exports the latest saved revision of each selected case. You need "Download Volume as Raw File".
 
-</Note>
+## Deleting a Case
 
-### Basic
-
-Basic では基本的な検索条件により検索ができます。
-
-![Search condition (Basic)](case-search-basic-condition.png)
-
-### Advanced
-
-Advanced では検索条件をより詳細に設定することができます。Basic にはない検索項目 (age, sex) を用いた検索も行うことができます。
-
-![Search condition (Advanced)](case-search-advanced-condition.png)
-
-### 検索条件の保存
-
-よく使用する検索条件をプリセットとして保存することができます。検索条件設定画面下部の [Save] ボタンをクリックすると、プリセット名を設定するダイアログが表示されますので、名前を設定して [OK] ボタンをクリックします。
-
-![Set preset name](search-preset-dialog.png)
-
-保存したプリセットはメニューの [Case] より呼び出すことができます。
-
-![Menu - Series preset](menu-case-search-preset.png)
-
-<Note>
-
-プリセットの削除方法は[ユーザ固有の設定](/docs/users/user-preference)を参照ください。
-
-</Note>
-
-## 検索結果のリスト表示
-
-検索結果は画面下部に表示されます。
-
-![Set preset name](case-search-list.png)
-
-- リスト各行の "Case ID" 列にある虫眼鏡アイコンをクリックすると、Case ID が表示されます。Case ID をクリップボードにコピーすることもできます。
-
-- リスト各行の [View] ボタンをクリックすると、Case Detail 画面が表示されます。
+Case deletion is available through the API and requires **Moderate** for the project. Removing a case from My List only removes the list entry.

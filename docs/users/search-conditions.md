@@ -2,19 +2,15 @@
 title: Writing Search Conditions
 ---
 
-You can search series, cases and plug-in jobs by writing a short line of text, such as:
+In Series Search, Case Search or Plug-in Job Search, click "Edit conditions as text" to see the current filters as a query. You can edit the query there or use it with [circus-cli](/docs/users/circus-cli#searching-series-cases-and-jobs).
+
+For example, this finds CT series whose description starts with "Chest". Click "Apply" to return to the filter bar.
+
+![The Series Search text editor with a query for chest CT series.](./query.png)
 
 ```
-modality:CT age:40..60 patientName:JOHN*
+modality:CT seriesDescription:Chest*
 ```
-
-This finds CT series of patients aged 40 to 60 whose name starts with "JOHN".
-
-<Note>
-
-For now, search conditions written this way are available in the command-line tool `circus-cli` (see [](#using-circus-cli)). The search screens of the web interface will support them in a future version.
-
-</Note>
 
 ## The Basics
 
@@ -160,14 +156,17 @@ An asterisk is still a wildcard inside quotes. `patientName:"JOHN S*"` finds nam
 
 - `modality` — e.g. `CT`, `MR`
 - `seriesUid`, `studyUid` — the Series/Study Instance UID
+- `domain` — the domain that holds the series
 - `seriesDescription`
 - `patientId`, `patientName`, `age`, `sex` (`F`, `M` or `O`)
 - `seriesDate` — the date the series was taken
 - `createdAt` — the date the series was imported to CIRCUS
+- `updatedAt` — the date the series was last updated
 
 ### Cases
 
 - `caseId`, `projectId`
+- `seriesUid` — finds cases that use the series in any revision
 - `tag` — finds cases that have the tag
 - `patientId`, `patientName`, `age`, `sex`
 - `createdAt`, `updatedAt`
@@ -182,26 +181,9 @@ An asterisk is still a wildcard inside quotes. `patientName:"JOHN S*"` finds nam
 
 <Note>
 
-You need the permission to view personal information to use `patientId`, `patientName`, `age` and `sex`.
+You need the [View Personal Info permission](/docs/admin/privileges#patient-information) to use `patientId`, `patientName`, `age` and `sex`.
 
 </Note>
-
-## Using circus-cli
-
-The command-line tool `circus-cli` has a `search` command for series, cases and plug-in jobs. Enclose the whole search condition in single quotes so that it is passed as one piece:
-
-```bash
-circus-cli series search 'modality:CT age:40..60'
-circus-cli case search 'tag:"needs review",done -tag:excluded'
-circus-cli job search 'status:failed createdAt:>=-2w'
-```
-
-The results are shown as a table. You can change how they are shown:
-
-- `--sort createdAt` sorts the results by a field. Put a minus sign in front of the field to sort in reverse (`--sort -createdAt`, newest first).
-- `--limit 50` shows up to 50 results at a time (up to 200), and `--page 2` shows the next set.
-- `--ids` prints only the IDs, one per line. This is useful for passing the results to other commands.
-- `--json` prints the full results in the JSON format.
 
 ## Common Mistakes
 

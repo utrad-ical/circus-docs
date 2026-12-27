@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 228">
+  <title>Two readers assess the second candidate and agree on a response</title>
+  <style>
+    svg { --ink:#173445; --line:#98b7c5; --box:#f5fafc; --accent:#a53260; --tint:#fff0f5 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e2edf2; --line:#708d9c; --box:#1d272e; --accent:#ffa1c3; --tint:#412437 }
+    }
+    text { font:16px system-ui,sans-serif; text-anchor:middle; fill:var(--ink) }
+    .head { font-size:18px; font-weight:650 }
+    .choice { font-size:17px; font-weight:650; fill:var(--accent) }
+    .link { fill:none; stroke:var(--line); stroke-width:2 }
+  </style>
+  <defs>
+    <g id="reader">
+      <rect width="225" height="74" rx="6" fill="var(--box)" stroke="var(--line)"/>
+      <g transform="translate(37 37)" fill="none" stroke="var(--ink)" stroke-width="2">
+        <circle cy="-9" r="7"/><path d="M-14 14V10C-14-3 14-3 14 10V14Z"/>
+      </g>
+    </g>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="var(--line)"/></marker>
+  </defs>
+  <text x="129" y="29" class="head">Personal Mode</text>
+  <use href="#reader" x="16" y="46"/><use href="#reader" x="16" y="140"/>
+  <text x="149" y="75">Reader A</text><text x="149" y="101" class="choice">Uncertain</text>
+  <text x="149" y="169">Reader B</text><text x="149" y="195" class="choice">Reject</text>
+  <path class="link" d="M241 83H277V177H241M277 130H321" marker-end="url(#arrow)"/>
+  <rect x="331" y="46" width="509" height="168" rx="7" fill="var(--tint)"/>
+  <text x="585" y="29" class="head">Consensual Mode</text>
+  <text x="452" y="91" class="head">Candidate 2</text>
+  <rect x="356" y="108" width="192" height="67" rx="5" fill="var(--box)" stroke="var(--line)"/>
+  <g fill="var(--accent)"><circle cx="380" cy="126" r="11"/><circle cx="380" cy="156" r="11"/></g>
+  <g style="font-weight:650">
+    <text x="380" y="132" style="fill:var(--box)">1</text><text x="380" y="162" style="fill:var(--box)">1</text>
+  </g>
+  <text x="404" y="132" style="text-anchor:start">Uncertain</text>
+  <text x="404" y="162" style="text-anchor:start">Reject</text>
+  <path class="link" d="M563 130H612" marker-end="url(#arrow)"/>
+  <text x="722" y="112" class="head">After review</text>
+  <text x="722" y="146" class="choice">Reject</text>
+</svg>

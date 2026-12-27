@@ -2,62 +2,37 @@
 title: Plug-in Job Search
 ---
 
-## Plug-in Job Search 画面の表示方法
+Open the job search from the "CAD" menu. You need **Read** for the plug-in version and access to all domains of the input series.
 
-画面上部のメニューより [CAD] - [Plug-in Job Search] を選択すると Plug-in Job Search 画面が表示されます。
+## Finding Results to Review
 
-![Menu: Plug-in Job Search](menu-plugin-job-search.png)
+Use "Add filter" to select a plug-in or filter by status. For example, set **Status** to `finished` to find completed jobs. Click a row to [review the result](/docs/users/cad-result-display).
 
-<Tip>
+<figure>
 
-ホーム画面中央の [Plug-in Job Search] ボタンをクリックしても表示されます。
+![Three finished Branch Finder jobs with different feedback counts.](./jobs.png)
 
-</Tip>
+<figcaption>
 
-## 検索条件の設定
+Read the **FB** column from top to bottom. The first job has no feedback. The second has one personal assessment. The third has two personal assessments and a consensus assessment, marked with a crown.
 
-Plug-in Job Search 画面の上部の "Search Condition" にて検索条件を設定します。検索条件の設定方法として、Basic および Advanced の 2 種類があります。 それぞれはタブによって切り替えることが出来ます。
+</figcaption>
 
-<Note>
+</figure>
 
-検索条件設定画面が表示されていない場合は "Search Condition" 上部の &#9660; をクリックします。
+## Checking Progress
 
-</Note>
+Open a waiting or running job to see its current stage. Once execution starts, the job log updates automatically. Scroll up to read earlier messages and scroll back to the bottom to follow new output.
 
-### Basic
+![Job details showing the local runner, the current step Running CAD and the job log.](./job-log.png)
 
-Basic では基本的な検索条件により検索ができます。
+| Status        | Meaning                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| `in_queue`    | Waiting to start. Open the [queue](/docs/users/managing-jobs#following-the-job-queue) to see why. |
+| `processing`  | CIRCUS is preparing inputs, running CAD or collecting the output.                                 |
+| `finished`    | The result is available.                                                                          |
+| `failed`      | The job failed. Open it to check the error and log.                                               |
+| `cancelled`   | The job was cancelled.                                                                            |
+| `invalidated` | A reviewer marked the result as invalid.                                                          |
 
-![Search condition (Basic)](plugin-job-search-basic-condition.png)
-
-### Advanced
-
-Advanced では検索条件をより詳細に設定することができます。Basic にはない検索項目 (job register date, job finish date) を用いた検索も行うことができます。
-
-![Search condition (Advanced)](plugin-job-search-advanced-condition.png)
-
-### 検索条件の保存
-
-よく使用する検索条件をプリセットとして保存することができます。検索条件設定画面下部の [Save] ボタンをクリックすると、プリセット名を設定するダイアログが表示されますので、名前を設定して [OK] ボタンをクリックします。
-
-![Set preset name](search-preset-dialog.png)
-
-保存した preset はメニューのより呼び出すことができます。
-
-![Menu - Series preset](menu-cad-search-preset.png)
-
-<Note>
-
-プリセットの削除方法は[ユーザ固有の設定](/docs/users/user-preference)を参照ください。
-
-</Note>
-
-## 検索結果のリスト表示
-
-検索結果は画面下部に表示されます。
-
-![Set preset name](plugin-job-search-list.png)
-
-- リスト各行の"Job ID"列にある虫眼鏡アイコンをクリックすると、Job ID が表示されます。Job ID をクリップボードにコピーすることもできます。
-
-- リスト各行の [View] ボタンをクリックすると、Plug-in の処理結果画面が表示されます。
+If a completed job used the wrong images, for example, open its "…" menu and choose "Invalidate". This requires **Manage Jobs**. The result remains available for inspection.

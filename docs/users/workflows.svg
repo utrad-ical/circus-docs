@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320">
+  <title>Using a chest CT series for annotation and CAD evaluation</title>
+  <style>
+    svg { --ink:#19394a; --line:#637e8c; --db:#006b92; --db-bg:#eaf7fc; --cs:#a53260; --cs-bg:#fff0f5 }
+    @media (prefers-color-scheme:dark) {
+      svg { --ink:#e5eff3; --line:#90aebb; --db:#85dbff; --db-bg:#163544; --cs:#ffa1c3; --cs-bg:#412437 }
+    }
+    text { font:16px system-ui,sans-serif; fill:var(--ink); text-anchor:middle }
+    .head { font-size:19px; font-weight:650 }
+    .flow { fill:none; stroke:var(--line); stroke-width:2; marker-end:url(#arrow) }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="var(--line)"/></marker>
+    <g id="ct">
+      <rect x="-60" y="-42" width="120" height="84" rx="5" fill="#162431" stroke="#92a3ad"/>
+      <ellipse rx="54" ry="36" fill="#bac5cd"/>
+      <path fill="#32424f" d="M-12-28C-43-30-56 19-33 25Q-12 30-6 7Q1-24-12-28M12-28C43-30 56 19 33 25Q12 30 6 7Q-1-24 12-28"/>
+      <circle cy="24" r="7" fill="white"/>
+      <path fill="none" stroke="#e9eef2" stroke-width="3" stroke-linecap="round" d="M-8 4 -28-9 -39-4M-28-9 -27-19M9 3 32 12 40 6M32 12 27 21"/>
+    </g>
+  </defs>
+  <rect x="238" y="8" width="614" height="145" rx="8" fill="var(--db-bg)"/>
+  <rect x="238" y="167" width="614" height="145" rx="8" fill="var(--cs-bg)"/>
+  <use href="#ct" x="81" y="118"/><use href="#ct" x="92" y="129"/><use href="#ct" x="103" y="140"/>
+  <text class="head" x="94" y="217">Chest CT</text><text x="94" y="241">One series</text>
+  <path class="flow" d="M169 140H201V80H246"/><path class="flow" d="M201 140V239H246"/>
+  <g transform="translate(333 80)">
+    <text y="-10" class="head" style="fill:var(--db)">CIRCUS DB</text><text y="18">Create a case</text>
+    <path class="flow" d="M82 0H114"/>
+    <use href="#ct" x="190" y="-15"/>
+    <circle cx="162" cy="-24" r="10" fill="#ffcf4099" stroke="#ffcf40" stroke-width="2"/>
+    <text x="190" y="55">Mark a branch</text>
+    <path class="flow" d="M265 0H305"/>
+    <text x="409" y="-10" class="head">Save a revision</text><text x="409" y="18">Label and attributes</text>
+  </g>
+  <g transform="translate(333 239)">
+    <text y="-10" class="head" style="fill:var(--cs)">CIRCUS CS</text><text y="18">Submit a job</text>
+    <path class="flow" d="M82 0H114"/>
+    <use href="#ct" x="190" y="-15"/>
+    <g fill="none" stroke="#ff67ce" stroke-width="3">
+      <circle cx="162" cy="-24" r="11"/><circle cx="222" cy="-3" r="9"/>
+    </g>
+    <text x="190" y="55">Review candidates</text>
+    <path class="flow" d="M265 0H305"/>
+    <text x="409" y="-10" class="head">Give feedback</text><text x="409" y="18">One rating per candidate</text>
+  </g>
+</svg>

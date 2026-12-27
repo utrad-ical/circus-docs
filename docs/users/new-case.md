@@ -1,53 +1,34 @@
 ---
-title: Creating Cases
+title: Creating a Case
 ---
 
-## Data Structure of CIRCUS DB
+A **case** brings together one or more series and your annotations for a project. For example, you can put two reconstructions of the same CT scan in one case and mark the same landmark on each.
 
-In CIRCUS DB, clinical data are managed in units called **Cases**. Cases are created by users and stored in a container called **Project**. Case data are versioned in **Revisions**, which will be created every time a user saves the editing data.
-
-![Projects, Cases and Revisions](./db-data-structure.png)
-
-A case must belong to only one project. A project can contain as many cases as you want. Each case and project has an unique ID (caseId and projectId).
-
-Only administrators can [create and manage projects](/docs/admin/project-settings).
+The **project** determines which tags and attributes you can use. You need **Read** and **Write** for the project and access to the domain of each series.
 
 ## Creating a New Case
 
-<Info>
+1. Find the first series in [](/docs/users/series-search). Open its "…" menu and choose "New Case", or click "New Case" on Series Detail.
+1. Check the [image range](/docs/users/series-search#choosing-an-image-range). To include another series, click "Add Series" and select it.
+1. Choose the project. If the project defines tags, you can assign one now.
+1. Click "Create case for" followed by the project name. The [](/docs/users/case-detail) opens.
 
-You need sufficient privileges to create a case in a project. If the following steps do not work, contact the administrator of your CIRCUS installation.
+![New Case with a chest CT series, the Lung CT Study project and the Needs review tag selected.](./new-case.png)
 
-</Info>
+## What a Case Contains
 
-1. [Import the DICOM images](/docs/users/series-import) you want to use.
+In this example, a reader marks a branch point and another reader refines the outline. Each save creates a **revision**. You can return to the first outline even after the second reader has saved a new one.
 
-1. Go to [](/docs/users/series-search) screen and find the series you want to make a case from. From the [+ New] dropdown menu, select "New Case".
+<figure>
 
-1. In the "New Case" screen, do the following:
-   - Select the project this case will belong to. Only the administrator can create or edit projects.
-   - (Optional) If only the subset of the series is used in the case, specify the image range by clicking "Range" button. By default ("auto"), all the images in the first consecutive segment of the series will be used.
-   - (Optional) If you want a case with more than one series, click the "Add Series" button and add the series you need.
-   - (Optional) Add tags for the case.
+![Two saved revisions of one case refer to the same CT series. Each has its own labels and attributes. The Reviewed tag belongs to the case.](./case-revisions.svg)
 
-   ![New Case](new-case.png)
+<figcaption>
 
-1. Press the "Create Case for (project name)" button.
+The project defines the available fields. The readers fill in the values for each case and label.
 
-### Using Only Part of the Series
+</figcaption>
 
-Sometimes not all images of interest in a DICOM series are contiguous. For example, the first image in a series may contain a "localizer" image with embedded reference lines. Or the images of interest may be interleaved (e.g. 1, 4, 7, 10, ..., 61) or stored in reverse order (e.g. 150, 149, 148, ..., 1). In such cases, you can manually specify image ranges of the series. To do so, click the "Range" button for each series. In the dialog that opens, specify the "Start", "End" and "Delta" values. If the images are stored in an interleaved manner, enter a delta value greater than 1. If the images are stored in reverse order, enter a negative delta value.
+</figure>
 
-![Partial volume setting](partial-volume-dialog.png)
-
-### Using More than One Series
-
-A case/job can contain more than one series. To add another series to a case, click the "Add Series" button and select the series you want to include.
-
-![Add DICOM series](add-dicom-series.png)
-
-<Tip>
-
-It is also possible to add a series after creating a case.
-
-</Tip>
+You can add a series later in the editor. Everyone who needs to open the case must have access to all domains used in its revision history.

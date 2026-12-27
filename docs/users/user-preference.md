@@ -1,65 +1,27 @@
 ---
-title: User Preference
+title: Preferences
 ---
 
-You can enter the Preference screen via the [Tool] - [Preference] link on the top menu.
+Select "Tool" → "Preference". CIRCUS saves each change automatically. A check mark appears briefly beside a setting when it has been saved. If saving fails, CIRCUS displays an error and restores the previous value.
 
-![Preferences](user-preference.png)
+![Appearance settings with the White theme and Show personal info turned off.](./prefs.png)
 
-<Warning>
+## Patient Information
 
-Click the [Save] button after you have made any changes. Otherwise, your changes will be lost.
+Turn on "Show personal info" to display patient names and IDs. You need the global **View Personal Info** privilege. Cases and CAD jobs also require **View Personal Info** for the project or plug-in version.
 
-</Warning>
-
-## Appearances
-
-Color Theme
-: Set the background color of each page (white or black).
-
-Show Personal Info
-: Sets whether patients' personal information (patient ID, name, sex, etc.) can be displayed. Turn this off when you want to temporarily hide personal information, e.g., for demonstrating purposes.
-
-<Note>
-
-Even if 'Show Personal Info' is turned on, you cannot view personal information without sufficient user priviledge.
-
-</Note>
+Turning this setting off hides patient fields in the interface. It cannot hide text embedded in the images.
 
 ## Search Presets
 
-You can delete preset search conditions created in each search screen (series, case, job).
+Under "Search Presets", you can rename or delete your [saved searches](/docs/users/search-preset#search-presets) for series, cases and jobs.
 
-## CIRCUS DB
+## Viewer and Label Settings
 
-\*: can be changed also in the [](/docs/users/case-detail).
+![Viewer preferences, including scroll bars, label colors, window propagation and revision message templates.](./viewer-settings.png)
 
-Reference lines\*
-: Sets the visibility of reference lines.
-
-Initial alpha for new labels
-: Sets the initial alpha (opacity) value for newly created labels.
-
-Label colors
-: Customizes the label color palette.
-
-Interpolation mode\*
-: Sets the interpolation mode (nearest neighbor or trilinear).
-
-Window propagation scope\*
-: Specifies how window changes are applied to each viewer.
-
-Scroll bars\*
-: Specifies the visibility of scroll bars.
-
-Maintain aspect ratio
-: By default, the aspect ratio of 2D/3D labels is not preserved unless the Shift key is pressed. If this is checked, the aspect ratio is preserved by default.
-
-Lock center of gravity
-: By default, 2D/3D label resizing is performed with respect to the opposite edge or vertex unless the Ctrl key is pressed. If this is checked, resizing is performed with respect to the center of the label by default.
-
-2D shapes visibility\*
-: Specifies how far 2D labels remain visible.
-
-Revision message templates
-: Customizes the messages that appear in the revision save dialog box.
+- **Reference lines** and **Interpolation mode** control how the [Case Editor](/docs/users/case-detail) displays sections. Under **Scroll bars**, set the visibility, size and position of scroll bars in both the editor and Series Detail.
+- **Window propagation scope** applies window changes to all views, views of the same series or just the current view.
+- **Initial alpha for new labels** sets opacity. **Label colors** changes the palette. **2D shapes visibility** controls how far from a label's plane you can still see its outline.
+- **Maintain aspect ratio** keeps a shape's proportions as you resize it. **Lock center of gravity** keeps its center fixed.
+- Use **Revision message templates** to reuse messages such as "Initial annotation" when saving a revision.

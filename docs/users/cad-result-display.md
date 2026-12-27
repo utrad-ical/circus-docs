@@ -1,58 +1,39 @@
 ---
-title: CAD Result Display
+title: Reviewing CAD Results
 ---
 
-## プラグイン結果画面の閲覧
+Open a finished job in [](/docs/users/plugin-job-search). Each plug-in determines what you see and what feedback you can give. A detection plug-in might show candidate locations, while a segmentation plug-in might overlay a region on the images.
 
-プラグイン（CAD ソフトウェア）の処理結果を閲覧するためには、Plug-in Job Search のリスト各行にある [View] ボタンをクリックします。
+## Reviewing Candidates
 
-![CAD result display](example-mra-cad.png)
+In this example, a fictional plug-in called Branch Finder shows two possible vessel branch points on a chest CT. Each panel shows the location of a candidate and the confidence reported by the plug-in. Scroll through neighboring slices to inspect the finding. Click "Center" to return to the candidate.
 
-この結果画面は、CIRCUS CS の病変検出系プラグインを使用した場合の代表的な画面の一例です。複数の病変候補が並んでおり、病変の位置にマーカーが記されています。マウスホイールを使用して前後のスライスをページングして確認することもできます。
+![Branch Finder in Personal Mode. The first candidate is marked Accept and the second Uncertain.](./feedback.png)
 
-それぞれの病変候補の下側には、「known TP」「FP」などのボタンが表示されています。これがフィードバック入力インターフェースです。
+## Personal Feedback
 
-<Tip>
+In **Personal Mode**, record your own assessment. You need **Personal Feedback** for this version of the plug-in.
 
-この画面はあくまで一例です。CIRCUS CS は、プラグインによって結果表示を柔軟にカスタマイズできる機能を有しています。実際に表示される結果や、使用できる機能、取得されるフィードバックの種類は、インストールされているプラグインの構成によって異なります。プラグインの種類や管理者の設定によっては、フィードバック取得機能が存在しない場合もあります。
+1. Choose a response for each candidate. In this example, the choices are "Accept", "Reject" and "Uncertain".
+1. Complete any other fields the plug-in requests. For example, it may ask you to mark findings that CAD missed. For "Input Locations", choose "Yes" to mark them or "No" if there are none.
+1. Check your answers and click "Register personal feedback". Each reader can submit one personal assessment per job.
 
-</Tip>
+## Consensual Feedback
 
-## フィードバックの入力
+After submitting your personal feedback, switch to **Consensual Mode** to review the readers' assessments together. You need **Consensual Feedback** to register the group's decision.
 
-### フィードバックの種類
+![Individual assessments from two readers lead to a single consensus assessment for the job.](./feedback-flow.svg)
 
-フィードバックの入力は、個々のユーザが評価を入力する個人 (personal) フィードバック、および複数ユーザの個人フィードバックを統合し、最終的な評価を入力する統合(consensual) フィードバックの 2 段階により行います。
+The number beside each choice shows how many readers selected it. If all readers agree, CIRCUS preselects their choice. Review all answers, resolve any differences and click "Register consensual feedback".
 
-入力したフィードバックは、CAD ソフトウェアの性能評価・性能改善、各ユーザの読影傾向の解析などに使用することができます。
+<Note>
 
-### 病変検出系プラグインでのフィードバック入力
+Wait until all readers have submitted their assessments. Registering consensual feedback closes the job to further personal feedback.
 
-以下では、上で示した脳動脈瘤肺結節検出ソフトウェアを例に挙げて、CIRCUS CS での代表的なフィードバック入力方法を説明します。
+</Note>
 
-この脳動脈瘤検出ソフトウェアでは、病変候補ごとに評価を選択するためのラジオボタンが表示されています。また、画面上部の[FN Input]タブをクリックすると、FN 入力画面が表示されます。
+## Inspecting a Job
 
-CAD 結果画面の初期状態では、フィードバック登録ボタン([Register personal feedback])は無効になっています。フィードバックを登録するためには以下の条件をすべて満たす必要があります。
+With **Read**, open the menu at the upper right and select "Investigate" to see the inputs, raw results, files, log and feedback.
 
-- "Lesion Candidates" に表示されている全ての病変候補の分類を入力します。
-- "FN Input" にて処理結果画面に表示されていない病変(false negative, FN)の情報を入力します。
-
-これらの条件を満たすと、処理結果画面右下の [Register personal feedback] ボタンが有効になります。このボタンをクリックすると入力したフィードバックが登録されます。
-
-#### 病変候補の分類
-
-各病変候補の画像の下にあるラジオボタンで、その病変候補に対する分類を入力します。分類の項目はプラグインにより異なります。
-
-![Lesion candidate classification](lesion-candidate-classification.png)
-
-#### FN の有無および位置の入力
-
-続いて、"FN Input"にて処理結果画面に表示されていない病変(FN)の有無を "Input Location" 横のボタンにて入力します。FN がない場合は[No]をクリックします。一方、FN がある場合は[Yes]をクリックすると、FN の位置入力画面が表示されます。マウスホイールで画像を切り替えて、FN の位置をマウスでクリックします。
-
-![FN Input](fn-input.png)
-
-### その他のフィードバック入力方法
-
-CIRCUS CS の結果表示機能は、プラグイン開発者がカスタマイズ可能です。そのため、ここで説明した以外の方法でフィードバック入力を求められることがあるかもしれません。
-
-これらは使用するプラグインや施設のルールなどによって異なります。詳細はプラグイン開発者もしくは施設毎の管理者に問い合わせてください。
+"Delete feedback" requires **Manage Feedback**. To delete an individual personal assessment after consensus, first delete the consensual assessment. Deleting feedback is permanent.

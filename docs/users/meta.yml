@@ -1,8 +1,9 @@
 title: User Guide
 order:
+  - data-structure
   - login
-  - series-import
   - series-search
+  - series-import
   - search-preset
   - search-conditions
   - title: CIRCUS DB
@@ -17,4 +18,4 @@ order:
       - plugin-job-search
       - cad-result-display
   - user-preference
-  - data-structure
+  - circus-cli
