@@ -6,7 +6,7 @@ A **voxel label** marks a region in a 3D volume. You paint the voxels that belon
 
 ## Painting a Region
 
-In the [](/docs/users/case-detail), select the series, open the arrow next to "Add" and choose the voxel label. Keep that label selected while you paint. Saving the result requires **Write** for the project.
+In the [](/docs/users/case-detail), select the series, open the arrow next to "Add" and choose the voxel label. Keep that label selected while you paint.
 
 ![A reader traces the branches of a vessel in red with a brush width of 3. The yellow circle is a separate ellipsoid label.](./paint.png)
 

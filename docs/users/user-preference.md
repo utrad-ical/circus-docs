@@ -8,7 +8,7 @@ Select "Tool" → "Preference". CIRCUS saves each change automatically. A check 
 
 ## Patient Information
 
-Turn on "Show personal info" to display patient names and IDs. You need the global **View Personal Info** privilege. Cases and CAD jobs also require **View Personal Info** for the project or plug-in version.
+Turn on "Show personal info" to display patient names and IDs where you have permission to see them.
 
 Turning this setting off hides patient fields in the interface. It cannot hide text embedded in the images.
 

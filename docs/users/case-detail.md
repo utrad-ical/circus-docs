@@ -2,7 +2,7 @@
 title: Case Editor
 ---
 
-Open a case from [](/docs/users/case-search) to review the images and annotations. You can inspect earlier revisions with **Read** for the project. To save changes, you also need **Write**.
+Open a case from [](/docs/users/case-search) to review the images and annotations. If the toolbar shows **Read only**, you can still change views, show or hide labels and inspect earlier revisions.
 
 ![Case Editor with a yellow ellipsoid around a vessel branch in four views.](./editor.png)
 
@@ -71,9 +71,9 @@ To view three landmarks in one oblique plane, place three Point labels away from
 
 ## Exporting Data
 
-With the global **Download Volume as Raw File** privilege, you can export a saved revision. Save your work first if you want the download to include your latest edits.
+CIRCUS exports a saved revision. Save your work first to include your latest edits.
 
-1. Open the menu next to Save and choose "Export as MHD".
+1. Open the toolbar menu and choose "Export as MHD".
 1. Choose the revision and volume. For voxel labels, choose "Isolated" for a separate raw file per label or "Combined" for one label volume per series.
 1. Select the line endings and compression format, then click "Start download".
 

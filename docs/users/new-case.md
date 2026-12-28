@@ -4,7 +4,7 @@ title: Creating a Case
 
 A **case** brings together one or more series and your annotations for a project. For example, you can put two reconstructions of the same CT scan in one case and mark the same landmark on each.
 
-The **project** determines which tags and attributes you can use. You need **Read** and **Write** for the project and access to the domain of each series.
+The **project** determines which tags and attributes you can use.
 
 ## Creating a New Case
 
@@ -31,4 +31,4 @@ The project defines the available fields. The readers fill in the values for eac
 
 </figure>
 
-You can add a series later in the editor. Everyone who needs to open the case must have access to all domains used in its revision history.
+You can add a series later in the editor. Before adding a series, make sure all reviewers can view it. Otherwise, they may lose access to the entire case, including earlier revisions.

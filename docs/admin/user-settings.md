@@ -3,25 +3,25 @@ title: Managing Groups, Users and Permissions
 sidebar_label: Groups, Users and Permissions
 ---
 
-Use "Groups" to choose which images a group can access, "Permissions" to grant access to projects and plug-ins, and "Users" to assign people to groups. All three screens are in the "Administration" menu.
+Under "Administration", use **Groups** to set global privileges, **Permissions** to grant access to domains, projects and CAD plug-ins, and **Users** to assign people to groups.
 
 ## Giving a Reader Access to a Study
 
-In this example, Alex needs to view cases and CAD results for a lung nodule study. The images are in the `study-a` domain.
+Alex needs to review cases and CAD results for a lung nodule study. The images are in the `study-a` domain.
 
 <Steps>
 
 ### Create a Group
 
-In "Groups", click "Create new". Name the group `Study A readers`, select `study-a` under "Accessible Domains" and click "Save". This example needs no global privileges.
+In "Groups", click "Create new" and enter `Study A readers`. Clear "Issue Access Token" and "Publish My List" for this example. Alex needs neither privilege to review the study in the browser. Click "Save".
 
-![Study A readers with the study-a domain selected.](./groups.png)
+![Creating Study A readers with no global privileges selected.](./groups.png)
 
 ### Grant Read Access
 
-Click "Edit permissions" next to the new group. In the "By Group" tab, select "Read" for both Lung Nodule Study and Lung Nodule Detector. Review the highlighted changes and click "Save".
+Click "Permissions" next to the new group. In "By Group", select **Read** for the `study-a` domain, the Lung Nodule Study project and the Lung Nodule Detector plug-in. Review the three highlighted changes and click "Save".
 
-![The two Read permissions selected for Study A readers. Write and Execute remain unchecked.](./permissions.png)
+![Three Read permissions selected for Study A readers. Write and Execute remain unchecked.](./permissions.png)
 
 ### Add a User
 
@@ -29,18 +29,29 @@ In "Users", click "Create new". Enter Alex's email address, login name, descript
 
 ![Creating Alex's account with membership in Study A readers.](./create-new-user.png)
 
-For an existing user, click their row and update "Groups". Leave "Password" blank to keep the current password.
+For an existing user, click their row. Leave "Password" blank to keep the current password. Check their other groups too, as each membership can grant additional permissions.
 
 </Steps>
 
 ## Changing Permissions
 
-The three tabs in "Permissions" show the same settings from different perspectives.
+The four tabs in "Permissions" show the same settings from different perspectives.
 
-- **By Group** shows all projects and plug-ins for one group.
+- **By Group** shows all domains, projects and plug-ins for one group.
+- **By Domain** shows which groups can view, import, download or delete images in a domain.
 - **By Project** shows all groups for one project.
-- **By Plug-in** shows all groups for one plug-in version. Use "Copy from" to replace its permissions with those of another plug-in version across all groups.
+- **By Plug-in** shows all groups for one plug-in version. Use "Copy from" to replace its permissions with those of another version across all groups.
 
-Use the + and − buttons to grant or clear a whole row or column. Selecting a permission also selects Read. Clearing Read clears the entire row. Click "Reset" to discard pending changes or "Save" to apply them.
+Use the + and − buttons to grant or clear a whole row or column. Selecting a permission selects its prerequisites. Clearing Read clears the entire row. Click "Reset" to discard changes or "Save" to apply them.
 
 See [](/docs/admin/privileges) for a list of permissions.
+
+## Delegating User Management
+
+To delegate account management, give a staff group **Manage Users**. This opens only the "Users" screen in Administration. Staff can create and edit accounts and change membership in existing groups. They do not have to belong to the same groups as the users they manage.
+
+The three administrative privileges appear in red in "Groups" (Manage Server, Manage Users and Issue Onetime URL). Only a server administrator can edit accounts with any of these privileges or assign people to groups that grant them. Creating groups and changing permissions also require **Manage Server**.
+
+## Disabling an Account
+
+In "Users", turn off **Login Enabled** and click "Save". This suspends new logins, existing sessions and API tokens, including tokens used by services such as the DICOM Storage Server. Re-enabling the account lets unexpired sessions and tokens work again.

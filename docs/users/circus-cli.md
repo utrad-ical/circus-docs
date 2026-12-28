@@ -4,17 +4,17 @@ title: CIRCUS CLI
 
 `circus-cli` is a command-line client for CIRCUS. It uses the same API as the web interface, so you can perform some of the same operations from a terminal or a script on your computer.
 
-You use the same CIRCUS account in the browser and on the command line. To sign in to the CLI, you use an access token you create in the web interface. The CLI runs commands with your account's permissions.
+You use the same CIRCUS account in the browser and on the command line. The CLI uses a permanent access token and runs commands with your account's permissions.
 
 For example, you can review cases in the browser, tag the ones you want to include in a study, then use `circus-cli` to [download them together](#circus-cli-case-export).
 
 ## Connecting to CIRCUS
 
-1. In the web interface, open "Tool" → "Access Tokens" and [create a permanent access token](/docs/admin/access-token#via-web-ui).
+1. Open "Tool" → "Access Tokens" to [create a token](/docs/admin/access-token#via-web-ui). If you cannot create one, ask your administrator.
 1. Run `circus-cli auth login` on your computer.
 1. Enter the API endpoint, such as `https://circus.example.org/api/`, including the final slash. Paste the token at the next prompt.
 
-The CLI saves the connection on your computer. To check your account and see the domains, projects and plug-in versions you can use, run the following command.
+The CLI saves the connection on your computer. Run the following command to see your permissions for each domain, project and plug-in version.
 
 ```bash
 circus-cli auth status
@@ -56,7 +56,7 @@ Replace the domain, project, plug-in and series UID in the examples with values 
 
 ### circus-cli series import
 
-Uploads DICOM files from your computer. You can specify files, folders (including subfolders), ZIP archives or `.tar.gz` archives. If you omit `--domain`, the CLI asks you to choose a domain you can access.
+Uploads DICOM files from your computer. You can specify files, folders (including subfolders), ZIP archives or `.tar.gz` archives.If you omit `--domain`, the CLI selects the only available destination or asks you to choose one.
 
 ```bash
 circus-cli series import --domain study-a ./dicom
@@ -68,7 +68,7 @@ circus-cli series import --domain study-a ./dicom
 
 ### circus-cli series export
 
-Downloads image volumes in the format used as input to CAD plug-ins. The archive contains an MHD header, raw voxel data and a JSON file for each series. You need "Download Volume as Raw File".
+Downloads image volumes in the format used as input to CAD plug-ins. The archive contains an MHD header, raw voxel data and a JSON file for each series.
 
 ```bash
 circus-cli series export 2.25.10293847561001:1:96:1
@@ -84,7 +84,7 @@ For series export, case creation and job submission, use a Series Instance UID o
 
 ### circus-cli case create
 
-[Creates a case](/docs/users/new-case) and prints its ID. You need "Read" and "Write" for the project. Run the command without arguments to choose a project and series interactively.
+[Creates a case](/docs/users/new-case) and prints its ID. Run the command without arguments to choose a project and series interactively.
 
 ```bash
 circus-cli case create --project "Lung CT Study" 2.25.10293847561001
@@ -96,7 +96,7 @@ circus-cli case create --project "Lung CT Study" 2.25.10293847561001
 
 ### circus-cli case export
 
-Downloads the latest saved revision of each case, including [images and annotations](/docs/users/case-detail#exporting-data). You need "Read" for the project and "Download Volume as Raw File".
+Downloads the latest saved revision of each case, including [images and annotations](/docs/users/case-detail#exporting-data).
 
 For example, save the IDs of up to 200 cases tagged "Reviewed". Check the list, then use `--file` to export those cases to a new folder.
 
@@ -115,7 +115,7 @@ The CLI groups cases into archives of ten by default. Use `--batch-size` to chan
 
 ### circus-cli job create
 
-[Registers a job](/docs/users/managing-jobs) and prints its ID. You need "Read" and "Execute" for the plug-in version. Use the plug-in ID from `circus-cli auth status` if several versions share a name.
+[Registers a job](/docs/users/managing-jobs) and prints its ID. Use the plug-in ID from `circus-cli auth status` if several versions share a name.
 
 ```bash
 circus-cli job create --plugin "Branch Finder" 2.25.10293847561001

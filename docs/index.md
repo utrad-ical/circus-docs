@@ -5,7 +5,7 @@ sidebar_label: Welcome
 
 <Warning title="CIRCUS 2.0 (alpha)">
 
-This is the documentation for CIRCUS 2.0, which is currently in alpha. Some pages still describe CIRCUS 1.x and are being updated. For CIRCUS 1.x, see [circus-project.net](https://circus-project.net).
+This guide covers the development version of CIRCUS 2.0. Some features may be newer than the latest alpha release. For upgrades, see [](/docs/admin/migration-v2).
 
 </Warning>
 

@@ -181,7 +181,7 @@ An asterisk is still a wildcard inside quotes. `patientName:"JOHN S*"` finds nam
 
 <Note>
 
-You need the [View Personal Info permission](/docs/admin/privileges#patient-information) to use `patientId`, `patientName`, `age` and `sex`.
+Searching by `patientId`, `patientName`, `age` or `sex` requires permission to view patient information.
 
 </Note>
 

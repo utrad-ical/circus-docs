@@ -31,7 +31,7 @@ Lists are private by default. On the My List page, click "Share" next to a list 
 ![Share settings with an email field, a group selector and a Public link checkbox.](./share.png)
 
 - **Editors** — Add a user by email or select a group you belong to. Editors can add or remove items they can view. You can add items you can view and remove any item from a list you own.
-- **Public link** — Anyone logged in to this CIRCUS installation with the link can open the list. Only you and the editors can change its contents.
+- **Public link** — If you have permission to publish a list, turn this on to let anyone signed in to CIRCUS open the link. Only you and the editors can change the contents.
 
 Click "Save". Use "Copy link" to send a link to the list.
 

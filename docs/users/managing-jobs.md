@@ -4,8 +4,6 @@ title: Running CAD
 
 A **CAD plug-in** is a program that analyzes images. Each time you run a plug-in on one or more series, CIRCUS creates a **job**. In this guide, we use a sample plug-in called Branch Finder to illustrate how to review potential vessel branch points.
 
-To submit a job, you need **Read** and **Execute** for the plug-in version and access to every input series' domain.
-
 ## Creating a New Job
 
 1. Find a series in [](/docs/users/series-search) and choose "New Job" from its "…" menu, or click "New Job" on Series Detail.
@@ -25,7 +23,7 @@ This plug-in accepts one CT series. All 96 images are selected. A plug-in that t
 
 </figure>
 
-To download the input volumes, use "Download volume". This requires the global "Download Volume as Raw File" privilege.
+To save a copy of the inputs, click "Download volume". You can run CAD even if you do not have permission to download the images.
 
 If CIRCUS finds a similar job, it asks whether to register another one. You can check existing results under "Related Jobs" on Series Detail.
 
@@ -41,7 +39,7 @@ You can close the browser while a job runs. If your site uses Auto Run, jobs may
 
 ## Changing or Cancelling a Job
 
-- With **Execute**, you can cancel your own job while it is waiting, preparing or sending input, or running CAD. Click "Cancel" and confirm.
-- With **Manage Jobs**, you can also cancel someone else's job and change a waiting job's priority in the queue.
+- You can cancel your own job while it is waiting, preparing or sending input, or running CAD. Click "Cancel" and confirm.
+- With the appropriate permissions, you can also cancel someone else's job and change a waiting job's priority in the queue.
 
 After CAD finishes and CIRCUS starts collecting the results, cancellation is no longer available.

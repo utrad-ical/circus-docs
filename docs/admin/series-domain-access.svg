@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 210">
-  <title>Domain access and Read permissions for a case and a CAD job</title>
+  <title>Read permissions for a domain, a project and a CAD plug-in</title>
   <style>
     svg {
       --box: #f5fafc; --line: #94b9cb; --ink: #173445;
@@ -39,7 +39,7 @@
   <ellipse cx="105.5" cy="80" rx="19" ry="15" fill="#c9dfe8"/>
   <path d="M102 70C96 68 89 75 90 83S100 90 102 85ZM109 70C115 68 122 75 121 83S111 90 109 85Z" fill="#36586b"/>
   <circle cx="105.5" cy="89" r="3" fill="white"/>
-  <text class="name" x="101" y="131">Domain access</text>
+  <text class="name" x="101" y="131">Domain Read</text>
   <text x="101" y="158">study-a</text>
   <path class="connector" d="M199 105H221M235 50H229Q221 50 221 58V152Q221 160 229 160H235"/>
   <g transform="translate(0 50)">

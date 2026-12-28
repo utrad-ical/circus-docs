@@ -2,7 +2,7 @@
 title: Series Search
 ---
 
-Open "Series" → "Series Search" to find images in the domains you can access. Each row represents one DICOM series.
+Open "Series" → "Series Search" to find images you can view. Each row represents one DICOM series.
 
 ## Filtering the Results
 
@@ -14,7 +14,7 @@ Click a filter to change it or its × to remove it. Use "Add group" to combine a
 
 Above the results, you can change the number of items per page, refresh interval and sort order. Use the bookmark to [save a search preset](/docs/users/search-preset). Case Search and Plug-in Job Search work the same way.
 
-Patient names and IDs appear as "(masked)" unless you have "View Personal Info" and turn on [Show personal info](/docs/users/user-preference#patient-information).
+Patient names and IDs appear as "(masked)" unless you have permission to view them and turn on [Show personal info](/docs/users/user-preference#patient-information).
 
 ## Checking the Images
 
@@ -32,7 +32,11 @@ If the image numbers are discontinuous, use "Preview range" to inspect each bloc
 
 From Series Detail or the "…" menu in the search results, choose <DB /> [New Case](/docs/users/new-case) to annotate the series or <CS /> [New Job](/docs/users/managing-jobs) to run CAD.
 
-The same menu lets you copy the series and study UIDs. "Download" requires the global "Download Volume as Raw File" privilege.
+You can also copy the series and study UIDs or choose "Download" to save the images in CAD input format. The available actions depend on your permissions.
+
+## Deleting a Series
+
+If you have permission to delete images, choose "Delete" from the series' "…" menu and confirm. Deletion is permanent. You cannot delete a series used by a CAD job or any revision of a case.
 
 ## Choosing an Image Range
 

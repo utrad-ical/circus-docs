@@ -10,7 +10,7 @@ Open the CIRCUS address provided by your administrator. Enter your user ID or em
 
 ![The home screen has shortcuts to Series Import, Series Search, Case Search and Plug-in Job Search.](./home.png)
 
-If you have images on your computer, start with [Series Import](/docs/users/series-import). Otherwise, choose what you want to find.
+The [Series Import](/docs/users/series-import) shortcut appears if you can upload images. To work with images already in CIRCUS, choose a search.
 
 - [Series Search](/docs/users/series-search) opens the original images.
 - <DB /> [Case Search](/docs/users/case-search) opens cases and their annotations.

@@ -167,8 +167,19 @@ Check scripts that use `export-case`. **`-c` now means `--combined`**. The defau
 
 ### Users and Permissions
 
-- Edit project and CAD privileges in [Administration] - [Permissions]. Global privileges and domains remain in [Groups].
-- Users need access to every domain referenced by a case, including earlier revisions. Some cases may therefore disappear from their search results.
+Review [domain permissions](/docs/admin/privileges#domain-permissions) under "Administration" → "Permissions" → "By Domain" after migration.
+
+- **Delete** is off for every group, including administrators. Grant it only where users need to delete series.
+- Groups receive **Read** and **Write** for each domain they could access. Clear Write for groups that only need to view images.
+- A group with the global download privilege receives **Download Volume** for its own domains. If users previously combined domain access from one group with download privileges from another, grant Download Volume where needed.
+
+In "Groups", review the global privileges. All existing groups receive **Issue Access Token** and **Publish My List**. Users without a group cannot issue their own tokens or make lists public. **Manage Users** is off for all groups.
+
+Check that service accounts have **Login Enabled**. Turning it off suspends existing sessions and permanent tokens.
+
+### Cases, Lists and Searches
+
+- Users need Read for every domain referenced by a case, including earlier revisions. Some cases may therefore disappear from their search results.
 - Sharing a My List gives access to its item IDs. Users still need permission to view the individual items.
 - If you bookmarked a search, recreate it using the new [search conditions](/docs/users/search-conditions) and update the bookmark.
 
@@ -219,7 +230,7 @@ Paths under `/api` are case-sensitive. For example, use `/api/mylists` in place 
 - Insufficient privileges return 403. For validation errors (400), replace `validationErrors[].instancePath` with `issues[].path`, an array such as `["domains", 0]`.
 - `POST /api/plugin-jobs` requires `executePlugin`. It returns 422 if the input conditions fail or no runner provides the image.
 - `GET /api/admin/plugins` requires `manageServer`. Omit `pluginId`, `type` and `runConfiguration` when updating a plug-in.
-- When updating a group, include Read for every project or plug-in for which you grant other privileges.
+- When updating a group, include Read for every domain, project or plug-in for which you grant other permissions. Domain Delete also requires Write.
 
 ### Browsers and CIRCUS RS
 

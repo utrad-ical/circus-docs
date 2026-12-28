@@ -4,7 +4,7 @@ title: Auto Run
 
 **Auto Run** registers CAD jobs automatically as images arrive. For example, you can run a lung nodule detector on each new chest CT series. The jobs appear in the same queue as manually submitted jobs.
 
-Register the [CAD plug-in](/docs/admin/cad-plugin-settings) first. Then select "Auto Run" from the "Administration" menu. Automatic registration is off by default.
+Register the [CAD plug-in](/docs/admin/cad-plugin-settings) first. With **Manage Server**, select "Auto Run" from the "Administration" menu. Automatic registration is off by default.
 
 ## When to Register Jobs
 
@@ -34,7 +34,7 @@ Without a domain filter, the rule applies to **all domains**, including domains 
 
 </Warning>
 
-To activate the rule, check "Enabled" and click "Save" at the bottom of the rule. Then check "Enable automatic job registration" at the top of the page and click "Save" there. The two settings are saved separately.
+Set "Status" to "Enabled" and click "Save". Under "Settings", turn on "Automatic job registration" and click "Save" there. The two settings are saved separately.
 
 CIRCUS checks for eligible series about once a minute. Each rule registers one job per target series and plug-in. A manual job or a job from another rule does not prevent registration.
 

@@ -134,7 +134,7 @@ $ docker build
        📂out/
    ```
 
-   The contents of the `in` file can be downloaded via CIRCUS web UI (You need a `downloadVolume` global privilege).
+   You can [download the input volumes](/docs/users/managing-jobs#creating-a-new-job) from the web UI. You need **Download Volume** for every input domain.
 
 2. Run the following.
 

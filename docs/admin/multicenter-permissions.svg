@@ -52,7 +52,7 @@
   <rect class="box" x="3" y="5" width="342" height="88" rx="6"/>
   <use href="#group" x="37" y="32"/>
   <text class="title" x="65" y="38">North Hospital staff</text>
-  <text x="21" y="72">Access to the <tspan font-weight="650">north</tspan> domain</text>
+  <text x="21" y="72">Read for the <tspan font-weight="650">north</tspan> domain</text>
   <rect class="box" x="3" y="114" width="342" height="88" rx="6"/>
   <use href="#group" x="37" y="141"/>
   <text class="title" x="65" y="147">Study readers</text>
@@ -60,7 +60,7 @@
   <rect class="box" x="3" y="223" width="342" height="88" rx="6"/>
   <use href="#group" x="37" y="250"/>
   <text class="title" x="65" y="256">South Hospital staff</text>
-  <text x="21" y="290">Access to the <tspan font-weight="650">south</tspan> domain</text>
+  <text x="21" y="290">Read for the <tspan font-weight="650">south</tspan> domain</text>
   <path class="connector" d="M350 40H374Q382 40 382 48V128Q382 136 374 136H350M350 180H374Q382 180 382 188V268Q382 276 374 276H350"/>
   <use href="#combine" x="382" y="78"/>
   <use href="#combine" x="382" y="238"/>

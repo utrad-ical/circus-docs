@@ -2,7 +2,7 @@
 title: Plug-in Job Search
 ---
 
-Open the job search from the "CAD" menu. You need **Read** for the plug-in version and access to all domains of the input series.
+Open the job search from the "CAD" menu.
 
 ## Finding Results to Review
 
@@ -35,4 +35,4 @@ Open a waiting or running job to see its current stage. Once execution starts, t
 | `cancelled`   | The job was cancelled.                                                                            |
 | `invalidated` | A reviewer marked the result as invalid.                                                          |
 
-If a completed job used the wrong images, for example, open its "…" menu and choose "Invalidate". This requires **Manage Jobs**. The result remains available for inspection.
+If a completed job used the wrong images, open its "…" menu and choose "Invalidate" if available. The result remains available for inspection.

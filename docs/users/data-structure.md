@@ -31,6 +31,6 @@ Multiple cases and jobs can refer to the same series. You can run a CAD job with
 
 ## What You Can See
 
-Each series belongs to a **domain**. Your groups determine which domains, projects and plug-ins you can use. For example, you may be able to view a CT series and the annotations in a study but have no access to the CAD results for that series.
+Each series belongs to a **domain**. Your permissions determine which images, cases and CAD results you can view.
 
-See [](/docs/admin/privileges) for the full list of permissions.
+If you cannot see the data you need or an action is unavailable, ask your administrator to check your permissions.

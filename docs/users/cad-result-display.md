@@ -12,7 +12,7 @@ In this example, a fictional plug-in called Branch Finder shows two possible ves
 
 ## Personal Feedback
 
-In **Personal Mode**, record your own assessment. You need **Personal Feedback** for this version of the plug-in.
+In **Personal Mode**, record your own assessment.
 
 1. Choose a response for each candidate. In this example, the choices are "Accept", "Reject" and "Uncertain".
 1. Complete any other fields the plug-in requests. For example, it may ask you to mark findings that CAD missed. For "Input Locations", choose "Yes" to mark them or "No" if there are none.
@@ -20,7 +20,7 @@ In **Personal Mode**, record your own assessment. You need **Personal Feedback**
 
 ## Consensual Feedback
 
-After submitting your personal feedback, switch to **Consensual Mode** to review the readers' assessments together. You need **Consensual Feedback** to register the group's decision.
+After submitting your personal feedback, switch to **Consensual Mode** to review the readers' assessments together.
 
 ![Individual assessments from two readers lead to a single consensus assessment for the job.](./feedback-flow.svg)
 
@@ -34,6 +34,6 @@ Wait until all readers have submitted their assessments. Registering consensual 
 
 ## Inspecting a Job
 
-With **Read**, open the menu at the upper right and select "Investigate" to see the inputs, raw results, files, log and feedback.
+Open the menu at the upper right and select "Investigate" to see the inputs, raw results, files, log and feedback.
 
-"Delete feedback" requires **Manage Feedback**. To delete an individual personal assessment after consensus, first delete the consensual assessment. Deleting feedback is permanent.
+To remove an assessment, choose "Delete feedback" if available. After consensus, you must delete the consensual assessment before removing an individual one. Deletion is permanent.

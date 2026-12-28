@@ -39,7 +39,7 @@
   <rect class="box" x="3" y="5" width="342" height="152" rx="6"/>
   <use href="#group" x="37" y="33"/>
   <text class="title" x="65" y="39">Study A readers</text>
-  <text x="21" y="75">Access to the <tspan font-weight="650">study-a</tspan> domain</text>
+  <text x="21" y="75">Read for the <tspan font-weight="650">study-a</tspan> domain</text>
   <text x="21" y="104">Read for <tspan font-weight="650">Lung Nodule Study</tspan></text>
   <text x="21" y="133">Read for <tspan font-weight="650">Lung Nodule Detector</tspan></text>
   <path class="connector" d="M350 65H429" marker-end="url(#arrow)"/>

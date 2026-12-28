@@ -17,9 +17,13 @@ The API retrieves the plug-in definition and any custom displays from a runner a
 
 The **Plug-in ID** is the Docker image ID without the `sha256:` prefix. The list shows the first 12 characters. Click the copy button for the full ID. If several runners have the same image, it appears only once. CIRCUS uses the full ID to select a runner for each job.
 
+Click the runner count to see which runners have this image and where the plug-in is enabled. A warning icon means no runner is ready to run it. The count includes disabled entries and the last known configuration of unreachable runners.
+
+![Lung Nodule Detector is enabled on the local runner. The lab runner is unavailable and last reported the plug-in as disabled.](./plugin-runners.png)
+
 ## Granting Access
 
-Click "Edit permissions" next to the registered plug-in. Select "Read" for groups that need to view results. For groups that will also [submit jobs](/docs/users/managing-jobs#creating-a-new-job), select "Execute" as well. Click "Save".
+Click "Permissions" next to the registered plug-in. Select "Read" for groups that need to view results. For groups that will also [submit jobs](/docs/users/managing-jobs#creating-a-new-job), select "Execute" as well. Click "Save". Users also need Read for every input domain.
 
 When registering a new version, you can use "Copy from" to copy permissions from the previous version. This replaces the permissions for **all groups** on the new version. Review the changes before saving.
 
@@ -46,7 +50,7 @@ Click "Add filter" to set a condition. "Images in series" counts all images in a
 
 The display strategy specifies how CIRCUS presents results and collects feedback. Most plug-ins supply their own JSON settings. See [](/docs/dev/cs/result-display) if you want to customize them.
 
-For plug-ins with custom displays, "Refresh displays" retrieves the display files again from a runner with the original image. Reload any open result pages afterwards.
+For plug-ins with custom displays, click the circular arrows ("Refresh displays") next to the copy button to retrieve the display files from a runner with the original image. Reload any open result pages afterwards.
 
 ## Disabling a Plug-in on a Runner
 

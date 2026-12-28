@@ -6,7 +6,7 @@ The **Admin CLI** (`circus`) runs inside the API container. Use it to check or m
 
 <Note>
 
-Some commands from CIRCUS 1.x, including `circus import-series`, have moved to [circus-cli](/docs/users/circus-cli). See the [migration guide](/docs/admin/migration-v2#command-line-tools) for the corresponding commands in 2.0.
+To import series or export cases from your computer, use [circus-cli](/docs/users/circus-cli).
 
 </Note>
 
@@ -90,7 +90,7 @@ docker compose exec api circus series refresh-parameters \
 
 ### circus token issue
 
-Creates a [permanent access token](/docs/admin/access-token) and prints it in the terminal. The token grants the same permissions as its owner.
+Creates a [permanent access token](/docs/admin/access-token) and prints it in the terminal. The token grants the same permissions as its owner and counts toward the user's limit of 10 permanent tokens.
 
 `<user>`
 : Login name or email address of an existing user.

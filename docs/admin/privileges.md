@@ -4,11 +4,11 @@ title: User Privilege System
 
 In CIRCUS, you give permissions to **groups**. Each user receives the combined permissions of all their groups.
 
-A new installation has two predefined groups, `admin` and `user`. The initial predefined account, `circus`, belongs to `admin`.
+A new installation has two predefined groups, `admin` and `user`. The initial account, `circus`, belongs to `admin`.
 
 <figure>
 
-![Alex belongs to Study A readers. The group grants access to the study-a domain and Read for both Lung Nodule Study and Lung Nodule Detector.](./group-permissions.svg)
+![Alex belongs to Study A readers. The group grants Read for the study-a domain, Lung Nodule Study and Lung Nodule Detector.](./group-permissions.svg)
 
 <figcaption>
 
@@ -25,8 +25,8 @@ cases and CAD results. A single group can grant all three permissions.
 
 <figcaption>
 
-**A study across two hospitals.** Each hospital already has a group for access
-to its own images. A shared group grants the study's readers access to the
+**A study across two hospitals.** Each hospital has a group with Read
+for its own domain. A shared group grants the study's readers access to the
 project. Both hospitals use the same project, but each reader can open only
 cases from their own hospital.
 
@@ -36,9 +36,9 @@ cases from their own hospital.
 
 ## Access to Images, Cases and Jobs
 
-Each series belongs to one [domain](/docs/admin/importing-dicom#setting-up-domains). A case or CAD job can use series from several domains.
+Each series belongs to one [domain](/docs/admin/importing-dicom#setting-up-domains). To open a case or CAD job, a user needs Read for the images and for the project or plug-in. Different groups can grant these permissions.
 
-| To access                    | Domain access                                             | Additional permission        |
+| To access                    | Read for these domains                                    | Also requires                |
 | ---------------------------- | --------------------------------------------------------- | ---------------------------- |
 | A series                     | Its domain                                                | None                         |
 | <DB /> A case                | All domains used by the case, including earlier revisions | Read for the project         |
@@ -46,43 +46,60 @@ Each series belongs to one [domain](/docs/admin/importing-dicom#setting-up-domai
 
 <figure>
 
-![Access to study-a plus Read for Lung Nodule Study lets a user open the case. Access to study-a plus Read for Lung Nodule Detector v1.0.0 lets the user view the CAD job and its results.](./series-domain-access.svg)
+![Read for the study-a domain plus Read for Lung Nodule Study lets a user open the case. Read for the same domain plus Read for Lung Nodule Detector v1.0.0 lets the user view the CAD job and its results.](./series-domain-access.svg)
 
 <figcaption>
 
-**One series, two permissions.** The case and the CAD job use the same images
-in `study-a`. Both require access to that domain. You can grant Read for the
+**Two permissions for each task.** The case and the CAD job use the same images
+in `study-a`. Both require Read for that domain. You can grant Read for the
 project, the plug-in version or both.
 
 </figcaption>
 
 </figure>
 
+## Domain Permissions
+
+In "Administration" → "Permissions", select "By Domain" to choose what each group can do with the images in a domain.
+
+| Permission      | What it allows                                                   |
+| --------------- | ---------------------------------------------------------------- |
+| Read            | Find and view series. Use them as inputs for cases and CAD jobs. |
+| Write           | Import new series and add images to existing series.             |
+| Download Volume | Export series as CAD input volumes and cases as MHD files.       |
+| Delete          | Delete series that no case or job uses.                          |
+
+![Write and Download Volume each require Read. Delete also requires Write.](./domain-permissions.svg)
+
+For example, a reader can annotate images with **Read** for the domain and **Write** for the project. Running CAD requires **Read** for the domain and **Execute** for the plug-in. Neither task requires permission to import or download images.
+
 ## Global Privileges
 
-Set these in "Administration" → "Groups", along with the group's accessible domains.
+Set these in "Administration" → "Groups". The first three are administrative privileges, shown in red.
 
-| Global privilege            | What it allows                                                         |
-| --------------------------- | ---------------------------------------------------------------------- |
-| Manage Server               | Manage users, groups, projects, CAD plug-ins and server settings.      |
-| View Personal Info          | View and search by patient information, subject to the settings below. |
-| Download Volume as Raw File | Export image volumes, for example as MHD files.                        |
-| Issue Onetime URL           | Issue a one-time login URL for a user.                                 |
+| Global privilege   | What it allows                                                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Manage Server      | Manage all users, groups, permissions, projects, CAD plug-ins and server settings.                                                        |
+| Manage Users       | [Manage accounts and group membership](/docs/admin/user-settings#delegating-user-management) for users without administrative privileges. |
+| Issue Onetime URL  | Issue a one-time login URL for an enabled account.                                                                                        |
+| View Personal Info | View and search by patient information, subject to the settings below.                                                                    |
+| Issue Access Token | Create [permanent access tokens](/docs/admin/access-token) for your own account.                                                          |
+| Publish My List    | Make a [list you own](/docs/users/search-preset#sharing-a-list) public to signed-in users with the link.                                  |
 
-"Create Project" and "Delete Project" currently have no effect. Creating a project requires Manage Server. CIRCUS has no project deletion command.
+New groups start with Issue Access Token and Publish My List selected. Manage Server does not grant access to images, cases or jobs by itself.
 
 ## Project Permissions
 
 Set permissions for each project in "Administration" → "Permissions".
 
-| Permission         | What it allows                                    |
-| ------------------ | ------------------------------------------------- |
-| Read               | Open cases and view their revisions.              |
-| Write              | Create cases, save revisions and edit tags.       |
-| Moderate           | Delete cases.                                     |
-| View Personal Info | Show patient information in this project's cases. |
+| Permission         | What it allows                                          |
+| ------------------ | ------------------------------------------------------- |
+| Read               | Open cases and view their revisions.                    |
+| Write              | Create cases, add series, save revisions and edit tags. |
+| Moderate           | Delete cases.                                           |
+| View Personal Info | Show patient information in this project's cases.       |
 
-"Add Series" currently has no separate effect. Users with Write can add series from domains they can access.
+Adding a series requires Write, regardless of the "Add Series" checkbox.
 
 ## CAD Plug-in Permissions
 

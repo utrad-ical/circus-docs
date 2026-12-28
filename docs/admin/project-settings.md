@@ -8,14 +8,14 @@ In CIRCUS DB, each case belongs to one **project**. A project determines who can
 
 As an administrator, select "Projects" from the "Administration" menu.
 
-![The Projects screen with Edit permissions next to Lung Nodule Study and Create new below the list.](./create-new-project.png)
+![The Projects screen with Permissions next to Lung Nodule Study and Create new below the list.](./create-new-project.png)
 
 1. Click "Create new".
 1. Enter a project name and description. Choose an icon and its colors to help users identify the project.
 1. Set the [options](#configurable-options) you need and click "Save".
-1. Click "Edit permissions" next to the new project. For each group whose members will [create cases](/docs/users/new-case), select both "Read" and "Write". Click "Save".
+1. Click "Permissions" next to the new project. For each group whose members will [create cases](/docs/users/new-case), select both "Read" and "Write". Click "Save". Members also need Read for the domains of the images they use.
 
-The number next to "Edit permissions" shows how many groups have permissions for the project. For details, see [](/docs/admin/privileges).
+The number next to "Permissions" shows how many groups have permissions for the project. For details, see [](/docs/admin/privileges).
 
 To change a project's settings, click its row in the list. Edit the settings below the list and click "Save".
 
