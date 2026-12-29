@@ -10,7 +10,7 @@ For example, you can review cases in the browser, tag the ones you want to inclu
 
 ## Connecting to CIRCUS
 
-1. Open "Tool" → "Access Tokens" to [create a token](/docs/admin/access-token#via-web-ui). If you cannot create one, ask your administrator.
+1. Open "Tool" → "Access Tokens" to [create a token](/docs/users/access-token#creating-a-token). If you cannot create one, ask your administrator.
 1. Run `circus-cli auth login` on your computer.
 1. Enter the API endpoint, such as `https://circus.example.org/api/`, including the final slash. Paste the token at the next prompt.
 

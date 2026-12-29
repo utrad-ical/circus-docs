@@ -40,7 +40,9 @@ The DICOM Storage Server receives images via DICOM C-STORE and forwards them to 
 
 ### Prepare a Token
 
-Create a separate [permanent access token](/docs/admin/access-token) for the Storage Server using an account with **Write** for the destination domain. Keep "Login Enabled" on for this account. In the `.env` file next to `compose.yaml`, add the following lines. Replace the example address with the CIRCUS host's IP address on the DICOM network and paste the token after `DICOM_IMPORT_TOKEN=`. Keep this file private.
+Use an account with **Write** for the destination domain and keep "Login Enabled" on. Create a separate token for the Storage Server in the [web UI](/docs/users/access-token#creating-a-token) or issue one with the [Admin CLI](/docs/admin/admin-cli#circus-token-issue).
+
+In the `.env` file next to `compose.yaml`, add the following lines. Replace the example address with the CIRCUS host's IP address on the DICOM network and paste the token after `DICOM_IMPORT_TOKEN=`. Keep this file private.
 
 ```text title=".env (excerpt)"
 DICOM_BIND_IP=192.0.2.10

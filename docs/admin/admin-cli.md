@@ -90,7 +90,7 @@ docker compose exec api circus series refresh-parameters \
 
 ### circus token issue
 
-Creates a [permanent access token](/docs/admin/access-token) and prints it in the terminal. The token grants the same permissions as its owner and counts toward the user's limit of 10 permanent tokens.
+Issues a [permanent access token](/docs/users/access-token) for an existing user, even if they cannot create one themselves. The command prints the token in the terminal. It counts toward the user's limit of 10 permanent tokens.
 
 `<user>`
 : Login name or email address of an existing user.
@@ -113,7 +113,7 @@ Signs **all users** out of the web UI. By default, permanent access tokens remai
 `-a, --all`
 : Also revoke every permanent token. Applications using those tokens will lose access.
 
-To revoke a single token, use [Access Tokens](/docs/admin/access-token#removing-a-token) in the web UI.
+To revoke a single token, use [Access Tokens](/docs/users/access-token#removing-a-token) in the web UI.
 
 </CliCommand>
 

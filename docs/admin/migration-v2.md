@@ -152,7 +152,7 @@ Administrators continue to use `circus` in the API container. For example, run `
 | `circus generate-password-hash`                     | `circus util hash-password`                          |
 | `circus ulid`                                       | `circus util ulid`                                   |
 
-The following commands have moved to `circus-cli`. Run `circus-cli auth login` with the API endpoint and a [permanent access token](/docs/admin/access-token). The token determines the user and privileges, replacing the `--user` option. Files to import must be accessible on the computer running `circus-cli`.
+The following commands have moved to `circus-cli`. Run `circus-cli auth login` with the API endpoint and a [permanent access token](/docs/users/access-token). The token determines the user and privileges, replacing the `--user` option. Files to import must be accessible on the computer running `circus-cli`.
 
 | 1.x                                                | 2.0                                                       |
 | -------------------------------------------------- | --------------------------------------------------------- |

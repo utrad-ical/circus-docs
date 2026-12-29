@@ -83,7 +83,7 @@ Set these in "Administration" → "Groups". The first three are administrative p
 | Manage Users       | [Manage accounts and group membership](/docs/admin/user-settings#delegating-user-management) for users without administrative privileges. |
 | Issue Onetime URL  | Issue a one-time login URL for an enabled account.                                                                                        |
 | View Personal Info | View and search by patient information, subject to the settings below.                                                                    |
-| Issue Access Token | Create [permanent access tokens](/docs/admin/access-token) for your own account.                                                          |
+| Issue Access Token | Create [permanent access tokens](/docs/users/access-token) for your own account.                                                          |
 | Publish My List    | Make a [list you own](/docs/users/search-preset#sharing-a-list) public to signed-in users with the link.                                  |
 
 New groups start with Issue Access Token and Publish My List selected. Manage Server does not grant access to images, cases or jobs by itself.

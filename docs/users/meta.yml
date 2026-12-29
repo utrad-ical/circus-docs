@@ -18,4 +18,5 @@ order:
       - plugin-job-search
       - cad-result-display
   - user-preference
+  - access-token
   - circus-cli
