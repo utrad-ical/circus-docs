@@ -4,8 +4,6 @@ order:
   - login
   - series-search
   - series-import
-  - search-preset
-  - search-conditions
   - title: CIRCUS DB
     items:
       - new-case
@@ -17,6 +15,8 @@ order:
       - managing-jobs
       - plugin-job-search
       - cad-result-display
+  - search-conditions
+  - search-preset
   - user-preference
   - access-token
   - circus-cli
