@@ -56,7 +56,7 @@ Replace the domain, project, plug-in and series UID in the examples with values 
 
 ### circus-cli series import
 
-Uploads DICOM files from your computer. You can specify files, folders (including subfolders), ZIP archives or `.tar.gz` archives.If you omit `--domain`, the CLI selects the only available destination or asks you to choose one.
+Uploads DICOM files from your computer. You can specify files, folders (including subfolders), ZIP archives or `.tar.gz` archives. If you omit `--domain`, the CLI selects the only available destination or asks you to choose one.
 
 ```bash
 circus-cli series import --domain study-a ./dicom

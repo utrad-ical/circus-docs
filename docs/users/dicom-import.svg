@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 876 256">
-  <title>Two ways to import DICOM images into CIRCUS</title>
-  <desc>Files go through circus-cli. A scanner or PACS sends C-STORE requests to the optional DICOM Storage Server. Both clients send images, a token and the destination domain to the CIRCUS API.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 876 368">
+  <title>Three ways to import DICOM images into CIRCUS</title>
+  <desc>Use your browser session or circus-cli with an API token to upload files. A scanner or PACS sends images via C-STORE to the optional DICOM Storage Server, which uses its own token. All three paths lead to the CIRCUS API.</desc>
   <style>
     svg {
       --box: #f5fafc; --line: #94b9cb; --ink: #173445;
@@ -44,17 +44,28 @@
       <text x="99" y="24" class="label">+ domain</text>
     </g>
   </defs>
-  <g transform="translate(0 62)">
+  <g transform="translate(0 118)">
     <path d="M45 -33H67L75 -25H103V8H45Z" fill="var(--api)" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M45 -18H103" stroke="var(--blue)" stroke-width="2.5"/>
     <text x="74" y="36" class="name">DICOM files</text>
-    <path class="arrow" d="M148 0H254"/>
+    <path class="arrow" d="M148 0H201V-56H254"/>
+    <path class="arrow" d="M201 0V56H254"/>
+  </g>
+  <g transform="translate(0 62)">
+    <rect x="260" y="-46" width="226" height="92" rx="6" class="box"/>
+    <text x="373" y="-4" class="name">Web browser</text>
+    <text x="373" y="23">Series Import</text>
+    <path class="arrow" d="M492 0H690"/>
+    <text x="591" y="-13" class="label">Web session</text>
+    <text x="591" y="24" class="label">+ domain</text>
+  </g>
+  <g transform="translate(0 174)">
     <rect x="260" y="-46" width="226" height="92" rx="6" class="box"/>
     <text x="373" y="-4" class="name">circus-cli</text>
-    <text x="373" y="23">On your computer</text>
+    <text x="373" y="23">Terminal or script</text>
     <use href="#auth" x="492"/>
   </g>
-  <g transform="translate(0 194)">
+  <g transform="translate(0 306)">
     <use href="#scanner" x="39" y="-44"/>
     <text x="74" y="37" style="font-weight:650">Scanner or PACS</text>
     <text x="201" y="-13" class="label">C-STORE</text>
@@ -65,9 +76,9 @@
     <text x="373" y="23" class="label">Optional</text>
     <use href="#auth" x="492"/>
   </g>
-  <rect x="696" y="16" width="160" height="224" rx="6" fill="var(--api)" stroke="var(--arrow)" stroke-width="1.5"/>
+  <rect x="696" y="16" width="160" height="336" rx="6" fill="var(--api)" stroke="var(--arrow)" stroke-width="1.5"/>
   <use href="#container" x="847" y="7"/>
-  <text x="776" y="101" class="name" style="fill:var(--blue)">CIRCUS API</text>
-  <text x="776" y="133">Checks access</text>
-  <text x="776" y="158">Imports images</text>
+  <text x="776" y="157" class="name" style="fill:var(--blue)">CIRCUS API</text>
+  <text x="776" y="189">Checks access</text>
+  <text x="776" y="214">Imports images</text>
 </svg>

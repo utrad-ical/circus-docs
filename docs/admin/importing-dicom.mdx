@@ -1,12 +1,9 @@
 ---
-title: Importing DICOM Images
+title: Domains and the DICOM Storage Server
+sidebar_label: Domains and Storage Server
 ---
 
-Use `circus-cli` to import DICOM files from your computer. If you want a scanner or PACS to send images directly to CIRCUS, you can add the **DICOM Storage Server** to your Compose setup.
-
-![Files go through circus-cli. A scanner or PACS sends images by C-STORE to the optional DICOM Storage Server. Both clients supply an API token and a domain to CIRCUS.](./dicom-import.svg)
-
-Both methods use a **permanent access token** to send images to the CIRCUS API. The token owner needs **Write** for the destination [domain](/docs/admin/privileges#domain-permissions). For occasional uploads, you can also [use your browser](/docs/users/series-import#importing-dicom-files-via-browser) with your usual login.
+Set up the destination domains and choose which groups can [import series](/docs/users/series-import). To receive images from a scanner or PACS, add the optional DICOM Storage Server to your Compose setup.
 
 ## Setting Up Domains
 
@@ -18,19 +15,11 @@ Each series belongs to one domain. Use the predefined `default` domain if all us
 
 ![Server Configuration with the default and study-a domains.](./general-server-configuration.png)
 
-Changing the default domain leaves existing series in place. To add images to an existing Series Instance UID, import them into its original domain. CIRCUS rejects imports into a different domain.
+Changing the default domain leaves existing series in place. Configure each sender to use the same domain for all images in a series.
 
 You can remove or rename a domain only if no series or group permissions refer to it. If it is the default, select another default before saving.
 
-## Importing Files with circus-cli
-
-On the computer with the DICOM files, [connect circus-cli to CIRCUS](/docs/users/circus-cli#connecting-to-circus). To import a folder into the `default` domain, run the following command.
-
-```bash
-circus-cli series import --domain default ./dicom
-```
-
-See [Importing series with circus-cli](/docs/users/circus-cli#circus-cli-series-import) for other input formats.
+Grant **Delete** only to groups that need to [delete series](/docs/users/series-search#deleting-a-series). This [domain permission](/docs/admin/privileges#domain-permissions) also grants Write and Read. Manage Server alone does not allow deletion.
 
 ## DICOM Storage Server (Optional)
 
@@ -95,7 +84,3 @@ On the scanner or PACS, add a DICOM destination with the following settings.
 Send a test series. In CIRCUS, open "Series" → "Series Search" and check that the series appears in the intended domain with the expected number of images.
 
 </Steps>
-
-## Deleting a Series
-
-Grant **Delete** only to groups that need to [delete series](/docs/users/series-search#deleting-a-series) in this domain. This permission also grants Write and Read. Manage Server alone does not allow deletion.
