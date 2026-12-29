@@ -24,9 +24,15 @@ This guide covers the development version of CIRCUS 2.0. Some features may be ne
 
 ## Publications
 
+CIRCUS was developed at the [Image Computing and Analysis Laboratory (ICAL)](https://radiology.m.u-tokyo.ac.jp/ical/) in the Department of Radiology at the University of Tokyo Hospital. The lab develops CAD algorithms and evaluates their performance in clinical practice.
+
 If you publish or present research that uses CIRCUS, please mention CIRCUS and cite the following paper.
 
-Nomura Y, Miki S, Hayashi N, Hanaoka S, Sato I, Yoshikawa T, Masutani Y, Abe O. [Novel platform for development, training, and validation of computer-assisted detection/diagnosis software](https://doi.org/10.1007/s11548-020-02132-z). _International Journal of Computer Assisted Radiology and Surgery_. 2020;15(4):661–672.
+<figure data-citation>
+
+Nomura Y, Miki S, Hayashi N, Hanaoka S, Sato I, Yoshikawa T, Masutani Y, Abe O. **[Novel platform for development, training, and validation of computer-assisted detection/diagnosis software](https://doi.org/10.1007/s11548-020-02132-z)**. _International Journal of Computer Assisted Radiology and Surgery_. 2020;15(4):661–672.
+
+</figure>
 
 ## License
 

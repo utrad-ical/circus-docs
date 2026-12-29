@@ -11,20 +11,14 @@ const columns = [
   {
     title: 'UT Radiology ICAL Team',
     links: [
-      ['ICAL', 'http://www.ut-radiology.umin.jp/ical/'],
+      ['ICAL', 'https://radiology.m.u-tokyo.ac.jp/ical/'],
       ['UT Radiology', 'http://www.ut-radiology.umin.jp/'],
       ['The University of Tokyo Hospital', 'https://www.h.u-tokyo.ac.jp/']
     ]
   },
   {
     title: 'The University of Tokyo',
-    links: [
-      ['The University of Tokyo', 'https://www.u-tokyo.ac.jp/'],
-      [
-        'Code of Conduct',
-        'https://www.u-tokyo.ac.jp/ja/research/ethics/index.html'
-      ]
-    ]
+    links: [['The University of Tokyo', 'https://www.u-tokyo.ac.jp/']]
   }
 ] as const;
 
