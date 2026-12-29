@@ -10,7 +10,7 @@ Register the [CAD plug-in](/docs/admin/cad-plugin-settings) first. With **Manage
 
 The settings at the top of the page apply to all rules. Leave automatic registration off while you create and preview your first rule.
 
-![Auto Run with automatic registration off and the default time limits.](./auto-run-settings.png)
+![Auto Run with automatic registration off and the default time limits.](./auto-run-settings.webp)
 
 - **Transfer wait** gives the sender time to finish transferring the images. By default, CIRCUS waits 5 minutes after the last image arrives.
 - **Registration deadline** limits how long a series remains eligible. The default is 120 minutes from the last image received for the target series, including the transfer wait.
@@ -24,7 +24,7 @@ For example, if the last image arrives at 10:00, the default registration window
 1. Under "Target", click "Add filter" to choose the series to process. The series must also meet the conditions shown next to "Required by CAD".
 1. Select a priority and click "Preview". This checks the current settings as if the rule and automatic registration were enabled. It does not create jobs.
 
-![Preview of the Chest CT rule. Three of four matching series are eligible and one is still waiting for images.](./auto-run-rule.png)
+![Preview of the Chest CT rule. Three of four matching series are eligible and one is still waiting for images.](./auto-run-rule.webp)
 
 Here the plug-in requires CT images. The rule narrows the selection to series with a body part of `CHEST` in the `default` domain. Four series match, but one is still within the transfer wait.
 

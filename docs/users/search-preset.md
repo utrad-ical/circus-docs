@@ -18,7 +18,7 @@ A yellow bookmark marks a saved search. Change the filters and click the bookmar
 
 Click the star in a search result or on the detail page. Choose "Create new list" or check an existing list. Uncheck the list to remove the item. For several items at once, select the rows and open the folder menu above the results.
 
-![The first CT series is in Reading session. Two other lists are available in the star menu.](./star.png)
+![The first CT series is in Reading session. Two other lists are available in the star menu.](./star.webp)
 
 Each list has an indicator. Choose it when creating a list, or click "Edit" on the My List page to change it. If an item is in several of your lists, the highest-priority indicator appears. From lowest to highest, these are **★**, **?**, **!**, **!!** and **×**. Open the indicator to see all memberships.
 
@@ -28,7 +28,7 @@ Select "My List" from the "Series", "Case" or "CAD" menu to manage lists of that
 
 Lists are private by default. On the My List page, click "Share" next to a list you own.
 
-![Share settings with an email field, a group selector and a Public link checkbox.](./share.png)
+![Share settings with an email field, a group selector and a Public link checkbox.](./share.webp)
 
 - **Editors** — Add a user by email or select a group you belong to. Editors can add or remove items they can view. You can add items you can view and remove any item from a list you own.
 - **Public link** — If you have permission to publish a list, turn this on to let anyone signed in to CIRCUS open the link. Only you and the editors can change the contents.

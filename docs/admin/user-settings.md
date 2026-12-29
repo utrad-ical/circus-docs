@@ -15,19 +15,19 @@ Alex needs to review cases and CAD results for a lung nodule study. The images a
 
 In "Groups", click "Create new" and enter `Study A readers`. Clear "Issue Access Token" and "Publish My List" for this example. Alex needs neither privilege to review the study in the browser. Click "Save".
 
-![Creating Study A readers with no global privileges selected.](./groups.png)
+![Creating Study A readers with no global privileges selected.](./groups.webp)
 
 ### Grant Read Access
 
 Click "Permissions" next to the new group. In "By Group", select **Read** for the `study-a` domain, the Lung Nodule Study project and the Lung Nodule Detector plug-in. Review the three highlighted changes and click "Save".
 
-![Three Read permissions selected for Study A readers. Write and Execute remain unchecked.](./permissions.png)
+![Three Read permissions selected for Study A readers. Write and Execute remain unchecked.](./permissions.webp)
 
 ### Add a User
 
 In "Users", click "Create new". Enter Alex's email address, login name, description and password. Select "Study A readers" under "Groups" and click "Save". The email address is the user's permanent ID and cannot be changed later.
 
-![Creating Alex's account with membership in Study A readers.](./create-new-user.png)
+![Creating Alex's account with membership in Study A readers.](./create-new-user.webp)
 
 For an existing user, click their row. Leave "Password" blank to keep the current password. Check their other groups too, as each membership can grant additional permissions.
 

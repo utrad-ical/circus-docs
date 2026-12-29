@@ -13,7 +13,7 @@ A **CAD plug-in** is a program that analyzes images. Each time you run a plug-in
 
 <figure>
 
-![New Job with Branch Finder selected and the CT input marked as a match.](./new-job.png)
+![New Job with Branch Finder selected and the CT input marked as a match.](./new-job.webp)
 
 <figcaption>
 
@@ -31,7 +31,7 @@ If CIRCUS finds a similar job, it asks whether to register another one. You can 
 
 Select "CAD" → "Show Job Queue". A **runner** is a service that runs CAD plug-ins. The queue shows which runner is processing each job and why other jobs are waiting.
 
-![The local runner is running Branch Finder. Another job is waiting for a runner slot.](./queue.png)
+![The local runner is running Branch Finder. Another job is waiting for a runner slot.](./queue.webp)
 
 When a runner has room, CIRCUS selects a job it can run. Higher priority goes first. Jobs with the same priority run in registration order when both are ready. A high-priority job does not interrupt a running job.
 

@@ -8,7 +8,7 @@ Open a finished job in [](/docs/users/plugin-job-search). Each plug-in determine
 
 In this example, a fictional plug-in called Branch Finder shows two possible vessel branch points on a chest CT. Each panel shows the location of a candidate and the confidence reported by the plug-in. Scroll through neighboring slices to inspect the finding. Click "Center" to return to the candidate.
 
-![Branch Finder in Personal Mode. The first candidate is marked Accept and the second Uncertain.](./feedback.png)
+![Branch Finder in Personal Mode. The first candidate is marked Accept and the second Uncertain.](./feedback.webp)
 
 ## Personal Feedback
 

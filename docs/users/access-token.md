@@ -23,11 +23,11 @@ You need permission to create an access token. If you do not see "Add new token"
 1. Open "Tool" → "Access Tokens".
 1. Enter a description such as `circus-cli on my laptop` and click "Create".
 
-   ![The description field and Create button under Add new token.](./add-new-token.png)
+   ![The description field and Create button under Add new token.](./add-new-token.webp)
 
 1. Click the copy button and save the token securely. Once you leave or reload the page, you cannot display the token again.
 
-   ![A newly created token with the copy button next to the example value.](./token-created.png)
+   ![A newly created token with the copy button next to the example value.](./token-created.webp)
 
 ## Removing a Token
 

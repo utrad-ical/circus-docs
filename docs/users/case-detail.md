@@ -4,7 +4,7 @@ title: Case Editor
 
 Open a case from [](/docs/users/case-search) to review the images and annotations. If the toolbar shows **Read only**, you can still change views, show or hide labels and inspect earlier revisions.
 
-![Case Editor with a yellow ellipsoid around a vessel branch in four views.](./editor.png)
+![Case Editor with a yellow ellipsoid around a vessel branch in four views.](./editor.webp)
 
 The four views show the same branch point in different planes. On the left, **Series / Labels** lists the findings for each series. **Case Attributes** applies to the entire case.
 
@@ -58,7 +58,7 @@ To change the case's review status, edit **Tags** in Case Info. [Tag changes](/d
 
 Click "Save" or press <kbd>Ctrl</kbd> + <kbd>S</kbd>. Enter a short revision message and click "OK". The menu below the message offers previous messages and your [saved templates](/docs/users/user-preference).
 
-![Save dialog with the revision message “Marked the first vessel branch”.](./saving.png)
+![Save dialog with the revision message “Marked the first vessel branch”.](./saving.webp)
 
 Use the **Revision** selector to open an earlier revision. You can edit it and save the result as another revision. Earlier revisions remain available.
 

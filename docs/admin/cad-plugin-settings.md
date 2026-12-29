@@ -11,7 +11,7 @@ First, make the image available on at least one local or remote runner as descri
 1. Select "CAD Plug-ins" from the "Administration" menu.
 1. Expand "Available to register" below the list of registered plug-ins. Check the name and version, then click "Register".
 
-![The registered Brain MR Segmentation plug-in and the Register button for Lung Nodule Detector.](./register-cad-plugin.png)
+![The registered Brain MR Segmentation plug-in and the Register button for Lung Nodule Detector.](./register-cad-plugin.webp)
 
 The API retrieves the plug-in definition and any custom displays from a runner and saves them on the CIRCUS server. The plug-in now appears in the upper list.
 
@@ -19,7 +19,7 @@ The **Plug-in ID** is the Docker image ID without the `sha256:` prefix. The list
 
 Click the runner count to see which runners have this image and where the plug-in is enabled. A warning icon means no runner is ready to run it. The count includes disabled entries and the last known configuration of unreachable runners.
 
-![Lung Nodule Detector is enabled on the local runner. The lab runner is unavailable and last reported the plug-in as disabled.](./plugin-runners.png)
+![Lung Nodule Detector is enabled on the local runner. The lab runner is unavailable and last reported the plug-in as disabled.](./plugin-runners.webp)
 
 ## Granting Access
 
@@ -31,7 +31,7 @@ When registering a new version, you can use "Copy from" to copy permissions from
 
 Click a plug-in's row to edit its settings, then click "Save". These settings apply wherever CIRCUS runs the plug-in. Each runner has its own timeout and GPU settings in `runner.yaml`.
 
-![Lung Nodule Detector accepts one CT series and uses the LesionCandidates display.](./cad-plugin-settings.png)
+![Lung Nodule Detector accepts one CT series and uses the LesionCandidates display.](./cad-plugin-settings.webp)
 
 ### Name, Version and Icon
 

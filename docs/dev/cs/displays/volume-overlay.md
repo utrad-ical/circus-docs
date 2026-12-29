@@ -6,7 +6,7 @@ title: VolumeOverlay
 
 ## Example
 
-![VolumeOverlay example](./volume-overlay.png)
+![VolumeOverlay example](./volume-overlay.webp)
 
 ## Synopsis
 

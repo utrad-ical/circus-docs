@@ -4,7 +4,7 @@ title: Preferences
 
 Select "Tool" → "Preference". CIRCUS saves each change automatically. A check mark appears briefly beside a setting when it has been saved. If saving fails, CIRCUS displays an error and restores the previous value.
 
-![Appearance settings with the White theme and Show personal info turned off.](./prefs.png)
+![Appearance settings with the White theme and Show personal info turned off.](./prefs.webp)
 
 ## Patient Information
 
@@ -18,7 +18,7 @@ Under "Search Presets", you can rename or delete your [saved searches](/docs/use
 
 ## Viewer and Label Settings
 
-![Viewer preferences, including scroll bars, label colors, window propagation and revision message templates.](./viewer-settings.png)
+![Viewer preferences, including scroll bars, label colors, window propagation and revision message templates.](./viewer-settings.webp)
 
 - **Reference lines** and **Interpolation mode** control how the [Case Editor](/docs/users/case-detail) displays sections. Under **Scroll bars**, set the visibility, size and position of scroll bars in both the editor and Series Detail.
 - **Window propagation scope** applies window changes to all views, views of the same series or just the current view.

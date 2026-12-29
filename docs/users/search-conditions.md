@@ -6,7 +6,7 @@ In Series Search, Case Search or Plug-in Job Search, click "Edit conditions as t
 
 For example, this finds CT series whose description starts with "Chest". Click "Apply" to return to the filter bar.
 
-![The Series Search text editor with a query for chest CT series.](./query.png)
+![The Series Search text editor with a query for chest CT series.](./query.webp)
 
 ```
 modality:CT seriesDescription:Chest*

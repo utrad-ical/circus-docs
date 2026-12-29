@@ -6,7 +6,7 @@ The `Numeric` shows an input box to collect a numer feedback.
 
 ## Example
 
-![Numeric example](./numeric.png)
+![Numeric example](./numeric.webp)
 
 ## Synopsis
 

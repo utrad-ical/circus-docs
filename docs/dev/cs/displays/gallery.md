@@ -6,7 +6,7 @@ title: Gallery
 
 ## Example
 
-![Gallery example](./gallery.png)
+![Gallery example](./gallery.webp)
 
 ## Synopsis
 

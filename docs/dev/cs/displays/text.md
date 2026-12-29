@@ -6,7 +6,7 @@ The `Text` shows an input box to collect a string-type feedback.
 
 ## Example
 
-![Text example](./text.png)
+![Text example](./text.webp)
 
 ## Synopsis
 

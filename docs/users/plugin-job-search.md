@@ -10,7 +10,7 @@ Use "Add filter" to select a plug-in or filter by status. For example, set **Sta
 
 <figure>
 
-![Three finished Branch Finder jobs with different feedback counts.](./jobs.png)
+![Three finished Branch Finder jobs with different feedback counts.](./jobs.webp)
 
 <figcaption>
 
@@ -24,7 +24,7 @@ Read the **FB** column from top to bottom. The first job has no feedback. The se
 
 Open a waiting or running job to see its current stage. Once execution starts, the job log updates automatically. Scroll up to read earlier messages and scroll back to the bottom to follow new output.
 
-![Job details showing the local runner, the current step Running CAD and the job log.](./job-log.png)
+![Job details showing the local runner, the current step Running CAD and the job log.](./job-log.webp)
 
 | Status        | Meaning                                                                                           |
 | ------------- | ------------------------------------------------------------------------------------------------- |

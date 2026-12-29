@@ -19,7 +19,7 @@ You need permission to import images from your computer. If you cannot find "Ser
 1. Click "Select Files" or "Select Folder", or drag the files or folders into the box. You can also upload a ZIP or `.tar.gz` archive of DICOM files.
 1. Click "Upload" and keep the page open until you see the import summary.
 
-![Series Import with chest-ct.zip selected for upload to the study-a domain.](./upload.png)
+![Series Import with chest-ct.zip selected for upload to the study-a domain.](./upload.webp)
 
 The summary shows how many files CIRCUS imported, skipped or failed to import. It lists the reasons for skipped or failed files. Open "Series Search" to check the imported series.
 

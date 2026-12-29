@@ -14,7 +14,7 @@ Click a row to open the [](/docs/users/case-detail). To keep a personal set of c
 
 Tags are shared with everyone who can view the case. To update several cases, select their checkboxes and open the tag menu above the results. Click **+** to add a tag or **−** to remove it. You must be able to edit all selected cases.
 
-![Three selected cases with the tag menu open. The buttons add or remove Needs review and Reviewed.](./cases.png)
+![Three selected cases with the tag menu open. The buttons add or remove Needs review and Reviewed.](./cases.webp)
 
 Changing tags takes effect immediately and leaves the revision history unchanged.
 

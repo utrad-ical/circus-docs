@@ -6,7 +6,7 @@ title: Choice
 
 ## Example
 
-![Choice example](./choice.png)
+![Choice example](./choice.webp)
 
 ## Synopsis
 

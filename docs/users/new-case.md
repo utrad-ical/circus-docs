@@ -13,7 +13,7 @@ The **project** determines which tags and attributes you can use.
 1. Choose the project. If the project defines tags, you can assign one now.
 1. Click "Create case for" followed by the project name. The [](/docs/users/case-detail) opens.
 
-![New Case with a chest CT series, the Lung CT Study project and the Needs review tag selected.](./new-case.png)
+![New Case with a chest CT series, the Lung CT Study project and the Needs review tag selected.](./new-case.webp)
 
 ## What a Case Contains
 

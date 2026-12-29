@@ -8,7 +8,7 @@ In CIRCUS DB, each case belongs to one **project**. A project determines who can
 
 As an administrator, select "Projects" from the "Administration" menu.
 
-![The Projects screen with Permissions next to Lung Nodule Study and Create new below the list.](./create-new-project.png)
+![The Projects screen with Permissions next to Lung Nodule Study and Create new below the list.](./create-new-project.webp)
 
 1. Click "Create new".
 1. Enter a project name and description. Choose an icon and its colors to help users identify the project.
@@ -25,7 +25,7 @@ To change a project's settings, click its row in the list. Edit the settings bel
 
 Under "Window Presets", click "Add" and enter a name, window level (L) and window width (W). Users can switch between these presets while viewing a case.
 
-![Lung and Mediastinum window presets with preset,dicom,auto selected for Window Priority.](./project-window-presets.png)
+![Lung and Mediastinum window presets with preset,dicom,auto selected for Window Priority.](./project-window-presets.webp)
 
 "Window Priority" determines the initial window for each series. CIRCUS tries the sources in the order shown and uses the first one available.
 
@@ -39,7 +39,7 @@ The default for a new project is `dicom,preset,auto`. In the example above, `pre
 
 Click "Add" to define a tag and choose its color. Users can apply several tags to a case and search for cases by tag. For example, a reviewer can find all cases tagged "Needs review".
 
-![The tags Needs review and Reviewed with their color previews.](./project-tags.png)
+![The tags Needs review and Reviewed with their color previews.](./project-tags.webp)
 
 ### Case and Label Attributes
 
@@ -47,7 +47,7 @@ Use "Case Attribute Schema" for information that applies to the whole case and "
 
 For example, in a lung nodule study, users can rate the quality of the scan once per case and record which lung each nodule is in.
 
-![Case attributes for scan quality and notes, and label attributes for side and calcification.](./attribute-schema.png)
+![Case attributes for scan quality and notes, and label attributes for side and calcification.](./attribute-schema.webp)
 
 Click "Add attribute", enter a key and choose a type. Each key must be unique within its schema.
 

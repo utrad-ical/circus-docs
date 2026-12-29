@@ -6,7 +6,7 @@ title: Tags
 
 ## Example
 
-![Tags example](./tags.png)
+![Tags example](./tags.webp)
 
 ## Synopsis
 

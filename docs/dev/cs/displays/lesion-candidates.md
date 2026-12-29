@@ -6,7 +6,7 @@ The LesionCandidates display presents volumes with marks of interest.
 
 ## Example
 
-![LesionCandidates example](./lesion-candidates.png)
+![LesionCandidates example](./lesion-candidates.webp)
 
 ## Synopsis
 

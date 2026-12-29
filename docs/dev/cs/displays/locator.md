@@ -6,7 +6,7 @@ title: Locator
 
 ## Example
 
-![Locator example](./locator.png)
+![Locator example](./locator.webp)
 
 ## Synopsis
 

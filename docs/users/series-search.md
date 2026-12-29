@@ -8,7 +8,7 @@ Open "Series" → "Series Search" to find images you can view. Each row represen
 
 Click "Add filter", choose a field and set its value. For example, set **Modality** to CT and **Series description** to start with `Chest`. The results update as you edit the filters.
 
-![Series Search with two filters and the action menu open on a chest CT series.](./actions.png)
+![Series Search with two filters and the action menu open on a chest CT series.](./actions.webp)
 
 Click a filter to change it or its × to remove it. Use "Add group" to combine alternatives, such as CT or MR, with the rest of your filters. To enter a query directly, see [](/docs/users/search-conditions).
 
@@ -20,7 +20,7 @@ Patient names and IDs appear as "(masked)" unless you have permission to view th
 
 Click a row to open **Series Detail**. Scroll through the images with the mouse wheel or the scroll bar. Use the toolbar to zoom, pan, change the window or fit the image to the viewer.
 
-![Series Detail showing an axial CT image, acquisition parameters and links to related cases and jobs.](./series.png)
+![Series Detail showing an axial CT image, acquisition parameters and links to related cases and jobs.](./series.webp)
 
 For a 3D series, switch between axial, sagittal and coronal views to check the same volume from different directions. Use the expand button for a larger viewer.
 
@@ -44,7 +44,7 @@ In New Case and New Job, check the **Range** column. With "auto", CIRCUS takes t
 
 Click "auto" to choose a different range. Set **Start** and **End** to the first and last images you want. **Delta** is the step between image numbers. Check the preview and click "OK".
 
-![Selecting the second block of images, from 51 to 96, with a step of 1.](./range.png)
+![Selecting the second block of images, from 51 to 96, with a step of 1.](./range.webp)
 
 | Start | End | Delta | Selected images   |
 | ----- | --- | ----- | ----------------- |
