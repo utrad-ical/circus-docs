@@ -71,3 +71,23 @@ export const ExternalIcon = (props: IconProps) => (
     <path d="M14 5h5v5M19 5l-8 8M11 7H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5" />
   </Svg>
 );
+
+export const BookIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14" />
+  </Svg>
+);
+
+export const ServerIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <rect x="3" y="3" width="18" height="7" rx="1" />
+    <rect x="3" y="14" width="18" height="7" rx="1" />
+    <path d="M7 6.5h.1M7 17.5h.1" />
+  </Svg>
+);
+
+export const CodeIcon = (props: IconProps) => (
+  <Svg {...props}>
+    <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+  </Svg>
+);

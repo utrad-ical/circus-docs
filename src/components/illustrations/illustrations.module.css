@@ -1,22 +1,32 @@
 .illustration {
   display: block;
-  width: 200px;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
+  width: min(100%, 440px);
+  color: light-dark(#384e58, #c4d5db);
+  text {
+    stroke: none;
+    fill: var(--text);
+    font-size: 14px;
+    text-anchor: middle;
+    font-weight: 600;
+  }
+  .chip {
+    fill: var(--link);
+    font-weight: 750;
+    font-size: 20px;
+  }
 }
 
-.line {
-  stroke: var(--muted);
-}
-
-.theme {
+.arrow {
   stroke: var(--link);
+  stroke-width: 2.5;
 }
 
-/* Hides what is behind the shape */
 .paper {
   fill: var(--bg);
+}
+
+.screen {
+  fill: #162933;
 }
 
 .tint {
