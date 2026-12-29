@@ -43,7 +43,7 @@ All three searches accept `createdAt` and `updatedAt`. The following fields depe
 | Target   | Additional fields                                                                              |
 | -------- | ---------------------------------------------------------------------------------------------- |
 | Series   | `seriesUid`, `studyUid`, `modality`, `seriesDescription`, `seriesDate`, `domain`               |
-| Cases    | `caseId`, `projectId`, `tags`, `revisions.series.seriesUid`                                    |
+| Cases    | `caseId`, `projectId`, `tags`, `latestRevision.status`, `revisions.series.seriesUid`           |
 | CAD jobs | `jobId`, `pluginId`, `status`, `finishedAt`, `seriesUid`, `studyUid`, `seriesDate`, `modality` |
 
 With the [`personalInfoView` privilege](/docs/admin/privileges#patient-information), you can also filter on `patientInfo.patientId`, `patientInfo.patientName`, `patientInfo.age` and `patientInfo.sex`.

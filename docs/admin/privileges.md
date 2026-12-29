@@ -71,7 +71,7 @@ In "Administration" → "Permissions", select "By Domain" to choose what each gr
 
 ![Write and Download Volume each require Read. Delete also requires Write.](./domain-permissions.svg)
 
-For example, a reader can annotate images with **Read** for the domain and **Write** for the project. Running CAD requires **Read** for the domain and **Execute** for the plug-in. Neither task requires permission to import or download images.
+For example, a reader can annotate images with **Read** for the domain and **Edit** for the project. Running CAD requires **Read** for the domain and **Execute** for the plug-in. Neither task requires permission to import or download images.
 
 ## Global Privileges
 
@@ -79,7 +79,7 @@ Set these in "Administration" → "Groups". The first three are administrative p
 
 | Global privilege   | What it allows                                                                                                                            |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Manage Server      | Manage all users, groups, permissions, projects, CAD plug-ins and server settings.                                                        |
+| Manage Server      | Manage users, groups, permissions, projects, CAD plug-ins and server settings. Move series between domains.                               |
 | Manage Users       | [Manage accounts and group membership](/docs/admin/user-settings#delegating-user-management) for users without administrative privileges. |
 | Issue Onetime URL  | Issue a one-time login URL for an enabled account.                                                                                        |
 | View Personal Info | View and search by patient information, subject to the settings below.                                                                    |
@@ -92,14 +92,14 @@ New groups start with Issue Access Token and Publish My List selected. Manage Se
 
 Set permissions for each project in "Administration" → "Permissions".
 
-| Permission         | What it allows                                          |
-| ------------------ | ------------------------------------------------------- |
-| Read               | Open cases and view their revisions.                    |
-| Write              | Create cases, add series, save revisions and edit tags. |
-| Moderate           | Delete cases.                                           |
-| View Personal Info | Show patient information in this project's cases.       |
+| Permission         | What it allows                                                                  |
+| ------------------ | ------------------------------------------------------------------------------- |
+| Read               | Open cases and view their revisions.                                            |
+| Edit               | Edit labels and attributes, save revisions and change tags.                     |
+| Moderate           | Create and delete cases. Add, remove or reorder series and change image ranges. |
+| View Personal Info | Show patient information in this project's cases.                               |
 
-Adding a series requires Write, regardless of the "Add Series" checkbox.
+Selecting **Moderate** also selects **Edit** and **Read**. Give readers **Edit** if they will annotate cases that someone else creates.
 
 ## CAD Plug-in Permissions
 

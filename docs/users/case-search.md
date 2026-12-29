@@ -2,11 +2,17 @@
 title: Case Search
 ---
 
-Select "Case" → "Case Search". Each row represents one case, regardless of how many revisions it has.
+Select "Case" → "Case Search". Each row represents one case.
+
+A case can have several **tags**, and each revision can have one **status**. If the project uses [revision statuses](/docs/users/case-detail#saving-a-revision), the list shows the status of the latest saved revision.
 
 ## Finding Cases to Review
 
-Use "Add filter" to select a project and a tag, such as "Needs review". If you already have a series open, click "Related Cases" on Series Detail to find cases that use it.
+To find cases awaiting review, use "Add filter" or enter `status:review` in the [text editor](/docs/users/search-conditions).
+
+You can combine a status with a tag. For example, `tag:Teaching status:approved` finds cases tagged <Tag>Teaching</Tag> whose latest revision is marked <RevisionStatus>Approved</RevisionStatus>.
+
+If you already have a series open, click "Related Cases" on Series Detail to find cases that use it.
 
 Click a row to open the [](/docs/users/case-detail). To keep a personal set of cases for your next reading session, use [My List](/docs/users/search-preset#my-list).
 
@@ -14,7 +20,7 @@ Click a row to open the [](/docs/users/case-detail). To keep a personal set of c
 
 Tags are shared with everyone who can view the case. To update several cases, select their checkboxes and open the tag menu above the results. Click **+** to add a tag or **−** to remove it. You must be able to edit all selected cases.
 
-![Three selected cases with the tag menu open. The buttons add or remove Needs review and Reviewed.](./cases.webp)
+![Three cases with Review, Approved and Draft statuses. The tag menu offers Teaching and Follow-up.](./cases.webp)
 
 Changing tags takes effect immediately and leaves the revision history unchanged.
 

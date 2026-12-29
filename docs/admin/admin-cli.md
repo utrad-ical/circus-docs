@@ -33,18 +33,18 @@ In the headings below, angle brackets mark required values, square brackets mark
 
 ### circus db check
 
-Checks stored records against their schemas. For cases, it also checks the case and label attributes in the latest revision against the project's current settings.
+Performs schema validation and additional consistency checks.
 
 `[model...]`
 : Limit the check to the named models. By default, all models are checked.
 
 `--documents-only`
-: Skip the project attribute checks.
+: Skip the domain and attribute checks.
 
 `--attributes-only`
 : Check only case and label attributes. Omit the model names or specify `clinicalCase`.
 
-Use at most one of the two options. Invalid records cause the command to exit with status 1. Attribute mismatches are warnings.
+Use at most one of the two options. Invalid records cause the command to exit with status 1. Warnings alone do not change the exit status.
 
 ```bash title="Check users and groups"
 docker compose exec api circus db check user group
@@ -67,6 +67,21 @@ docker compose run --rm api circus db migrate
 </CliCommand>
 
 ## Series
+
+<CliCommand args="<condition> --to <domain>">
+
+### circus series change-domain
+
+Moves matching series together to an existing [domain](/docs/admin/importing-dicom#moving-series-between-domains). Use the same [search conditions](/docs/users/search-conditions) as for `circus-cli series search`.
+
+```bash title="Move the series of one study from default to study-a"
+docker compose exec api circus series change-domain \
+  'domain:default studyUid:2.25.10293847100' --to study-a
+```
+
+Check the destination and the counts of series, cases and jobs before confirming. Series already in the destination are skipped. If any selected series cannot move, the command leaves all series in place.
+
+</CliCommand>
 
 <CliCommand args="[--max-date <date>]">
 

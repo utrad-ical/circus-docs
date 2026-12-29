@@ -40,27 +40,32 @@ Select a series under "Series / Labels". Open the arrow next to "Add" and choose
 | A box or an approximately round 3D region           | Cuboid or Ellipsoid                    |
 | The outline of an irregular structure across slices | [Voxel](/docs/users/case-voxel-labels) |
 
-On a 2D series, you can use Point, Ruler, Rectangle and Ellipse. The other tools require a 3D volume.
+The project determines which label types are available. On a 2D series, only Point, Ruler, Rectangle and Ellipse are supported.
 
 To mark a branch point in a 3D series, choose Ellipsoid and drag the shape over the branch. Adjust its size in the other views. Hold <kbd>Shift</kbd> while resizing to keep its proportions, or <kbd>Ctrl</kbd> to keep its center fixed. These keys reverse the corresponding defaults in [](/docs/users/user-preference).
 
 - Use "Rename" to give the label a name. "Reveal in Viewer" centers the views on the selected label.
 - Click the color control above the list to change color or opacity. Click the color swatch beside a label to hide or show it. The eye button toggles all labels.
-- To annotate another series in the same case, click "Add series" and select it.
+- If you have permission, click "Add series" to [change the series or image ranges](/docs/users/selecting-series).
 
 ### Attributes and Tags
 
-A **label attribute** describes one finding, such as the side of the chest. A **case attribute** describes the case as a whole, such as scan quality. The project determines which fields appear. Fill in all required fields before saving.
+Use **Case Attributes** to record details such as scan quality. Select a label to edit its attributes, such as which lung contains the finding. Fill in all required fields before saving.
 
-To change the case's review status, edit **Tags** in Case Info. [Tag changes](/docs/users/case-search#updating-tags) take effect immediately, independently of the revision.
+Use **Tags** in Case Info to [add or remove tags](/docs/users/case-search#updating-tags).
+
+See [Tags, Revision Status and Attributes](/docs/users/new-case#tags-revision-status-and-attributes) for what each revision keeps.
 
 ## Saving a Revision
 
-Click "Save" or press <kbd>Ctrl</kbd> + <kbd>S</kbd>. Enter a short revision message and click "OK". The menu below the message offers previous messages and your [saved templates](/docs/users/user-preference).
+Click "Save" or press <kbd>Ctrl</kbd> + <kbd>S</kbd>.
 
-![Save dialog with the revision message “Marked the first vessel branch”.](./saving.webp)
+- **Status** appears if the project uses revision statuses. Each save starts with <RevisionStatus>Draft</RevisionStatus> selected. For example, choose <RevisionStatus>Review</RevisionStatus> to ask for a second reading. The next reader can save an <RevisionStatus>Approved</RevisionStatus> revision even if the annotations need no changes.
+- **Message** is optional. Use the menu on the right to reuse a [saved template](/docs/users/user-preference) or a previous message from this case.
 
-Use the **Revision** selector to open an earlier revision. You can edit it and save the result as another revision. Earlier revisions remain available.
+![Save Revision with Approved selected and the message “Checked the vessel branch”.](./saving.webp)
+
+Click "Save" or press <kbd>Enter</kbd>. The **Revision** selector lists the history, starting with **#0** when the case was created. You can open an earlier revision, edit it and save the result as a new revision.
 
 - **Undo** (<kbd>Ctrl</kbd> + <kbd>Z</kbd>) and **Redo** (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>) step through recent edits.
 - **Revert** in the menu next to Save discards unsaved edits and reloads the selected revision.

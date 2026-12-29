@@ -7,7 +7,7 @@ A **CAD plug-in** is a program that analyzes images. Each time you run a plug-in
 ## Creating a New Job
 
 1. Find a series in [](/docs/users/series-search) and choose "New Job" from its "…" menu, or click "New Job" on Series Detail.
-1. Choose a plug-in and check **Input requirements**. If the plug-in needs additional series, click "Add Series". Check each series in order and adjust its [image range](/docs/users/series-search#choosing-an-image-range) if needed.
+1. Choose a plug-in and check **Input requirements**. If the plug-in needs more than one series, click "Add Series". Check the [order and image range of each input](/docs/users/selecting-series).
 1. Choose a priority. "Normal" is the default.
 1. Click "Register Job". Click "View job" in the confirmation message to check progress.
 

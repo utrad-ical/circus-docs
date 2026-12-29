@@ -13,7 +13,7 @@ As an administrator, select "Projects" from the "Administration" menu.
 1. Click "Create new".
 1. Enter a project name and description. Choose an icon and its colors to help users identify the project.
 1. Set the [options](#configurable-options) you need and click "Save".
-1. Click "Permissions" next to the new project. For each group whose members will [create cases](/docs/users/new-case), select both "Read" and "Write". Click "Save". Members also need Read for the domains of the images they use.
+1. Click "Permissions" next to the new project. Select **Moderate** for groups that will [create cases](/docs/users/new-case) and **Edit** for those that will only annotate existing cases. Click "Save". Members also need Read for the domains of the images they use.
 
 The number next to "Permissions" shows how many groups have permissions for the project. For details, see [](/docs/admin/privileges).
 
@@ -37,9 +37,27 @@ The default for a new project is `dicom,preset,auto`. In the example above, `pre
 
 ### Tags
 
-Click "Add" to define a tag and choose its color. Users can apply several tags to a case and search for cases by tag. For example, a reviewer can find all cases tagged "Needs review".
+Click "Add" to define a tag and choose its color. Users can apply several tags to the same case.
 
-![The tags Needs review and Reviewed with their color previews.](./project-tags.webp)
+![Project settings with Teaching and Follow-up tags, four revision statuses and a selection of allowed label types.](./project-tags.webp)
+
+<Tip>
+
+**[Tags and revision statuses](/docs/users/new-case#tags-revision-status-and-attributes) are separate concepts.** Use tags such as <Tag>Teaching</Tag> and <Tag>Follow-up</Tag> to classify cases. Enable Revision Status to track progress from <RevisionStatus>Draft</RevisionStatus> through <RevisionStatus>Review</RevisionStatus> to <RevisionStatus>Approved</RevisionStatus>. Each revision keeps its own status.
+
+</Tip>
+
+### Revision Status
+
+Turn on "Revision Status" to let readers record the state of their work when they [save a revision](/docs/users/case-detail#saving-a-revision). This setting is off by default.
+
+**Draft** and **Approved** are required. Choose any additional statuses, such as **Review** or **Returned**. New revisions default to Draft. Approving a revision does not lock the case.
+
+### Allowed Label Types
+
+By default, users can create any [label type](/docs/users/case-detail#marking-a-finding). To collect only voxel masks, for example, leave just **Voxel** checked.
+
+Changing these settings leaves earlier revisions intact. To save a new revision, users must remove or replace any labels of a type the project no longer allows.
 
 ### Case and Label Attributes
 

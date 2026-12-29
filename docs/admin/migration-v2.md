@@ -173,13 +173,16 @@ Review [domain permissions](/docs/admin/privileges#domain-permissions) under "Ad
 - Groups receive **Read** and **Write** for each domain they could access. Clear Write for groups that only need to view images.
 - A group with the global download privilege receives **Download Volume** for its own domains. If users previously combined domain access from one group with download privileges from another, grant Download Volume where needed.
 
+Under "By Project", grant **Moderate** to groups that need to create cases or change their series. This also allows case deletion. Groups with Write or Moderate receive **Edit** for annotations, revisions and tags. Write alone no longer allows case creation. The separate Add Series permission is gone.
+
 In "Groups", review the global privileges. All existing groups receive **Issue Access Token** and **Publish My List**. Users without a group cannot issue their own tokens or make lists public. **Manage Users** is off for all groups.
 
 Check that service accounts have **Login Enabled**. Turning it off suspends existing sessions and permanent tokens.
 
 ### Cases, Lists and Searches
 
-- Users need Read for every domain referenced by a case, including earlier revisions. Some cases may therefore disappear from their search results.
+- Run `circus db check clinicalCase` to find cases that span multiple domains. Users need Read for all of them, including those used in earlier revisions. They can still annotate these cases, but cannot change the series until you [move them into one domain](/docs/admin/admin-cli#circus-series-change-domain).
+- Existing projects start with [Revision Status](/docs/admin/project-settings#revision-status) disabled and all label types allowed. Saved revisions and tags are unchanged. Searches still match `approved` values that the 1.x web UI assigned automatically.
 - Sharing a My List gives access to its item IDs. Users still need permission to view the individual items.
 - If you bookmarked a search, recreate it using the new [search conditions](/docs/users/search-conditions) and update the bookmark.
 
@@ -230,7 +233,8 @@ Paths under `/api` are case-sensitive. For example, use `/api/mylists` in place 
 - Insufficient privileges return 403. For validation errors (400), replace `validationErrors[].instancePath` with `issues[].path`, an array such as `["domains", 0]`.
 - `POST /api/plugin-jobs` requires `executePlugin`. It returns 422 if the input conditions fail or no runner provides the image.
 - `GET /api/admin/plugins` requires `manageServer`. Omit `pluginId`, `type` and `runConfiguration` when updating a plug-in.
-- When updating a group, include Read for every domain, project or plug-in for which you grant other permissions. Domain Delete also requires Write.
+- When updating a group, replace `writeProjects` with `editProjects` and remove `addSeriesProjects`. Include Read for every domain, project or plug-in for which you grant other permissions. Domain Delete requires Write and project Moderate requires Edit.
+- For `POST /api/cases/:caseId/revision`, omit `status` or send `null` when Revision Status is disabled. A string returns 400. When enabled, omit it for `draft` or send a status enabled for the project.
 
 ### Browsers and CIRCUS RS
 

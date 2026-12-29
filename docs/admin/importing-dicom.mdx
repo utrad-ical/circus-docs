@@ -21,6 +21,12 @@ You can remove or rename a domain only if no series or group permissions refer t
 
 Grant **Delete** only to groups that need to [delete series](/docs/users/series-search#deleting-a-series). This [domain permission](/docs/admin/privileges#domain-permissions) also grants Write and Read. Manage Server alone does not allow deletion.
 
+## Moving Series Between Domains
+
+With **Manage Server**, you can move a single series from [Series Search](/docs/users/series-search) using "…" → "Change Domain" or with [circus-cli](/docs/users/circus-cli#circus-cli-series-change-domain). Check who has Read for the destination domain. The move affects access to the series and to cases and jobs that use it.
+
+All series in a case (including earlier revisions) or a CAD job must stay in the same domain. Use the [Admin CLI](/docs/admin/admin-cli#circus-series-change-domain) to move related series together. Wait for any queued or running jobs that use the series to finish before moving it.
+
 ## DICOM Storage Server (Optional)
 
 The DICOM Storage Server receives images via DICOM C-STORE and forwards them to the API. Only the Storage Server needs a CIRCUS token. On the scanner or PACS, you specify the destination address, port and AE title (Application Entity title).

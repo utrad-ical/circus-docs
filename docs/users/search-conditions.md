@@ -125,7 +125,7 @@ Use an asterisk (`*`) to stand for any characters (including none):
 
 Without an asterisk, the whole value must match: `patientName:JOHN` does not find "JOHNSON".
 
-The asterisk can only be used in text fields. It cannot be used with numbers, dates or the fields that have fixed choices (such as `sex` and `status`).
+The asterisk can only be used in text fields. It cannot be used with numbers, dates or the fields that have fixed choices (such as `sex` and the `status` of a CAD job).
 
 ## Values with Spaces or Symbols
 
@@ -133,13 +133,13 @@ If a value contains spaces, enclose it in double quotes (`"`):
 
 ```
 seriesDescription:"Chest CT"
-tag:"needs review"
+tag:"Training set"
 ```
 
 Quotes are also needed when the value contains any of the following: parentheses `( )`, a comma `,`, or two periods in a row `..`. Commas inside quotes are part of the value, so to find either of two values with spaces, quote each value separately:
 
 ```
-tag:"needs review","on hold"
+tag:"Training set","Test set"
 ```
 
 To search for the characters `*`, `"` or `\` themselves, put a backslash (`\`) in front of them. For example, `seriesDescription:"5\* contrast"` finds the description `5* contrast` exactly.
@@ -168,6 +168,7 @@ An asterisk is still a wildcard inside quotes. `patientName:"JOHN S*"` finds nam
 - `caseId`, `projectId`
 - `seriesUid` — finds cases that use the series in any revision
 - `tag` — finds cases that have the tag
+- `status` — the status of the latest revision, such as `draft`, `review`, `returned`, `revised`, `verified`, `rejected` or `approved`
 - `patientId`, `patientName`, `age`, `sex`
 - `createdAt`, `updatedAt`
 

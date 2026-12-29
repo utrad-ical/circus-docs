@@ -4,6 +4,7 @@ import ProductLabel from '../ProductLabel.tsx';
 import { Danger, Important, Info, Note, Tip, Warning } from './Admonition.tsx';
 import Anchor from './Anchor.tsx';
 import ApiReference, { ApiExample } from './ApiReference.tsx';
+import { RevisionStatus, Tag } from './CaseBadges.tsx';
 import CliCommand from './CliCommand.tsx';
 import CodeBlock from './CodeBlock.tsx';
 import { H2, H3, H4 } from './Heading.tsx';
@@ -37,9 +38,11 @@ const createComponents = (
   Now,
   ParamList,
   Required,
+  RevisionStatus,
   Steps,
   TabItem,
   Tabs,
+  Tag,
   Tip,
   Warning
 });

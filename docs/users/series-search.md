@@ -2,7 +2,7 @@
 title: Series Search
 ---
 
-Open "Series" → "Series Search" to find images you can view. Each row represents one DICOM series.
+Open "Series" → "Series Search" to find images you can view. Each row represents one DICOM series. The **Domain** column shows which domain controls access to it.
 
 ## Filtering the Results
 
@@ -24,7 +24,7 @@ Click a row to open **Series Detail**. Scroll through the images with the mouse 
 
 For a 3D series, switch between axial, sagittal and coronal views to check the same volume from different directions. Use the expand button for a larger viewer.
 
-If the image numbers are discontinuous, use "Preview range" to inspect each block. This changes only the preview. Choose the [input range](#choosing-an-image-range) separately when creating a case or job.
+If the image numbers are discontinuous, use "Preview range" to inspect each block. This changes only the preview. Choose the [input range](/docs/users/selecting-series#choosing-an-image-range) separately when creating a case or job.
 
 "Related Cases" and "Related Jobs" find existing work that uses this series. You will see only the cases and jobs you can access.
 
@@ -32,24 +32,10 @@ If the image numbers are discontinuous, use "Preview range" to inspect each bloc
 
 From Series Detail or the "…" menu in the search results, choose <DB /> [New Case](/docs/users/new-case) to annotate the series or <CS /> [New Job](/docs/users/managing-jobs) to run CAD.
 
-You can also copy the series and study UIDs or choose "Download" to save the images in CAD input format. The available actions depend on your permissions.
+In the same menu, you can copy the series and study UIDs or choose "Download" to save the images in CAD input format. Expand **Series** to [select series and image ranges](/docs/users/selecting-series) before downloading. The available actions depend on your permissions.
+
+Administrators can use "Change Domain" to [move the series](/docs/admin/importing-dicom#moving-series-between-domains).
 
 ## Deleting a Series
 
 If you have permission to delete images, choose "Delete" from the series' "…" menu and confirm. Deletion is permanent. You cannot delete a series used by a CAD job or any revision of a case.
-
-## Choosing an Image Range
-
-In New Case and New Job, check the **Range** column. With "auto", CIRCUS takes the first continuous block of image numbers. If a series contains images 1–40 and 51–96, "auto" selects 1–40.
-
-Click "auto" to choose a different range. Set **Start** and **End** to the first and last images you want. **Delta** is the step between image numbers. Check the preview and click "OK".
-
-![Selecting the second block of images, from 51 to 96, with a step of 1.](./range.webp)
-
-| Start | End | Delta | Selected images   |
-| ----- | --- | ----- | ----------------- |
-| 51    | 96  | 1     | 51, 52, 53, …, 96 |
-| 1     | 40  | 3     | 1, 4, 7, …, 40    |
-| 40    | 1   | -1    | 40, 39, 38, …, 1  |
-
-"Flip start/end" reverses the order.

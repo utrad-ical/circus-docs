@@ -21,7 +21,7 @@ In "Groups", click "Create new" and enter `Study A readers`. Clear "Issue Access
 
 Click "Permissions" next to the new group. In "By Group", select **Read** for the `study-a` domain, the Lung Nodule Study project and the Lung Nodule Detector plug-in. Review the three highlighted changes and click "Save".
 
-![Three Read permissions selected for Study A readers. Write and Execute remain unchecked.](./permissions.webp)
+![Study A readers has Read for one domain, one project and one plug-in.](./permissions.webp)
 
 ### Add a User
 

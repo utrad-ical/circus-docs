@@ -1,0 +1,28 @@
+/* Match PhysicalTag in circus-web-ui. */
+.tag,
+.status {
+  display: inline-block;
+  min-width: 70px;
+  padding: 0 5px;
+  border: 1px solid;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 0.875em;
+  font-weight: bold;
+  line-height: 1.43;
+  white-space: nowrap;
+}
+
+.tag {
+  background-color: var(--tag-color);
+  color: contrast-color(var(--tag-color));
+  border-color: oklch(from var(--tag-color) calc(l - 0.06) c h);
+}
+
+.status {
+  color: light-dark(
+    oklch(from var(--tag-color) 44% c h),
+    oklch(from var(--tag-color) 80% c h)
+  );
+  background-color: oklch(from currentColor l c h / 10%);
+}

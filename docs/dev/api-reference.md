@@ -23,7 +23,7 @@ Replace path parameters such as `:caseId` with actual values. Open an endpoint t
       "partialVolumeDescriptor": { "start": 1, "end": 100, "delta": 1 }
     }
   ],
-  "tags": ["tag1"]
+  "tags": ["Follow-up"]
 }
 ```
 
@@ -35,13 +35,13 @@ Replace path parameters such as `:caseId` with actual values. Open an endpoint t
 
 <ApiExample route="POST /cases/:caseId/revision">
 
-This example adds a voxel label to a case. First upload the mask with [PUT /api/blob/:hash](#put-blob-hash). Use its hash in `voxels`.
+This example uses a project that allows voxel labels and has **Review** enabled. First upload the mask with [PUT /api/blob/:hash](#put-blob-hash). Use its hash in `voxels`.
 
 ```json title="Example request body"
 {
   "description": "Add a voxel label",
   "attributes": {},
-  "status": "for-review",
+  "status": "review",
   "series": [
     {
       "seriesUid": "1.2.840.10008.12345.6789.1",
@@ -73,7 +73,7 @@ This example adds a voxel label to a case. First upload the mask with [PUT /api/
 {
   "operation": "add",
   "caseIds": ["01gktktrqh63mdyfjpzzqey36n"],
-  "tags": ["reviewed"]
+  "tags": ["Teaching"]
 }
 ```
 

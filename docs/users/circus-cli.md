@@ -28,7 +28,7 @@ In a web search, click "Edit conditions as text" and copy the query. Pass it to 
 
 ```bash
 circus-cli series search 'modality:CT seriesDescription:Chest*'
-circus-cli case search 'tag:"Needs review"'
+circus-cli case search 'status:review'
 circus-cli job search 'status:failed createdAt:>=-2w'
 ```
 
@@ -76,7 +76,19 @@ circus-cli series export 2.25.10293847561001:1:96:1
 
 </CliCommand>
 
-For series export, case creation and job submission, use a Series Instance UID on its own for the automatic range. Append `:start:end:delta` to [choose an image range](/docs/users/series-search#choosing-an-image-range). The example above selects images 1 through 96.
+For series export, case creation and job submission, use a Series Instance UID on its own for the automatic range. Append `:start:end:delta` to [choose an image range](/docs/users/selecting-series#choosing-an-image-range). The example above selects images 1 through 96.
+
+<CliCommand args="<seriesUid> --to <domain>">
+
+### circus-cli series change-domain
+
+Moves one series to another [domain](/docs/admin/importing-dicom#moving-series-between-domains). This requires administrative privileges.
+
+```bash
+circus-cli series change-domain 2.25.10293847561001 --to study-a
+```
+
+</CliCommand>
 
 ## Working with Cases
 
@@ -94,15 +106,30 @@ circus-cli case create --project "Lung CT Study" 2.25.10293847561001
 
 <CliCommand args="[options] <case-id...>">
 
+### circus-cli case addrev
+
+Opens the latest revision in your editor. Use `--status` to select a [status](/docs/users/case-detail#saving-a-revision) enabled for the project and `-d` to supply a message.
+
+Use `-e` to pass the revision JSON through a command instead. Here, `cat` keeps the annotations unchanged.
+
+```bash
+circus-cli case addrev -e cat --status approved \
+  -d "Checked the vessel branch" 01gktktrqh63mdyfjpzzqey36n
+```
+
+</CliCommand>
+
+<CliCommand args="[options] <case-id...>">
+
 ### circus-cli case export
 
 Downloads the latest saved revision of each case, including [images and annotations](/docs/users/case-detail#exporting-data).
 
-For example, save the IDs of up to 200 cases tagged "Reviewed". Check the list, then use `--file` to export those cases to a new folder.
+For example, save the IDs of up to 200 cases tagged <Tag>Teaching</Tag>. Check the list, then use `--file` to export those cases to a new folder.
 
 ```bash
-circus-cli case search 'tag:Reviewed' --limit 200 --ids > reviewed.txt
-circus-cli case export --file reviewed.txt --outdir ./reviewed
+circus-cli case search 'tag:Teaching' --limit 200 --ids > teaching.txt
+circus-cli case export --file teaching.txt --outdir ./teaching
 ```
 
 The CLI groups cases into archives of ten by default. Use `--batch-size` to change the number of cases per archive or `--combined` to combine voxel labels into one volume per series.
@@ -127,7 +154,7 @@ You can follow the job in [](/docs/users/plugin-job-search) in the browser.
 
 ## Other Commands
 
-Use `circus-cli mylist show` to list your [My Lists](/docs/users/search-preset#my-list). For scripts, `case addrev` adds a revision to a case, `blob` transfers binary data and `api` sends requests directly to the [CIRCUS API](/docs/dev/api-intro).
+Use `circus-cli mylist show` to list your [My Lists](/docs/users/search-preset#my-list). For scripts, `blob` transfers binary data and `api` sends requests directly to the [CIRCUS API](/docs/dev/api-intro).
 
 Run `circus-cli --help` to list commands. Add `--help` to a command, such as `circus-cli case export --help`, to see its options.
 
