@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 // A link to a <details> element scrolls to it but leaves it closed.
-const ApiPermalinks = () => {
+const ReferencePermalinks = () => {
   useEffect(() => {
     const openTarget = () => {
       const target = document.getElementById(location.hash.slice(1));
@@ -19,4 +19,4 @@ const ApiPermalinks = () => {
   return null;
 };
 
-export default ApiPermalinks;
+export default ReferencePermalinks;

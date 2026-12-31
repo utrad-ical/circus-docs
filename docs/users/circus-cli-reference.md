@@ -3,46 +3,71 @@ title: CIRCUS CLI Reference
 sidebar_label: CLI Reference
 ---
 
-See [](/docs/users/circus-cli) for setup and examples. Add `--help` to any command to see its options. Angle brackets mark required values, square brackets mark optional arguments and `...` means you can supply several values.
+import { CliReference, Command, SharedOptions } from '../../src/components/mdx/CliReference.tsx';
 
-## Common Options
+See [](/docs/users/circus-cli) for setup and recipes. Open a command for examples and options, or use `--help` in the terminal. Replace the sample IDs and paths with your own.
 
-### Searching
+`< >` marks a required value, `[ ]` an optional argument and `...` multiple values. The examples use Bash.
 
-The `series search`, `case search` and `job search` commands accept the same options. Quote the [search condition](/docs/users/search-conditions) as one argument.
+<CliReference>
 
-| Option           | Effect                                    |
-| ---------------- | ----------------------------------------- |
-| `--mylist <id>`  | Search within a [My List](#my-lists).     |
-| `--sort <field>` | Use `--sort -createdAt` for newest first. |
-| `--limit <n>`    | Set the page size (up to 200).            |
-| `--page <n>`     | Select a page, starting at 1.             |
-| `--all`          | Fetch every page. Omit `--page`.          |
-| `--ids`          | Print one ID per line.                    |
-| `--json`         | Print JSON instead of a table.            |
+<SharedOptions name="search">
 
-### Reading IDs from Files
+`--mylist <id>`
+: Search within a [My List](#my-lists). Only items you can view are returned.
 
-Use `-f, --ids-from <file...>` in place of IDs on the command line. Supply one ID per line. Blank lines and lines starting with `#` are ignored.
+`--sort <field>`
+: Prefix the field with `-` for descending order, e.g. `--sort -createdAt`.
 
-This works with all three `export` commands, `case addrev`, `mylist add` and `mylist remove`. See [Exporting Cases from Search Results](/docs/users/circus-cli#exporting-cases-from-search-results).
+`--limit <n>`
+: Set the page size, up to 200 items.
 
-### Exporting Data
+`--page <n>`
+: Select a page, starting at 1.
 
-By default, each `export` command creates a folder named after the series UID, case ID or job ID in the current directory. Existing folders and archives are never overwritten.
+`--all`
+: Fetch every page. Omit `--page`.
+
+`--ids`
+: Print one ID per line for use with [`--ids-from`](/docs/users/circus-cli#exporting-cases-from-search-results).
+
+`--json`
+: Print the search response as JSON instead of a table.
+
+</SharedOptions>
+
+<SharedOptions name="show">
+
+`--json`
+: Print the full record as JSON. This is the default when piping or redirecting output.
+
+</SharedOptions>
+
+<SharedOptions name="ids">
+
+`-f, --ids-from <file...>`
+: Read [one ID per line](/docs/users/circus-cli#exporting-cases-from-search-results) instead of specifying IDs on the command line. Blank lines and lines starting with `#` are ignored.
+
+</SharedOptions>
+
+<SharedOptions name="output">
 
 `-o, --outdir <dir>`
-: Choose the parent directory.
+: Choose the parent directory. The default is the current directory. Existing output folders and archives are never overwritten.
 
 `--tgz`, `--zip`
-: Save one `.tar.gz` or `.zip` archive per item instead of extracting the files.
+: Save a `.tar.gz` or `.zip` archive instead of extracting the files.
+
+</SharedOptions>
+
+<SharedOptions name="continue">
 
 `--skip-on-error`
 : Continue with the next item after a failure. The command exits with status 1 if any item failed.
 
-### Deleting a Series or Case
+</SharedOptions>
 
-Both `delete` commands take one ID. Review the summary before confirming. Deletion is permanent and requires the appropriate permissions.
+<SharedOptions name="delete">
 
 `-y, --yes`
 : Skip confirmation. Required for non-interactive use.
@@ -50,172 +75,209 @@ Both `delete` commands take one ID. Review the summary before confirming. Deleti
 `--force`
 : Allow deletion even if the item is in a My List. This removes the item from **all users' lists**. You still need to confirm unless you also supply `--yes`.
 
+</SharedOptions>
+
+<SharedOptions name="request">
+
+`-y, --yaml`
+: Read YAML instead of JSON from standard input.
+
+`-b, --bin`
+: Send binary data as `application/octet-stream`. Cannot be combined with `--yaml`.
+
+</SharedOptions>
+
 ## Connection
 
-<CliCommand>
+<Command name="auth login" description="Connect to CIRCUS with a permanent access token.">
 
-### circus-cli auth login
+Enter the [API endpoint and token](/docs/users/circus-cli#connecting-to-circus) at the prompts. The CLI saves them on this computer.
 
-[Save the API endpoint and a permanent access token](/docs/users/circus-cli#connecting-to-circus) on this computer.
+```bash
+circus-cli auth login
+```
 
-</CliCommand>
+</Command>
 
-<CliCommand>
+<Command name="auth status" description="Check the connection and your account permissions.">
 
-### circus-cli auth status
+Use the project IDs and plug-in IDs in the output to select a project or a specific CAD version.
 
-Check the connection and list your permissions, project IDs and plug-in IDs.
+```bash
+circus-cli auth status
+```
 
-</CliCommand>
+</Command>
 
-<CliCommand>
+<Command name="auth logout" description="Remove the saved connection from this computer.">
 
-### circus-cli auth logout
+To revoke the token itself, remove it under [Access Tokens](/docs/users/access-token).
 
-Remove the saved connection. To revoke the token itself, remove it under [Access Tokens](/docs/users/access-token).
+```bash
+circus-cli auth logout
+```
 
-</CliCommand>
+</Command>
 
 ## Series
 
-<CliCommand args="[options] [condition]">
+<Command name="series search" args="[options] [condition]" description="Find DICOM series by modality, date or other criteria." shared="search">
 
-### circus-cli series search
+Quote the [search condition](/docs/users/search-conditions) as one argument. This example saves all matching Series Instance UIDs for a later export.
 
-Find DICOM series by [search condition](#searching), such as `'modality:CT seriesDescription:Chest*'`.
+```bash
+circus-cli series search 'modality:CT seriesDescription:Chest*' \
+  --all --ids > series.txt
+```
 
-</CliCommand>
+</Command>
 
-<CliCommand args="<series-uid> [--json]">
+<Command name="series show" args="<series-uid> [--json]" description="Inspect image numbers, dimensions and DICOM parameters." shared="show">
 
-### circus-cli series show
+```bash
+circus-cli series show 2.25.10293847561001
+```
 
-Display series information, image numbers and DICOM parameters. Use `--json` or redirect the output for the full series record.
+</Command>
 
-</CliCommand>
+<Command name="series import" args="[options] <path...>" description="Upload DICOM files, folders or archives.">
 
-<CliCommand args="[options] <path...>">
-
-### circus-cli series import
-
-[Upload DICOM files](/docs/users/series-import) from files, folders (including subfolders), ZIP or `.tar.gz` archives. Specify the destination with `-d, --domain <domain>`. If omitted, the CLI selects the only available destination or asks you to choose one.
+Supply files, folders (including subfolders), ZIP or `.tar.gz` archives. See [upload limits](/docs/users/series-import).
 
 ```bash
 circus-cli series import --domain study-a ./dicom
 ```
 
-Use `-b, --batch-size <n>` to send up to `n` files per request. Each archive counts as one file.
+`-d, --domain <domain>`
+: Choose the destination. If omitted, the CLI selects the only available destination or asks you to choose one.
 
-</CliCommand>
+`-b, --batch-size <n>`
+: Send up to `n` files per request. Each archive counts as one file.
 
-<CliCommand args="[options] [series...]">
+</Command>
 
-### circus-cli series export
+<Command name="series export" args="[options] [series...]" description="Download each series as a separate MHD volume." shared="ids output continue">
 
-Download each series as a separate volume (`0.mhd`, `0.raw` and `0.json`). See [export options](#exporting-data).
+Each folder or archive is named after the series UID and contains `0.mhd`, `0.raw` and `0.json`. To group several series as inputs to one job, use [`pack-for-job`](#circus-cli-series-pack-for-job).
 
-Append `:start:end:delta` to the UID to [choose an image range](/docs/users/selecting-series#choosing-an-image-range). This example selects images 1 through 96.
-
-```bash
-circus-cli series export 2.25.10293847561001:1:96:1 -o ./volumes
+```bash title="Download the series listed in series.txt"
+circus-cli series export --ids-from series.txt -o ./volumes
 ```
 
-<Note>
+Append `:start:end:delta` to a UID to [choose an image range](/docs/users/selecting-series#choosing-an-image-range). If image numbers have gaps, only the first continuous range is exported by default.
 
-If image numbers have gaps, `series export` and `series pack-for-job` use only the first continuous range by default.
+```bash title="Export images 1 through 96"
+circus-cli series export 2.25.10293847561001:1:96:1 --zip
+```
 
-</Note>
+</Command>
 
-</CliCommand>
+<Command name="series pack-for-job" args="[options] [series...]" description="Package up to ten series as inputs to one CAD job." shared="output">
 
-<CliCommand args="[options] [series...]">
+The files are numbered in input order (`0.mhd`, `1.mhd`, etc.) in one folder or archive named after the first series UID. This command does not submit a job.
 
-### circus-cli series pack-for-job
+```bash
+circus-cli series pack-for-job 2.25.10293847561001 2.25.10293847561002 --tgz
+```
 
-Prepare up to ten series as inputs to **one CAD job**. The files are numbered in input order (`0.mhd`, `1.mhd`, etc.) and saved together under the first series UID. Use `--outdir`, `--tgz` or `--zip` as for [export](#exporting-data).
+Omit the series to [select inputs interactively](/docs/users/circus-cli#selecting-images-interactively). As with [`series export`](#circus-cli-series-export), the default is the first continuous range of each series.
 
-Omit the series to [select inputs interactively](/docs/users/circus-cli#selecting-images-interactively). This command does not submit a job.
+</Command>
 
-</CliCommand>
+<Command name="series change-domain" args="<series-uid> --to <domain>" description="Move one series to a different domain.">
 
-<CliCommand args="<series-uid> --to <domain>">
+[Changing the domain](/docs/admin/importing-dicom#moving-series-between-domains) requires administrative privileges and affects who can access the series.
 
-### circus-cli series change-domain
+```bash
+circus-cli series change-domain 2.25.10293847561001 --to study-a
+```
 
-Move one series to another [domain](/docs/admin/importing-dicom#moving-series-between-domains). This requires administrative privileges.
+</Command>
 
-</CliCommand>
+<Command name="series delete" args="<series-uid> [--force] [--yes]" description="Permanently delete one series and its DICOM images." shared="delete">
 
-<CliCommand args="<series-uid> [--force] [--yes]">
+Review the summary before confirming [deletion](/docs/users/series-search#deleting-a-series). Any case revision or CAD job using the series prevents deletion, even with `--force`.
 
-### circus-cli series delete
+```bash
+circus-cli series delete 2.25.10293847561001
+```
 
-[Delete the series](/docs/users/series-search#deleting-a-series) and its DICOM images. Even with [`--force`](#deleting-a-series-or-case), any case revision or CAD job that uses the series prevents deletion.
-
-</CliCommand>
+</Command>
 
 ## Cases
 
-<CliCommand args="[options] [condition]">
+<Command name="case search" args="[options] [condition]" description="Find cases by project, tag or revision status." shared="search">
 
-### circus-cli case search
+This [query](/docs/users/search-conditions) finds cases tagged <Tag>Teaching</Tag> whose latest revision is marked <RevisionStatus>Approved</RevisionStatus>.
 
-Find cases by [search condition](#searching), such as `'tag:Teaching status:approved'`.
+```bash
+circus-cli case search 'tag:Teaching status:approved' --all --ids > cases.txt
+```
 
-</CliCommand>
+</Command>
 
-<CliCommand args="<case-id> [--json]">
+<Command name="case show" args="<case-id> [--json]" description="Inspect a case and its latest revision." shared="show">
 
-### circus-cli case show
+The summary lists the input series, image ranges and label counts. The JSON record includes all revisions.
 
-Display the latest revision and its input series. Use `--json` or redirect the output to include all revisions.
+```bash
+circus-cli case show 01gktktrqh63mdyfjpzzqey36n --json > case.json
+```
 
-</CliCommand>
+</Command>
 
-<CliCommand args="[options] [series...]">
+<Command name="case create" args="[options] [series...]" description="Create a case and print its ID.">
 
-### circus-cli case create
-
-[Create a case](/docs/users/new-case) and print its ID. Choose the project with `--project <id-or-name>` and supply series UIDs with optional [image ranges](#circus-cli-series-export). Omit either to choose interactively. Use `--tags` for comma-separated tags.
+Supply series UIDs with optional [image ranges](/docs/users/selecting-series#choosing-an-image-range). Omit the project or series to [choose interactively](/docs/users/circus-cli#selecting-images-interactively).
 
 ```bash
 circus-cli case create --project "Lung CT Study" 2.25.10293847561001
 ```
 
-</CliCommand>
+`--project <id-or-name>`
+: Select the [project](/docs/users/new-case) for the new case.
 
-<CliCommand args="[options] [case-id...]">
+`--tags <tags>`
+: Set the initial tags as a comma-separated list.
 
-### circus-cli case addrev
+</Command>
 
-Open the latest revision in your editor and save a new revision. You can also [read case IDs from a file](#reading-ids-from-files).
+<Command name="case addrev" args="[options] [case-id...]" description="Save a new revision from an editor or a script." shared="ids">
+
+By default, the CLI opens the latest revision in your editor and shows the changes before saving. Here, `cat` passes the annotations through unchanged.
+
+```bash title="Approve a revision and supply a message"
+circus-cli case addrev -e cat --status approved \
+  -d "Checked the vessel branch" 01gktktrqh63mdyfjpzzqey36n
+```
 
 `--status <status>`
 : Choose a [revision status](/docs/users/case-detail#saving-a-revision) enabled for the project.
 
 `-e, --exec <cmd>`
-: Pass the latest revision as JSON to a command and read one revision from its output. Add `-a, --all-revs` to pass the entire history as an array.
+: Pass the latest revision as JSON to a command and read one revision from its output.
 
-`-d, --desc <message>`, `-D, --edit-desc`
-: Supply a message directly or take it from the editor or command output. Otherwise the CLI prompts for a message.
+`-a, --all-revs`
+: With `--exec`, pass the entire history as an array. The command must still return one revision.
+
+`-d, --desc <message>`
+: Supply the revision message instead of entering it at the prompt.
+
+`-D, --edit-desc`
+: Take the message from the editor or command output. Omit `-d`.
 
 `-y, --yes`
 : Skip the preview and confirmation. Requires `-d` or `-D`.
 
-Here, `cat` keeps the annotations unchanged.
+</Command>
 
-```bash
-circus-cli case addrev -e cat --status approved \
-  -d "Checked the vessel branch" 01gktktrqh63mdyfjpzzqey36n
+<Command name="case export" args="[options] [case-id...]" description="Download images and annotations from the latest saved revision." shared="ids output continue">
+
+Each case has its own folder or archive named after the case ID. See [Exporting Data](/docs/users/case-detail#exporting-data) for the file layout.
+
+```bash title="Export the cases in cases.txt with combined labels"
+circus-cli case export --ids-from cases.txt --combined -o ./training
 ```
-
-</CliCommand>
-
-<CliCommand args="[options] [case-id...]">
-
-### circus-cli case export
-
-[Export images and annotations](/docs/users/case-detail#exporting-data) from the latest revision of each case. See [export options](#exporting-data).
 
 `-c, --combined`
 : Combine voxel labels into one volume per series.
@@ -226,196 +288,263 @@ circus-cli case addrev -e cat --status approved \
 `-l, --crlf`
 : Use CRLF line endings in MHD headers.
 
-</CliCommand>
+</Command>
 
-<CliCommand args="<case-id> [--force] [--yes]">
+<Command name="case delete" args="<case-id> [--force] [--yes]" description="Permanently delete one case and all its revisions." shared="delete">
 
-### circus-cli case delete
+Review the summary before confirming [deletion](/docs/users/case-search#deleting-a-case). The original DICOM images remain.
 
-[Delete the case](/docs/users/case-search#deleting-a-case) and all its revisions. The original DICOM images remain. See [deletion options](#deleting-a-series-or-case).
+```bash
+circus-cli case delete 01gktktrqh63mdyfjpzzqey36n
+```
 
-</CliCommand>
+</Command>
 
 ## CAD Jobs
 
-<CliCommand args="[options] [condition]">
+<Command name="job search" args="[options] [condition]" description="Find CAD jobs by plug-in, date or status." shared="search">
 
-### circus-cli job search
+This [query](/docs/users/search-conditions) lists failed jobs registered in the past two weeks, newest first.
 
-Find jobs by [search condition](#searching), such as `'status:failed createdAt:>=-2w'`.
+```bash
+circus-cli job search 'status:failed createdAt:>=-2w' --sort -createdAt
+```
 
-</CliCommand>
+</Command>
 
-<CliCommand args="<job-id> [--json]">
+<Command name="job show" args="<job-id> [--json]" description="Inspect inputs, results, files, logs and feedback." shared="show">
 
-### circus-cli job show
+In a terminal, select a section from the menu. Choose "Files" to save a single attachment. The JSON record includes results and feedback, but the files and log are separate.
 
-Inspect the job, input series, results, feedback, output files and log interactively. Use `--json` or redirect the output for the job record as JSON.
+```bash
+circus-cli job show 01j14hkbqncb4n8wcc5an5m9zc
+```
 
-</CliCommand>
+</Command>
 
-<CliCommand args="[options] [series...]">
+<Command name="job create" args="[options] [series...]" description="Register a CAD job and print its ID.">
 
-### circus-cli job create
+Supply series UIDs with optional [image ranges](/docs/users/selecting-series#choosing-an-image-range). Omit the plug-in or series to [choose interactively](/docs/users/circus-cli#selecting-images-interactively).
 
-[Register a job](/docs/users/managing-jobs) and print its ID. Supply `--plugin <id-or-name>` and series UIDs with optional [image ranges](#circus-cli-series-export), or choose interactively. Use the plug-in ID if several versions share a name.
+```bash title="Submit a job and follow its log"
+circus-cli job create --plugin "Branch Finder" 2.25.10293847561001 --watch
+```
+
+`--plugin <id-or-name>`
+: Select the CAD plug-in. Use its ID from [`auth status`](#circus-cli-auth-status) if several versions share a name.
 
 `--priority <integer>`
 : Set the priority (default 0). Higher values go first.
 
 `--watch`
-: Follow the job after submission. The ID goes to standard output and the log to standard error.
+: [Follow the job](#circus-cli-job-watch) after submission. The job ID goes to standard output and the log to standard error.
 
-</CliCommand>
+</Command>
 
-<CliCommand args="[--once] [--json]">
+<Command name="job queue" args="[--once] [--json]" description="Monitor your queued and running jobs.">
 
-### circus-cli job queue
+The [queue](/docs/users/managing-jobs#following-the-job-queue) refreshes every three seconds in a terminal. Press `q` or Ctrl+C to exit.
 
-Show your queued and running jobs. The display refreshes every three seconds. Press `q` or Ctrl+C to exit. Use `--once` for a single snapshot (the default outside a terminal) or `--json` for a JSON array.
+```bash
+circus-cli job queue
+```
 
-</CliCommand>
+`--once`
+: Print one snapshot and exit. This is the default outside a terminal.
 
-<CliCommand args="<job-id> [--quiet]">
+`--json`
+: Print a single snapshot as a JSON array.
 
-### circus-cli job watch
+</Command>
 
-Follow the job status and log until the job ends. Use `--quiet` to wait without printing them. The exit status is 0 for a finished job and 1 for other final states. Ctrl+C stops watching and leaves the job running.
+<Command name="job watch" args="<job-id> [--quiet]" description="Follow a job's status and log until it ends.">
 
-</CliCommand>
+Ctrl+C stops watching and leaves the job running. The command exits with status 0 for a finished job and 1 for other final states.
 
-<CliCommand args="[--kill] <job-id...>">
+```bash title="Save the results only if the job finishes successfully"
+job_id=01j14hkbqncb4n8wcc5an5m9zc
+circus-cli job watch "$job_id" --quiet &&
+  circus-cli job results "$job_id" > results.json
+```
 
-### circus-cli job cancel
+`--quiet`
+: Wait without printing the status or log.
 
-Cancel waiting jobs, one request per ID. If processing has started, use `--kill` to [request a stop](/docs/users/managing-jobs#changing-or-cancelling-a-job). Once CIRCUS starts collecting results, cancellation is unavailable.
+</Command>
 
-</CliCommand>
+<Command name="job cancel" args="[--kill] <job-id...>" description="Cancel waiting jobs or request a stop during execution.">
 
-<CliCommand args="<job-id>">
+By default, the command cancels only jobs still in the queue. It sends a separate request for each ID.
 
-### circus-cli job results
+```bash title="Cancel only if the job is still waiting"
+circus-cli job cancel 01j14hkbqncb4n8wcc5an5m9zc
+```
 
-Print the CAD results as JSON. Use `job show --json` for the complete job record, including feedback.
+`--kill`
+: Also [request a stop](/docs/users/managing-jobs#changing-or-cancelling-a-job) during input preparation, transfer or CAD execution. Once result collection begins, cancellation is unavailable.
 
-</CliCommand>
+</Command>
 
-<CliCommand args="<job-id> [path] [-o <file>]">
+<Command name="job results" args="<job-id>" description="Print the CAD results as JSON.">
 
-### circus-cli job attachments
+```bash
+circus-cli job results 01j14hkbqncb4n8wcc5an5m9zc > results.json
+```
 
-List the relative paths of the output files. Supply a path to write that file to standard output or add `-o, --out <file>` to save it.
+For the full job record, including feedback, use [`job show`](#circus-cli-job-show) with `--json`.
 
-</CliCommand>
+</Command>
 
-<CliCommand args="[options] [job-id...]">
+<Command name="job attachments" args="<job-id> [path] [-o <file>]" description="List the output files or download one attachment.">
 
-### circus-cli job export
+Omit the path to list files. Supply a relative path from that list to write the file to standard output.
 
-Download jobs with status `finished`. Each job folder contains `job.json` with results and feedback, and `output/` with the files and logs. Jobs in any other state cause an error. Use [`--skip-on-error`](#exporting-data) to continue.
+```bash
+circus-cli job attachments 01j14hkbqncb4n8wcc5an5m9zc
+circus-cli job attachments 01j14hkbqncb4n8wcc5an5m9zc results.json -o local.json
+```
+
+`-o, --out <file>`
+: Save the attachment to a new file.
+
+</Command>
+
+<Command name="job export" args="[options] [job-id...]" description="Download finished jobs with results, feedback and output files." shared="ids output continue">
+
+Each job folder or archive contains `job.json` with results and feedback, and `output/` with files and logs. Only jobs with status `finished` can be exported. Use `--skip-on-error` to continue past other jobs.
+
+```bash title="Include only MHD headers and voxel data alongside job.json"
+circus-cli job export 01j14hkbqncb4n8wcc5an5m9zc --include '*.mhd' '*.raw'
+```
 
 `-n, --no-attachments`
 : Save only `job.json`.
 
 `--include <glob...>`
-: Include files matching any of the patterns relative to `output/`. Quote the patterns. This option cannot be combined with `-n`.
+: Include files matching any of the patterns relative to `output/`. Quote the patterns. Cannot be combined with `-n`.
 
-```bash
-circus-cli job export 01j14hkbqncb4n8wcc5an5m9zc --include '*.mhd' '*.raw'
-```
-
-</CliCommand>
+</Command>
 
 ## My Lists
 
-<CliCommand args="[--json]">
+<Command name="mylist list" args="[--json]" description="Find your lists and those shared with you.">
 
-### circus-cli mylist list
+The table includes the type, ID and owner of each [My List](/docs/users/search-preset#my-list). Use `--json` for JSON output.
 
-List your [My Lists](/docs/users/search-preset#my-list) and those shared with you, including their IDs.
+```bash
+circus-cli mylist list
+```
 
-</CliCommand>
+</Command>
 
-<CliCommand args="<list-id> [--ids | --json]">
+<Command name="mylist show" args="<list-id> [--ids | --json]" description="Show one list and the IDs of its items.">
 
-### circus-cli mylist show
+```bash
+circus-cli mylist show 01j14hkbqncb4n8wcc5an5m7z0 --ids
+```
 
-Show a list and its item IDs. `--ids` prints all IDs, including items you cannot open. To get only the items you can view, use the corresponding search command with `--mylist <list-id> --all --ids`.
+`--ids`
+: Print all IDs, including items you cannot open. For only the items you can view, use the corresponding search command with `--mylist <list-id> --all --ids`.
 
-</CliCommand>
+`--json`
+: Print the list as JSON.
 
-<CliCommand args="<type> <name>">
+</Command>
 
-### circus-cli mylist create
+<Command name="mylist create" args="<type> <name>" description="Create a private list and print its ID.">
 
-Create a private list and print its ID. The type is `series`, `case` or `job`.
+Choose `series`, `case` or `job` as the type.
 
-</CliCommand>
+```bash
+circus-cli mylist create case "Teaching set"
+```
 
-<CliCommand args="<list-id> [ids...]">
+</Command>
 
-### circus-cli mylist add
+<Command name="mylist add" args="<list-id> [ids...]" description="Add items to a list you can edit." shared="ids">
 
-Add items you can view to a list you can edit. Supply IDs directly or use [`--ids-from`](#reading-ids-from-files).
+Supply items you can view, of the same type as the list.
 
-</CliCommand>
+```bash title="Add cases from a file"
+circus-cli mylist add 01j14hkbqncb4n8wcc5an5m7z0 --ids-from cases.txt
+```
 
-<CliCommand args="<list-id> [ids...]">
+</Command>
 
-### circus-cli mylist remove
+<Command name="mylist remove" args="<list-id> [ids...]" description="Remove items from a list without deleting the data." shared="ids">
 
-Remove items by ID or [`--ids-from`](#reading-ids-from-files). The series, cases or jobs remain in CIRCUS.
+```bash title="Remove one case from a list"
+circus-cli mylist remove 01j14hkbqncb4n8wcc5an5m7z0 01gktktrqh63mdyfjpzzqey36n
+```
 
-</CliCommand>
+</Command>
 
 ## API Requests and Binary Data
 
-Use the paths in the [](/docs/dev/api-reference) relative to your configured endpoint. For example, use `circus-cli api get series` if the endpoint ends in `/api/`.
+Use paths from the [](/docs/dev/api-reference) relative to your configured endpoint. If the endpoint ends in `/api/`, use `series` for `/api/series`.
 
-<CliCommand args="<resource>">
+<Command name="api get" args="<resource> [options]" description="Send a GET request and print the response.">
 
-### circus-cli api get
+```bash
+circus-cli api get series -q limit=10
+```
 
-Send a GET request. Use `-q, --query` for parameters such as `limit=10` and `-n, --no-pretty` to disable JSON formatting.
+`-q, --query <query...>`
+: Add query parameters as `key=value` pairs.
 
-</CliCommand>
+`-n, --no-pretty`
+: Disable JSON formatting in the terminal.
 
-<CliCommand args="<resource>">
+</Command>
 
-### circus-cli api post
+<Command name="api post" args="<resource> [options]" description="Send a POST request with data from standard input." shared="request">
 
-Send a POST request with JSON from standard input. Use `--yaml` for YAML or `--bin` for binary data.
+```bash title="Create a private list from JSON"
+echo '{"name":"Teaching","resourceType":"clinicalCases","public":false}' |
+  circus-cli api post mylists
+```
 
-</CliCommand>
+`-p, --put`, `-P, --patch`
+: Send a PUT or PATCH request instead.
 
-<CliCommand args="<resource>">
+</Command>
 
-### circus-cli api put
+<Command name="api put" args="<resource> [options]" description="Send a PUT request with data from standard input." shared="request">
 
-Send a PUT request with the same input options as `api post`.
+```bash title="Replace all tags on a case"
+echo '["Teaching"]' | circus-cli api put cases/01gktktrqh63mdyfjpzzqey36n/tags
+```
 
-</CliCommand>
+</Command>
 
-<CliCommand args="<resource>">
+<Command name="api patch" args="<resource> [options]" description="Send a PATCH request with data from standard input." shared="request">
 
-### circus-cli api patch
+```bash title="Add a tag without changing existing tags"
+echo '{"operation":"add","caseIds":["01gktktrqh63mdyfjpzzqey36n"],"tags":["Teaching"]}' |
+  circus-cli api patch cases/tags
+```
 
-Send a PATCH request with the same input options as `api post`.
+</Command>
 
-</CliCommand>
+<Command name="blob post" args="[file...]" description="Upload binary data, such as a voxel mask.">
 
-<CliCommand args="[file...]">
+The CLI calculates the SHA-1 hash of each file. Omit the files to read from standard input.
 
-### circus-cli blob post
+```bash
+circus-cli blob post mask.raw
+```
 
-Upload binary data, such as a voxel mask, by its SHA-1 hash. Omit the files to read from standard input.
+</Command>
 
-</CliCommand>
+<Command name="blob get" args="<hash...> [-o <dir>]" description="Download binary data by SHA-1 hash.">
 
-<CliCommand args="<hash...> [-o <dir>]">
+```bash
+circus-cli blob get 7c9718fd6a128ade0906dc1da03754bf287bdbb8 > mask.raw
+```
 
-### circus-cli blob get
+`-o, --out <dir>`
+: Write files named by their hashes to the specified directory. Required for multiple BLOBs.
 
-Write a BLOB to standard output. Use `-o, --out <dir>` to download several BLOBs as files named by their hashes.
+</Command>
 
-</CliCommand>
+</CliReference>

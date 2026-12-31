@@ -1,6 +1,5 @@
 article .command {
   margin: 1.5em 0 2em;
-  container-type: inline-size;
 
   & > h3 {
     margin: 0 0 0.8em;
@@ -15,12 +14,40 @@ article .command {
 
   & .args {
     color: var(--text);
-    font-size: 0.9em;
-    font-weight: 400;
+  }
+}
+
+.args {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9em;
+}
+
+article .options {
+  --option-width: min(42%, 14rem);
+  padding-top: 0.85em;
+
+  & > :first-child {
+    margin-top: 0;
   }
 
-  & > dl {
-    grid-template-columns: fit-content(42%) minmax(0, 1fr);
+  & > h4 {
+    border-top: 1px solid var(--border);
+    padding-top: 0.8em;
+    font-size: 0.95em;
+  }
+
+  & > :last-child,
+  & > :last-child > dl:last-child {
+    margin-bottom: 0;
+  }
+}
+
+article :is(.command, .options) {
+  container-type: inline-size;
+
+  & dl {
+    grid-template-columns: var(--option-width, fit-content(42%)) minmax(0, 1fr);
     gap: 0.65em 1.25em;
     margin: 1em 0;
     padding: 0;

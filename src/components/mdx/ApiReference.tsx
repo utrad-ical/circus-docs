@@ -1,6 +1,6 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { apiGroups, type RouteDef } from '../../utils/apiData.ts';
-import ApiPermalinks from './ApiPermalinks.tsx';
+import { ReferenceEntry, ReferenceNav } from './Reference.tsx';
 import ApiSchema from './ApiSchema.tsx';
 import { H2 } from './Heading.tsx';
 import PathWithParams from './PathWithParams.tsx';
@@ -53,56 +53,45 @@ const Route = ({
     response
   } = route;
   return (
-    <details className={styles.route} id={id}>
-      <summary>
-        <span className={styles.verb} data-verb={route.verb}>
-          {route.verb.toUpperCase()}
-        </span>
-        <span className={styles.path}>
-          <PathWithParams path={'/api' + path} />
-        </span>
-        <span className={styles.desc}>{route.description}</span>
-      </summary>
-      <div className={styles.body}>
-        <div className={styles.meta}>
-          <Access route={route} />
-          <a href={`#${id}`} data-pagefind-ignore>
-            Permalink
-          </a>
-        </div>
-        {pathParams && (
-          <>
-            <h4>Path parameters</h4>
-            <ApiSchema schema={pathParams} input />
-          </>
+    <ReferenceEntry
+      id={id}
+      badge={route.verb.toUpperCase()}
+      signature={<PathWithParams path={'/api' + path} />}
+      description={route.description}
+      meta={<Access route={route} />}
+    >
+      {pathParams && (
+        <>
+          <h4>Path parameters</h4>
+          <ApiSchema schema={pathParams} input />
+        </>
+      )}
+      {query && (
+        <>
+          <h4>Query parameters</h4>
+          <ApiSchema schema={query} input />
+        </>
+      )}
+      {expectedContentType && (
+        <>
+          <h4>
+            Request body <code>{expectedContentType}</code>
+          </h4>
+          {request && <ApiSchema schema={request} input />}
+        </>
+      )}
+      <h4>
+        Response <span className={styles.status}>{responseStatus}</span>
+        {responseContentTypes.map(t => (
+          <code key={t}>{t}</code>
+        ))}
+        {!responseContentTypes.length && (
+          <span className={styles.optional}>No body</span>
         )}
-        {query && (
-          <>
-            <h4>Query parameters</h4>
-            <ApiSchema schema={query} input />
-          </>
-        )}
-        {expectedContentType && (
-          <>
-            <h4>
-              Request body <code>{expectedContentType}</code>
-            </h4>
-            {request && <ApiSchema schema={request} input />}
-          </>
-        )}
-        <h4>
-          Response <span className={styles.status}>{responseStatus}</span>
-          {responseContentTypes.map(t => (
-            <code key={t}>{t}</code>
-          ))}
-          {!responseContentTypes.length && (
-            <span className={styles.optional}>No body</span>
-          )}
-        </h4>
-        {response && <ApiSchema schema={response} />}
-        {example}
-      </div>
-    </details>
+      </h4>
+      {response && <ApiSchema schema={response} />}
+      {example}
+    </ReferenceEntry>
   );
 };
 
@@ -122,14 +111,7 @@ const ApiReference = ({ children }: { children?: ReactNode }) => {
 
   return (
     <>
-      <ApiPermalinks />
-      <nav className={styles.groups} aria-label="API sections">
-        {apiGroups.map(group => (
-          <a key={group.id} href={`#${group.id}`}>
-            {group.name}
-          </a>
-        ))}
-      </nav>
+      <ReferenceNav label="API sections" groups={apiGroups} />
       {apiGroups.map(group => (
         <section key={group.id}>
           <H2 id={group.id}>{group.name}</H2>
