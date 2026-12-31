@@ -39,7 +39,9 @@ You can close the browser while a job runs. If your site uses Auto Run, jobs may
 
 ## Changing or Cancelling a Job
 
-- You can cancel your own job while it is waiting, preparing or sending input, or running CAD. Click "Cancel" and confirm.
-- With the appropriate permissions, you can also cancel someone else's job and change a waiting job's priority in the queue.
+Click "Cancel" and check the prompt before choosing "Cancel job".
 
-After CAD finishes and CIRCUS starts collecting the results, cancellation is no longer available.
+- **Queued job** — Removes the job from the queue. If processing starts while the prompt is open, the job continues. Click "Cancel" again if you want to stop it.
+- **Running job** — Requests a stop during input preparation, transfer or CAD execution. Progress will be lost.
+
+Once CIRCUS starts collecting results, cancellation is unavailable. With the appropriate permissions, you can also cancel someone else's job and change a waiting job's priority.

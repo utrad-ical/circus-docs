@@ -31,7 +31,7 @@ The summary shows how many files CIRCUS imported, skipped or failed to import. I
 circus-cli series import --domain study-a ./dicom
 ```
 
-Omit `--domain` to [choose a destination](/docs/users/circus-cli#circus-cli-series-import) if you have more than one.
+Omit `--domain` to [choose a destination](/docs/users/circus-cli-reference#circus-cli-series-import) if you have more than one.
 
 ## Sending Images from a Scanner or PACS
 

@@ -152,7 +152,7 @@ Administrators continue to use `circus` in the API container. For example, run `
 | `circus generate-password-hash`                     | `circus util hash-password`                          |
 | `circus ulid`                                       | `circus util ulid`                                   |
 
-The following commands have moved to `circus-cli`. Run `circus-cli auth login` with the API endpoint and a [permanent access token](/docs/users/access-token). The token determines the user and privileges, replacing the `--user` option. Files to import must be accessible on the computer running `circus-cli`.
+The following commands have moved to [`circus-cli`](/docs/users/circus-cli). Run `circus-cli auth login` with the API endpoint and a [permanent access token](/docs/users/access-token). The token determines the user and privileges, replacing the `--user` option. Files to import must be accessible on the computer running `circus-cli`.
 
 | 1.x                                                | 2.0                                                       |
 | -------------------------------------------------- | --------------------------------------------------------- |
@@ -163,7 +163,7 @@ The following commands have moved to `circus-cli`. Run `circus-cli auth login` w
 | `circus export-case --type combined`               | `circus-cli case export --combined`                       |
 | `circus export-case --continue`                    | `circus-cli case export --skip-on-error`                  |
 
-Check scripts that use `export-case`. **`-c` now means `--combined`**. The default output changes from one `<case ID>.tar.gz` per case in `./case-exports` to `batch-001.tgz`, `batch-002.tgz`, etc. in the current directory, with up to 10 cases per archive. With `--skip-on-error`, each archive contains one case.
+Check scripts that use `export-case`. **`-c` now means `--combined`**. By default, [`case export`](/docs/users/circus-cli-reference#circus-cli-case-export) creates a folder per case in the current directory. To keep the 1.x layout of one `<case ID>.tar.gz` per case in `./case-exports`, use `--tgz --outdir ./case-exports`.
 
 ### Users and Permissions
 
@@ -232,6 +232,8 @@ Paths under `/api` are case-sensitive. For example, use `/api/mylists` in place 
 
 - Insufficient privileges return 403. For validation errors (400), replace `validationErrors[].instancePath` with `issues[].path`, an array such as `["domains", 0]`.
 - `POST /api/plugin-jobs` requires `executePlugin`. It returns 422 if the input conditions fail or no runner provides the image.
+- For `PATCH /api/plugin-jobs/:jobId`, a request to cancel a queued job returns 409 if the job has started and can still be stopped. Send `{"status":"cancelled","kill":true}` only if you intend to stop a running job.
+- `DELETE /api/series/:seriesUid` returns 403 if the series is in a My List. Use `?force=1` to remove it from all users' lists when deleting it. Case and job references still prevent deletion.
 - `GET /api/admin/plugins` requires `manageServer`. Omit `pluginId`, `type` and `runConfiguration` when updating a plug-in.
 - When updating a group, replace `writeProjects` with `editProjects` and remove `addSeriesProjects`. Include Read for every domain, project or plug-in for which you grant other permissions. Domain Delete requires Write and project Moderate requires Edit.
 - For `POST /api/cases/:caseId/revision`, omit `status` or send `null` when Revision Status is disabled. A string returns 400. When enabled, omit it for `draft` or send a status enabled for the project.

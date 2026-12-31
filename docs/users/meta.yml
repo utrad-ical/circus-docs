@@ -21,3 +21,4 @@ order:
   - user-preference
   - access-token
   - circus-cli
+  - circus-cli-reference

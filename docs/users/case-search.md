@@ -30,4 +30,6 @@ Select the cases, open the "…" menu above the results and choose [Export as MH
 
 ## Deleting a Case
 
-You cannot delete a case from the web interface. Removing a case from My List only removes the list entry.
+If you have permission, open the case's "…" menu in Case Search or My Case List and choose "Delete Case". This permanently deletes all revisions and annotations. The original DICOM images remain.
+
+If the case is in a [My List](/docs/users/search-preset#my-list), deletion is blocked unless you select **Force deletion**. This removes the case from every user's lists.

@@ -22,7 +22,7 @@ Click the star in a search result or on the detail page. Choose "Create new list
 
 Each list has an indicator. Choose it when creating a list, or click "Edit" on the My List page to change it. If an item is in several of your lists, the highest-priority indicator appears. From lowest to highest, these are **★**, **?**, **!**, **!!** and **×**. Open the indicator to see all memberships.
 
-Select "My List" from the "Series", "Case" or "CAD" menu to manage lists of that type. Deleting a list leaves the series, cases or jobs intact.
+Select "My List" from the "Series", "Case" or "CAD" menu to manage lists of that type. Removing an item or deleting a list leaves the data intact. [Delete Series](/docs/users/series-search#deleting-a-series) and [Delete Case](/docs/users/case-search#deleting-a-case) delete the data for everyone.
 
 ## Sharing a List
 

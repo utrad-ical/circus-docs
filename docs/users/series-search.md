@@ -38,4 +38,6 @@ Administrators can use "Change Domain" to [move the series](/docs/admin/importin
 
 ## Deleting a Series
 
-If you have permission to delete images, choose "Delete" from the series' "…" menu and confirm. Deletion is permanent. You cannot delete a series used by a CAD job or any revision of a case.
+If you have permission, open the series' "…" menu in Series Search or My Series List and choose "Delete Series". This permanently deletes the series and its DICOM images.
+
+If the series is in a [My List](/docs/users/search-preset#my-list), select **Force deletion** to remove it from every user's lists and delete it. A series used by any case revision or CAD job cannot be deleted, even if the job was cancelled or invalidated.
