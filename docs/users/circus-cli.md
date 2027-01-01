@@ -69,6 +69,42 @@ You can now open the list under "Case" → "My List". To find cases in the list 
 circus-cli case search 'updatedAt:>=-7d' --mylist "$list_id"
 ```
 
+### Editing Cases with Scripts
+
+Use [`case addrev`](/docs/users/circus-cli-reference#circus-cli-case-addrev) with `-e` (`--exec`) to run a command once per case. The command reads the latest revision as JSON from standard input and writes one complete revision to standard output. Saving adds a new revision to the case.
+
+Suppose your project has a Boolean [case attribute](/docs/users/new-case#tags-revision-status-and-attributes) named `training`. Save the [IDs of the cases you selected](#exporting-cases-from-search-results) in `training.txt`, then use `jq` to set the attribute for each case.
+
+```bash
+circus-cli case addrev --ids-from training.txt \
+  -e "jq '.attributes.training = true'" \
+  -d "Include in the training set"
+```
+
+The CLI shows the changes for each case. Choose **Save**, **Skip this case** or **Abort**. Aborting leaves earlier saves intact.
+
+For more complex edits, you can use a Python script. This one renames labels called "Branch" across all series in a case, keeping their shapes and attributes.
+
+```python title="rename_labels.py"
+import json
+import sys
+
+revision = json.load(sys.stdin)
+for series in revision["series"]:
+    for label in series["labels"]:
+        if label["name"] == "Branch":
+            label["name"] = "Vessel branch"
+
+json.dump(revision, sys.stdout)
+```
+
+```bash
+circus-cli case addrev 01gktktrqh63mdyfjpzzqey36n \
+  -e "python3 rename_labels.py" -d "Rename Branch labels"
+```
+
+Both examples keep the current revision status. Once you have checked the changes, you can add `--yes` to skip the preview and confirmation. For unattended use, supply a message with `-d` as shown above, or use `-D` to take it from the script's `description` field.
+
 ### Running CAD and Saving the Results
 
 Use the plug-in name and series UID from your installation. With `--watch`, the CLI displays the log while the job runs. Only the job ID goes to standard output, so you can capture it in a variable.

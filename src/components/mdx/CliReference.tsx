@@ -1,5 +1,6 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { H2 } from './Heading.tsx';
+import CommandControls from './CommandControls.tsx';
 import { ReferenceEntry, ReferenceNav } from './Reference.tsx';
 import styles from './CliCommand.module.css';
 
@@ -33,16 +34,14 @@ export const CliReference = ({ children }: { children: ReactNode }) => {
       return child;
 
     const { name, args, description, shared, children: body } = child.props;
-    const [group, action] = name.split(' ');
-    const id = `circus-cli-${group}-${action}`;
+    const id = `circus-cli-${name.replaceAll(' ', '-')}`;
     return (
       <ReferenceEntry
         key={id}
         id={id}
-        badge={group}
         signature={
           <>
-            {action}
+            <strong className={styles.name}>{name}</strong>
             {args && <span className={styles.args}> {args}</span>}
           </>
         }
@@ -63,9 +62,12 @@ export const CliReference = ({ children }: { children: ReactNode }) => {
   });
 
   return (
-    <>
-      <ReferenceNav label="Command groups" groups={groups} />
+    <div className={styles.reference}>
+      <div className={styles.toolbar}>
+        <ReferenceNav label="Command groups" groups={groups} />
+        <CommandControls />
+      </div>
       {entries}
-    </>
+    </div>
   );
 };

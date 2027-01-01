@@ -88,6 +88,14 @@ article .entry {
 .signature {
   font: 600 1em/1.5 var(--font-mono);
 
+  &:first-child {
+    grid-column: 1 / 3;
+
+    & + .desc {
+      grid-column: 1 / -1;
+    }
+  }
+
   & var {
     color: var(--link);
     font-style: normal;

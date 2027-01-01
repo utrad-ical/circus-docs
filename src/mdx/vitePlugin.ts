@@ -11,6 +11,7 @@ import remarkGfm from 'remark-gfm';
 import remarkGithub from 'remark-github';
 import { createHighlighterCore } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import githubLight from 'shiki/themes/github-light.mjs';
 import type { Plugin } from 'vite';
 import rehypeTocExport from './rehypeTocExport.ts';
 import remarkDocImages from './remarkDocImages.ts';
@@ -20,7 +21,17 @@ import remarkDocImages from './remarkDocImages.ts';
 const highlighter = createHighlighterCore({
   engine: createJavaScriptRegexEngine(),
   themes: [
-    import('shiki/themes/github-light.mjs'),
+    {
+      ...githubLight,
+      // Keep terminal text legible on the light code block background.
+      colors: {
+        ...githubLight.colors,
+        'terminal.ansiGreen': '#137133',
+        'terminal.ansiYellow': '#906000',
+        'terminal.ansiCyan': '#086e77',
+        'terminal.ansiBrightBlack': '#626b73'
+      }
+    },
     import('shiki/themes/github-dark.mjs')
   ],
   langs: [
@@ -38,6 +49,19 @@ const highlighter = createHighlighterCore({
   langAlias: { 'shell-session': 'shellsession' }
 });
 
+// In ansi fences, [bold][cyan]Heading[/] resets both styles at the end.
+const ansiCodes: Record<string, number> = {
+  bold: 1,
+  red: 31,
+  green: 32,
+  yellow: 33,
+  blue: 34,
+  magenta: 35,
+  cyan: 36,
+  gray: 90,
+  '/': 0
+};
+
 const shikiOptions: RehypeShikiCoreOptions = {
   themes: { light: 'github-light', dark: 'github-dark' },
   defaultColor: 'light-dark()',
@@ -49,7 +73,14 @@ const shikiOptions: RehypeShikiCoreOptions = {
   transformers: [
     transformerMetaHighlight(),
     {
+      preprocess(code) {
+        if (this.options.lang !== 'ansi') return;
+        return code.replace(/\[([a-z]+|\/)\]/g, (tag, name) =>
+          Object.hasOwn(ansiCodes, name) ? `\x1b[${ansiCodes[name]}m` : tag
+        );
+      },
       pre(node) {
+        if (this.options.lang === 'ansi') node.properties['data-ansi'] = '';
         const title = (this.options.meta as { title?: string })?.title;
         if (title) node.properties['data-title'] = title;
       }

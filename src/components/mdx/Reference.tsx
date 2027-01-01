@@ -20,7 +20,7 @@ export const ReferenceNav = (props: {
 
 export const ReferenceEntry = (props: {
   id: string;
-  badge: string;
+  badge?: string;
   signature: ReactNode;
   description: ReactNode;
   meta: ReactNode;
@@ -30,9 +30,11 @@ export const ReferenceEntry = (props: {
   return (
     <details className={styles.entry} id={id}>
       <summary>
-        <span className={styles.badge} data-kind={badge}>
-          {badge}
-        </span>
+        {badge && (
+          <span className={styles.badge} data-kind={badge}>
+            {badge}
+          </span>
+        )}
         <span className={styles.signature}>{signature}</span>
         <span className={styles.desc}>{description}</span>
       </summary>

@@ -32,6 +32,10 @@
     font: inherit;
   }
 
+  & pre[data-ansi] code span {
+    font-weight: var(--shiki-light-font-weight, inherit);
+  }
+
   & code:has(> :global(.highlighted)) {
     display: block;
     width: max-content;
