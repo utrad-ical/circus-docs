@@ -2,9 +2,7 @@
 title: Case Search
 ---
 
-Select "Case" → "Case Search". Each row represents one case.
-
-A case can have several **tags**, and each revision can have one **status**. If the project uses [revision statuses](/docs/users/case-detail#saving-a-revision), the list shows the status of the latest saved revision.
+Select "Case" → "Case Search". Each row shows a case and its tags. If the project uses [revision statuses](/docs/users/new-case#tags-revision-status-and-attributes), the row also shows the status of the latest saved revision.
 
 ## Finding Cases to Review
 
@@ -16,13 +14,13 @@ If you already have a series open, click "Related Cases" on Series Detail to fin
 
 Click a row to open the [](/docs/users/case-detail). To keep a personal set of cases for your next reading session, use [My List](/docs/users/search-preset#my-list).
 
-## Updating Tags
+## Updating Tags in Bulk
 
-Tags are shared with everyone who can view the case. To update several cases, select their checkboxes and open the tag menu above the results. Click **+** to add a tag or **−** to remove it. You must be able to edit all selected cases.
+Select the cases using the checkboxes, then open **Tags** above the results. You need permission to edit all selected cases.
 
 ![Three cases with Review, Approved and Draft statuses. The tag menu offers Teaching and Follow-up.](./cases.webp)
 
-Changing tags takes effect immediately and leaves the revision history unchanged.
+Click **+** to add a tag or **−** to remove it. The change applies immediately to all selected cases.
 
 ## Exporting Cases
 

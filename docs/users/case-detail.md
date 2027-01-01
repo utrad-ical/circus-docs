@@ -50,15 +50,15 @@ To mark a branch point in a 3D series, choose Ellipsoid and drag the shape over 
 
 ### Attributes and Tags
 
-Use **Case Attributes** to record details such as scan quality. Select a label to edit its attributes, such as which lung contains the finding. Fill in all required fields before saving.
+Use **Case Attributes** to record details such as scan quality. Select a label to record details about a finding, such as which lung it is in. Both sets of attributes are saved with the revision.
 
-Use **Tags** in Case Info to [add or remove tags](/docs/users/case-search#updating-tags).
+In **Case Info**, click the gear icon <Icon icon="circus-icon-tool" /> next to **Tags**. Check or uncheck the tags, then click outside the menu. CIRCUS saves the changes when the menu closes, without creating a revision.
 
-See [Tags, Revision Status and Attributes](/docs/users/new-case#tags-revision-status-and-attributes) for what each revision keeps.
+To [update tags on several cases](/docs/users/case-search#updating-tags-in-bulk), use Case Search.
 
 ## Saving a Revision
 
-Click "Save" or press <kbd>Ctrl</kbd> + <kbd>S</kbd>.
+Fill in all required attributes, then click "Save" or press <kbd>Ctrl</kbd> + <kbd>S</kbd>.
 
 - **Status** appears if the project uses revision statuses. Each save starts with <RevisionStatus>Draft</RevisionStatus> selected. For example, choose <RevisionStatus>Review</RevisionStatus> to ask for a second reading. The next reader can save an <RevisionStatus>Approved</RevisionStatus> revision even if the annotations need no changes.
 - **Message** is optional. Use the menu on the right to reuse a [saved template](/docs/users/user-preference) or a previous message from this case.

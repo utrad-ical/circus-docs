@@ -31,9 +31,9 @@ One reader marks a vessel branch and saves revision 1 for **Review**. A second r
 | **Case attributes**  | Describe the whole case | Scan quality: Good                       | Yes                 |
 | **Label attributes** | Describe one finding    | Side: Right                              | Yes                 |
 
-You can [add or remove tags](/docs/users/case-search#updating-tags) without saving a revision. Changes are visible to everyone who can view the case and leave no record in the revision history. To organize cases for your own use, try [My List](/docs/users/search-preset#my-list).
+Tags belong to the whole case. Everyone who can view the case sees the same tags. Adding or removing a tag leaves no record in the revision history. For a personal collection, use [My List](/docs/users/search-preset#my-list).
 
-When you reopen revision 1, you see the **current tags**. The status is still <RevisionStatus>Review</RevisionStatus> and the scan quality is still **Good**. [Case Search](/docs/users/case-search) shows the latest status, <RevisionStatus>Approved</RevisionStatus>.
+Suppose you add <Tag>Follow-up</Tag> after saving revision 2 in the example above. When you reopen revision 1, you see both <Tag>Teaching</Tag> and <Tag>Follow-up</Tag>. The status is still <RevisionStatus>Review</RevisionStatus> and the scan quality is still **Good**.
 
 ## Creating a New Case
 
